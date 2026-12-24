@@ -1,0 +1,283 @@
+[
+ {
+  "name": "l7-own",
+  "kind": "map",
+  "question": "own",
+  "predicted": "broken",
+  "keys": 15,
+  "color": {
+   "verdict": "uncertain",
+   "reason": "unreadable",
+   "detail": "COMESA and COMESA and SADC share a colour in the key, so they cannot be measured apart."
+  },
+  "gray": {
+   "verdict": "uncertain",
+   "reason": "unreadable",
+   "detail": "COMESA and COMESA and SADC share a colour in the key, so they cannot be measured apart."
+  },
+  "protan": {
+   "verdict": "uncertain",
+   "reason": "unreadable",
+   "detail": "COMESA and COMESA and SADC share a colour in the key, so they cannot be measured apart."
+  },
+  "deutan": {
+   "verdict": "uncertain",
+   "reason": "unreadable",
+   "detail": "COMESA and COMESA and SADC share a colour in the key, so they cannot be measured apart."
+  },
+  "tritan": {
+   "verdict": "uncertain",
+   "reason": "unreadable",
+   "detail": "COMESA and COMESA and SADC share a colour in the key, so they cannot be measured apart."
+  }
+ },
+ {
+  "name": "l7-own-nostripe",
+  "kind": "map",
+  "question": "own",
+  "predicted": "broken",
+  "keys": 14,
+  "color": {
+   "verdict": "safe",
+   "reason": "still-distinct",
+   "answer": "MERCOSUR",
+   "detail": "The answer depends on the key, and the key can still be read."
+  },
+  "gray": {
+   "verdict": "broken",
+   "reason": "indistinguishable",
+   "answer": "MERCOSUR",
+   "detail": "MERCOSUR and ASEAN look the same, and exchanging them changes the answer.",
+   "twin": "ASEAN",
+   "pair": [
+    "MERCOSUR",
+    "ASEAN"
+   ],
+   "dE": 3
+  },
+  "protan": {
+   "verdict": "uncertain",
+   "reason": "close",
+   "answer": "MERCOSUR",
+   "detail": "MERCOSUR and South Asian Association differ slightly. Some readers may not be able to match them to the key.",
+   "twin": "South Asian Association",
+   "pair": [
+    "MERCOSUR",
+    "South Asian Association"
+   ],
+   "dE": 8.6
+  },
+  "deutan": {
+   "verdict": "uncertain",
+   "reason": "close",
+   "answer": "MERCOSUR",
+   "detail": "MERCOSUR and South Asian Association differ slightly. Some readers may not be able to match them to the key.",
+   "twin": "South Asian Association",
+   "pair": [
+    "MERCOSUR",
+    "South Asian Association"
+   ],
+   "dE": 8.4
+  },
+  "tritan": {
+   "verdict": "uncertain",
+   "reason": "close",
+   "answer": "MERCOSUR",
+   "detail": "MERCOSUR and Pacific Alliance differ slightly. Some readers may not be able to match them to the key.",
+   "twin": "Pacific Alliance",
+   "pair": [
+    "MERCOSUR",
+    "Pacific Alliance"
+   ],
+   "dE": 11
+  },
+  "repair": {
+   "passed": false,
+   "answerKept": true,
+   "unmarked": [
+    "SADC"
+   ],
+   "after": {
+    "color": "safe/still-distinct",
+    "gray": "safe/still-distinct",
+    "protan": "safe/still-distinct",
+    "deutan": "safe/still-distinct",
+    "tritan": "safe/still-distinct"
+   },
+   "values": 1,
+   "moved": 0,
+   "worst": 0,
+   "changed": 0.0488,
+   "stray": 0
+  },
+  "readRight": true
+ },
+ {
+  "name": "income",
+  "kind": "map",
+  "question": "own",
+  "predicted": "safe|uncertain",
+  "keys": 5,
+  "color": {
+   "verdict": "safe",
+   "reason": "still-distinct",
+   "answer": "no",
+   "detail": "The answer depends on the key, and the key can still be read."
+  },
+  "gray": {
+   "verdict": "uncertain",
+   "reason": "close",
+   "answer": "no",
+   "detail": "Low and High differ slightly. Some readers may not be able to match them to the key.",
+   "twin": "yes",
+   "pair": [
+    "Low",
+    "High"
+   ],
+   "dE": 12.5
+  },
+  "protan": {
+   "verdict": "safe",
+   "reason": "still-distinct",
+   "answer": "no",
+   "detail": "The answer depends on the key, and the key can still be read."
+  },
+  "deutan": {
+   "verdict": "safe",
+   "reason": "still-distinct",
+   "answer": "no",
+   "detail": "The answer depends on the key, and the key can still be read."
+  },
+  "tritan": {
+   "verdict": "safe",
+   "reason": "still-distinct",
+   "answer": "no",
+   "detail": "The answer depends on the key, and the key can still be read."
+  },
+  "repair": {
+   "passed": true,
+   "answerKept": true,
+   "unmarked": [],
+   "after": {
+    "color": "safe/still-distinct",
+    "gray": "safe/still-distinct",
+    "protan": "safe/still-distinct",
+    "deutan": "safe/still-distinct",
+    "tritan": "safe/still-distinct"
+   },
+   "values": 0,
+   "moved": 0,
+   "worst": 0,
+   "changed": 0.0176,
+   "stray": 0
+  },
+  "readRight": true
+ },
+ {
+  "name": "savanna",
+  "kind": "map",
+  "question": "own",
+  "predicted": "broken",
+  "keys": 9,
+  "color": {
+   "verdict": "safe",
+   "reason": "still-distinct",
+   "answer": "Africa",
+   "detail": "The answer depends on the key, and the key can still be read."
+  },
+  "gray": {
+   "verdict": "uncertain",
+   "reason": "close",
+   "answer": "Africa",
+   "detail": "Tropical forest and Savanna differ slightly. Some readers may not be able to match them to the key.",
+   "twin": "South America",
+   "pair": [
+    "Tropical forest",
+    "Savanna"
+   ],
+   "dE": 6.2
+  },
+  "protan": {
+   "verdict": "uncertain",
+   "reason": "close",
+   "answer": "Africa",
+   "detail": "Tropical forest and Savanna differ slightly. Some readers may not be able to match them to the key.",
+   "twin": "South America",
+   "pair": [
+    "Tropical forest",
+    "Savanna"
+   ],
+   "dE": 1.7
+  },
+  "deutan": {
+   "verdict": "uncertain",
+   "reason": "close",
+   "answer": "Africa",
+   "detail": "Tropical forest and Savanna differ slightly. Some readers may not be able to match them to the key.",
+   "twin": "South America",
+   "pair": [
+    "Tropical forest",
+    "Savanna"
+   ],
+   "dE": 8
+  },
+  "tritan": {
+   "verdict": "safe",
+   "reason": "still-distinct",
+   "answer": "Africa",
+   "detail": "The answer depends on the key, and the key can still be read."
+  },
+  "repair": {
+   "passed": false,
+   "answerKept": true,
+   "unmarked": [
+    "Mediterranean"
+   ],
+   "after": {
+    "color": "safe/still-distinct",
+    "gray": "safe/still-distinct",
+    "protan": "safe/still-distinct",
+    "deutan": "safe/still-distinct",
+    "tritan": "safe/still-distinct"
+   },
+   "values": 0,
+   "moved": 0,
+   "worst": 0,
+   "changed": 0.032,
+   "stray": 0
+  },
+  "readRight": true
+ },
+ {
+  "name": "sectors",
+  "kind": "line",
+  "question": "own",
+  "predicted": "safe",
+  "keys": 3,
+  "color": {
+   "verdict": "safe",
+   "reason": "no-colour-used",
+   "detail": "The key relies on line style or shade, not colour, so losing colour changes nothing."
+  },
+  "gray": {
+   "verdict": "safe",
+   "reason": "no-colour-used",
+   "detail": "The key relies on line style or shade, not colour, so losing colour changes nothing."
+  },
+  "protan": {
+   "verdict": "safe",
+   "reason": "no-colour-used",
+   "detail": "The key relies on line style or shade, not colour, so losing colour changes nothing."
+  },
+  "deutan": {
+   "verdict": "safe",
+   "reason": "no-colour-used",
+   "detail": "The key relies on line style or shade, not colour, so losing colour changes nothing."
+  },
+  "tritan": {
+   "verdict": "safe",
+   "reason": "no-colour-used",
+   "detail": "The key relies on line style or shade, not colour, so losing colour changes nothing."
+  }
+ }
+]

@@ -46,7 +46,8 @@ colour at all. The keyed colour figures are all in the 23 geography papers and i
 board, so it says nothing about other boards or about teachers' own worksheets.
 
 Most geography questions here only say "analyse the data in Figure N". So nearly all the questions tested are adapted by the rule in
-the protocol, and one is the exam's own. This does not show that any real exam question was unanswerable.
+the protocol, and one is the exam's own. This run does not show that any real exam question was
+unanswerable. The exam's own questions are in `AUTHENTIC.md`.
 
 
 ## After the fixes

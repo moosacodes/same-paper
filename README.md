@@ -4,6 +4,8 @@ Same Paper finds exam questions that stop working when colour is lost, shows why
 
 Schools print colour exams in black and white, and some students cannot tell certain colours apart. A graph can look fine on screen and still leave a student guessing which line is which.
 
+It has reached real exams. In 2022 a map in an AQA GCSE geography paper raised concerns about colour-blind students, and 35 students had special consideration requests approved, [England's exam regulator reported](https://www.gov.uk/government/publications/gcse-as-and-a-level-summer-report-2022/gcse-as-and-a-level-summer-report-2022).
+
 **Try it:** https://same-paper.vercel.app
 
 ## How it works
@@ -27,12 +29,14 @@ The AI is never asked for an answer or a verdict, and its reply has no field for
 
 ## What we measured
 
+**A real question, unchanged.** An [AQA paper sat in November 2021](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-80352-QP-NOV21.PDF) asks which trading group in South America has the most member countries (02.5). In a gray copy the right answer, MERCOSUR, has the same shade in the key as ASEAN. The map alone no longer says which is right, though a student who knows ASEAN is Asian could rule it out. We had to leave one striped key entry out to measure it, and the automatic repair was not good enough to pass. All five unchanged questions we tested, with sources and limits: [fixtures/real/AUTHENTIC.md](fixtures/real/AUTHENTIC.md).
+
 **54 figures from published AQA geography papers.** We froze the engine, marked the figures and wrote down predictions before the first run.
 
 - It read 37. It got the colour answer right on 34 and wrong on 3, and refused 17.
 - Of those 34 in gray: 4 broken, 12 uncertain, 18 safe.
 - After fixing the faults this exposed, it reads 49 and gets 48 right. Those figures are no longer unseen.
-- We wrote nearly all the questions ourselves, so this does not show that any real exam question was unanswerable. All 16 biology and economics papers we opened had no colour at all. Details: [fixtures/real/UNSEEN.md](fixtures/real/UNSEEN.md).
+- We wrote nearly all of these questions ourselves about real figures, so this is not a rate for real exam questions. All 16 biology and economics papers we opened had no colour at all. Details: [fixtures/real/UNSEEN.md](fixtures/real/UNSEEN.md).
 
 **1,643 generated figures with known answers, in gray.** Some were used while building the engine.
 

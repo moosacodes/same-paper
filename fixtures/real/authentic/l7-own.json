@@ -1,0 +1,165 @@
+{
+ "name": "l7-own",
+ "image": "l7",
+ "source": "AQA 8035/2 November 2021, item 7",
+ "question_kind": "own",
+ "predicted": "broken",
+ "kind": "map",
+ "plot": [
+  8,
+  8,
+  962,
+  485
+ ],
+ "series": [
+  {
+   "label": "NAFTA",
+   "swatch": [
+    58,
+    544,
+    22,
+    22
+   ]
+  },
+  {
+   "label": "Central American Integration System",
+   "swatch": [
+    58,
+    583,
+    22,
+    21
+   ]
+  },
+  {
+   "label": "MERCOSUR",
+   "swatch": [
+    58,
+    621,
+    22,
+    22
+   ]
+  },
+  {
+   "label": "Pacific Alliance",
+   "swatch": [
+    58,
+    658,
+    22,
+    22
+   ]
+  },
+  {
+   "label": "European Union",
+   "swatch": [
+    58,
+    696,
+    22,
+    22
+   ]
+  },
+  {
+   "label": "Arab League",
+   "swatch": [
+    58,
+    735,
+    22,
+    22
+   ]
+  },
+  {
+   "label": "ECOWAS",
+   "swatch": [
+    58,
+    772,
+    22,
+    22
+   ]
+  },
+  {
+   "label": "COMESA",
+   "swatch": [
+    526,
+    544,
+    22,
+    22
+   ]
+  },
+  {
+   "label": "SADC",
+   "swatch": [
+    526,
+    583,
+    22,
+    21
+   ]
+  },
+  {
+   "label": "COMESA and SADC",
+   "swatch": [
+    526,
+    624,
+    22,
+    20
+   ]
+  },
+  {
+   "label": "Eurasian Economic Community",
+   "swatch": [
+    526,
+    664,
+    22,
+    22
+   ]
+  },
+  {
+   "label": "South Asian Association",
+   "swatch": [
+    526,
+    703,
+    22,
+    21
+   ]
+  },
+  {
+   "label": "ASEAN",
+   "swatch": [
+    526,
+    760,
+    22,
+    21
+   ]
+  },
+  {
+   "label": "Pacific Islands Forum",
+   "swatch": [
+    526,
+    798,
+    22,
+    21
+   ]
+  },
+  {
+   "label": "No data",
+   "swatch": [
+    526,
+    837,
+    22,
+    21
+   ]
+  }
+ ],
+ "points": [
+  {
+   "label": "the group with the most countries in South America",
+   "x": 278,
+   "y": 307
+  }
+ ],
+ "question": {
+  "text": "Using Figure 7, which trading group in South America has the most member countries?",
+  "op": {
+   "type": "seriesAt",
+   "point": "the group with the most countries in South America"
+  }
+ }
+}
