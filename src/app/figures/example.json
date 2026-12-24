@@ -1,0 +1,138 @@
+{
+ "figure": "enzymes",
+ "question": "Which enzyme works faster at pH 8?",
+ "read": "24 December 2026",
+ "reading": {
+  "problem": null,
+  "title": "Enzyme reaction rates at different pH",
+  "kind": "line",
+  "unit": "units per minute",
+  "asks": {
+   "type": "argmax",
+   "entry": null,
+   "second_entry": null,
+   "at": "8",
+   "to": null,
+   "point": null,
+   "region": null
+  },
+  "plot": {
+   "x1": 152.76000000000002,
+   "y1": 30.24,
+   "x2": 725.8,
+   "y2": 430.64
+  },
+  "key": [
+   {
+    "label": "Enzyme P",
+    "also_labelled_on_figure": false,
+    "box": {
+     "x1": 158.84,
+     "y1": 517.44,
+     "x2": 214.32,
+     "y2": 529.76
+    }
+   },
+   {
+    "label": "Enzyme Q",
+    "also_labelled_on_figure": false,
+    "box": {
+     "x1": 389.88,
+     "y1": 517.44,
+     "x2": 445.35999999999996,
+     "y2": 529.76
+    }
+   }
+  ],
+  "categories": [
+   {
+    "label": "2",
+    "width": 0,
+    "x": 152.76000000000002,
+    "y": 430.64
+   },
+   {
+    "label": "3",
+    "width": 0,
+    "x": 224.2,
+    "y": 430.64
+   },
+   {
+    "label": "4",
+    "width": 0,
+    "x": 295.64,
+    "y": 430.64
+   },
+   {
+    "label": "5",
+    "width": 0,
+    "x": 367.84,
+    "y": 430.64
+   },
+   {
+    "label": "6",
+    "width": 0,
+    "x": 439.28,
+    "y": 430.64
+   },
+   {
+    "label": "7",
+    "width": 0,
+    "x": 511.48,
+    "y": 430.64
+   },
+   {
+    "label": "8",
+    "width": 0,
+    "x": 582.92,
+    "y": 430.64
+   },
+   {
+    "label": "9",
+    "width": 0,
+    "x": 654.36,
+    "y": 430.64
+   },
+   {
+    "label": "10",
+    "width": 0,
+    "x": 725.8,
+    "y": 430.64
+   }
+  ],
+  "ticks": [
+   {
+    "value": 0,
+    "x": 152.76000000000002,
+    "y": 430.64
+   },
+   {
+    "value": 10,
+    "x": 152.76000000000002,
+    "y": 350.56
+   },
+   {
+    "value": 20,
+    "x": 152.76000000000002,
+    "y": 270.48
+   },
+   {
+    "value": 30,
+    "x": 152.76000000000002,
+    "y": 190.4
+   },
+   {
+    "value": 40,
+    "x": 152.76000000000002,
+    "y": 110.32000000000001
+   },
+   {
+    "value": 50,
+    "x": 152.76000000000002,
+    "y": 30.24
+   }
+  ],
+  "points": [],
+  "regions": []
+ }
+}

@@ -9,38 +9,11 @@ import { snapSwatch } from "../src/engine/locate.ts";
 import { repairAndRetest } from "../src/engine/repair.ts";
 import { applyCondition, examine, readFigure } from "../src/engine/twin.ts";
 import type { Answer, FigureSpec, Raster } from "../src/engine/types.ts";
+import { proof } from "./proof.ts";
 import { readPng, strip, writePng } from "./png.ts";
 
 const all: Condition[] = ["color", "gray", "protan", "deutan", "tritan"];
 const say = (a?: Answer) => (!a ? undefined : a.kind === "number" ? a.value : a.text);
-
-/** What the repair did to the data: every value read again, and every changed pixel accounted for. */
-export function proof(im: Raster, spec: FigureSpec, fixed: Raster) {
-  const old = readFigure(im, spec), now = readFigure(fixed, spec, spec.kind === "line" ? 0 : 4);
-  let values = 0, moved = 0, worst = 0;
-  old.measured.values.forEach((row, s) => row.forEach((v, c) => {
-    if (Number.isNaN(v)) return;
-    values++;
-    const off = Math.abs(v - (now.measured.values[s]?.[c] ?? NaN)) / old.measured.tolerance;
-    if (!(off <= 1.5)) moved++;
-    if (Number.isFinite(off)) worst = Math.max(worst, off);
-  }));
-  for (const [place, s] of old.measured.at) { values++; if (now.measured.at.get(place) !== s) moved++; }
-  // Pixels may change on or right beside a coloured mark, or inside a key entry. Nowhere else.
-  const W = im.width, allowed = new Uint8Array(W * im.height), R = 12;
-  const allow = (x0: number, y0: number, x1: number, y1: number) => {
-    for (let y = Math.max(0, y0); y <= Math.min(im.height - 1, y1); y++) allowed.fill(1, y * W + Math.max(0, x0), y * W + Math.min(W - 1, x1) + 1);
-  };
-  for (const m of old.measured.masks) for (let p = 0; p < m.length; p++) if (m[p]) allow(p % W - R, Math.floor(p / W) - R, p % W + R, Math.floor(p / W) + R);
-  for (const s of old.swatches) allow(s.bounds[0] - 3, s.bounds[1] - 3, s.bounds[0] + s.bounds[2] + 3, s.bounds[1] + s.bounds[3] + 3);
-  let changed = 0, stray = 0;
-  for (let p = 0; p < allowed.length; p++) {
-    if ([0, 1, 2].every((c) => im.data[p * 4 + c] === fixed.data[p * 4 + c])) continue;
-    changed++;
-    if (!allowed[p]) stray++;
-  }
-  return { values, moved, worst: +worst.toFixed(2), changed: +(changed / allowed.length).toFixed(4), stray };
-}
 
 function score(file: string, images: string, out?: string) {
   const spec = JSON.parse(readFileSync(file, "utf8"));
@@ -77,7 +50,7 @@ if (!isMainThread) {
   const [specs, images, json, out] = process.argv.slice(2);
   if (!json) throw new Error("usage: node test/score.ts SPEC_DIR IMAGE_DIR OUT.json [STRIP_DIR]");
   if (out) mkdirSync(out, { recursive: true });
-  const queue = readdirSync(specs).filter((f) => f.endsWith(".json")).map((f) => `${specs}/${f}`);
+  const queue = readdirSync(specs).filter((f) => f.endsWith(".json") && (!process.env.ONLY || process.env.ONLY.split(",").includes(f.slice(0, -5)))).map((f) => `${specs}/${f}`);
   const rows: Record<string, unknown>[] = [];
   await Promise.all(Array.from({ length: Math.max(1, availableParallelism() >> 1) }, () => new Promise<void>((done) => {
     const w = new Worker(new URL(import.meta.url), { workerData: { images, out } });

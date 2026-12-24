@@ -5,12 +5,14 @@ import { fileURLToPath } from "node:url";
 import { fromReading, gaps, toSpec } from "../src/engine/locate.ts";
 import { examine } from "../src/engine/twin.ts";
 import type { FigureSpec } from "../src/engine/types.ts";
-import { findKey, readFigureWithAI } from "../src/server/reader.ts";
+import { Quota } from "../src/server/quota.ts";
+import { findKey, MODELS, readFigureWithAI } from "../src/server/reader.ts";
 import { readPng } from "./png.ts";
 
 const here = (p: string) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 const key = findKey(here(".env"));
 if (!key) throw new Error("No key in .env");
+const quota = new Quota(MODELS);
 const paper = JSON.parse(readFileSync(here("src/app/figures/paper.json"), "utf8")), only = process.argv.slice(2);
 const questions = paper.questions.filter((q: any) => !only.length || only.includes(q.number));
 
@@ -19,7 +21,7 @@ async function score(q: any) {
   const spec: FigureSpec = { ...paper.figures[q.figure], question: { text: q.text, op: q.op } };
   const lines = [`${q.number} ${q.figure}: ${q.text}`];
   try {
-    const raw = await readFigureWithAI({ image: readFileSync(file).toString("base64"), width: im.width, height: im.height, question: q.text }, key!) as any;
+    const raw = await readFigureWithAI({ image: readFileSync(file).toString("base64"), width: im.width, height: im.height, question: q.text, again: false }, quota, key!) as any;
     const seconds = ((Date.now() - start) / 1000).toFixed(0), { draft, problem } = fromReading(raw, im, q.text), missing = gaps(draft);
     const off = (name: string, got: { label: string; x: number }[] | undefined, want: { label: string; x: number }[] | undefined) =>
       want?.length ? `${name} ${want.filter((w) => got?.some((g) => g.label === w.label)).length}/${want.length}, worst ${Math.max(0, ...want.map((w) => Math.abs((got?.find((g) => g.label === w.label)?.x ?? NaN) - w.x)).filter(Number.isFinite)).toFixed(1)}px` : "";

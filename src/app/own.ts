@@ -1,9 +1,10 @@
 // Checking your own figure: add it, have it read or mark it by hand, confirm every position, then check.
 import { ASKABLE, blank, fromReading, gaps, NEEDS, snapSwatch, toSpec, type Draft, type Kind } from "../engine/locate.ts";
 import type { Box, FigureSpec, Op, Raster } from "../engine/types.ts";
+import { browserDisk, figureId, Readings } from "./readings.ts";
 
 export interface Finished { im: Raster; spec: FigureSpec; draft: Draft; byAI: boolean }
-interface Work { im: Raster; png: string; draft: Draft; byAI: boolean; problem?: string; id?: string }
+interface Work { im: Raster; png: string; draft: Draft; byAI: boolean; problem?: string; note?: string; id?: string }
 
 const $ = <T extends Element>(s: string, from: ParentNode = document) => from.querySelector(s) as T;
 const make = <K extends keyof HTMLElementTagNameMap>(tag: K, className = "", text = "") => { const e = document.createElement(tag); e.className = className; e.textContent = text; return e; };
@@ -33,7 +34,7 @@ export async function openPicture(file: Blob): Promise<{ im: Raster; png: string
     if (!blob) throw new Error("This picture could not be prepared. Try a smaller one.");
     if (blob.size > MAX_FILE) { scale *= 0.85; continue; }
     const { width, height, data } = c.getImageData(0, 0, canvas.width, canvas.height);
-    const png = await new Promise<string>((ok) => { const r = new FileReader(); r.onload = () => ok((r.result as string).split(",")[1]); r.readAsDataURL(blob); });
+    const png = await asText(blob);
     return { im: { width, height, data }, png };
   }
 }
@@ -55,12 +56,27 @@ const SENTENCES: Record<Op["type"], string> = {
 const WORDS: Record<string, string> = { entry: "", second: "or", at: "at", to: "to", point: "", region: "in" };
 const NUMERIC = ["value", "max", "min", "gap", "change"];
 
-export function setupOwn(done: (f: Finished, id?: string) => Promise<string | undefined>, leave: () => void) {
+const SENT_SIDE = 1024;
+/** The copy that goes to the AI. The original stays here, and the engine measures that one. */
+async function forSending(im: Raster, png: string): Promise<string> {
+  const scale = SENT_SIDE / Math.max(im.width, im.height);
+  if (scale >= 1) return png;
+  const from = new OffscreenCanvas(im.width, im.height), to = new OffscreenCanvas(Math.round(im.width * scale), Math.round(im.height * scale));
+  from.getContext("2d")!.putImageData(new ImageData(im.data as never, im.width, im.height), 0, 0);
+  const c = to.getContext("2d")!;
+  c.imageSmoothingQuality = "high";
+  c.drawImage(from, 0, 0, to.width, to.height);
+  return asText(await to.convertToBlob({ type: "image/png" }));
+}
+const asText = (blob: Blob) => new Promise<string>((ok) => { const r = new FileReader(); r.onload = () => ok((r.result as string).split(",")[1]); r.readAsDataURL(blob); });
+
+export function setupOwn(done: (f: Finished, id?: string) => Promise<string | undefined>, leave: () => void, measures: (im: Raster, spec: FigureSpec) => Promise<boolean>) {
   const section = $<HTMLElement>("#own"), intake = $<HTMLFormElement>("#intake"), marking = $<HTMLElement>("#marking");
   const drop = $<HTMLElement>("#drop"), file = $<HTMLInputElement>("#file"), question = $<HTMLTextAreaElement>("#own-question");
   const readButton = $<HTMLButtonElement>("#read"), handButton = $<HTMLButtonElement>("#by-hand"), privacy = $<HTMLElement>("#privacy"), trouble = $<HTMLElement>("#trouble");
   const wait = $<HTMLElement>("#reading"), groups = $<HTMLElement>("#groups"), overlay = $<SVGSVGElement>("#overlay"), problems = $<HTMLElement>("#problems"), go = $<HTMLButtonElement>("#go");
   const adult = $<HTMLInputElement>("#adult"), adultLine = $<HTMLElement>("#adult-line");
+  const remember = $<HTMLInputElement>("#remember"), forget = $<HTMLButtonElement>("#forget"), readings = new Readings();
   const title = $<HTMLElement>("#own-title"), detail = $<HTMLElement>("#own-detail");
   let picture: { im: Raster; png: string } | undefined, work: Work | undefined, ready = false, stop: AbortController | undefined;
   let placing: Group | undefined, chosen: { group: Group | "plot"; i: number } | undefined, opening = 0, opened: Promise<void> = Promise.resolve();
@@ -115,10 +131,11 @@ export function setupOwn(done: (f: Finished, id?: string) => Promise<string | un
     let reason: string | undefined;
     try { const r = await fetch("/api/read", { cache: "no-store" }), reply = await r.json(); ready = r.ok && reply.ready === true; reason = reply.reason; } catch { ready = false; }
     readButton.hidden = adultLine.hidden = !ready;
+    $<HTMLElement>("#remember-line").hidden = !ready && !remember.checked;
     handButton.className = ready ? "" : "main";
     privacy.textContent = ready
       ? "Reading sends the picture and question to Google’s Gemini on its free plan. Google may use them to improve its products, and its reviewers may see them, so don’t send unreleased papers. Marking by hand sends nothing. Your work lasts until you close or reload this page."
-      : `${reason === "place" ? "Google’s free AI plan doesn’t cover your country" : "AI reading is not switched on here"}, so you mark the key and axes yourself. Nothing leaves your browser, and your work lasts until you close or reload this page.`;
+      : `${reason === "place" ? "Google’s free AI plan doesn’t cover your country" : reason === "spent" ? "Today’s free AI readings are used up until midnight Pacific time" : "AI reading is not switched on here"}, so you mark the key and axes yourself. Nothing leaves your browser, and your work lasts until you close or reload this page.`;
   }
   const reading = (on: boolean) => {
     wait.hidden = !on;
@@ -133,6 +150,34 @@ export function setupOwn(done: (f: Finished, id?: string) => Promise<string | un
     showMarking();
   }
   handButton.onclick = () => void byHand();
+
+  // ---- readings kept on this computer
+  const showKept = () => { forget.hidden = !remember.checked; };
+  remember.onchange = async () => {
+    try {
+      if (remember.checked) { await readings.remember(browserDisk()); localStorage.setItem("remember", "yes"); }
+      else { localStorage.removeItem("remember"); await readings.forget(browserDisk()); }
+    } catch { remember.checked = false; complain("This browser doesn’t let the page save anything."); }
+    showKept();
+  };
+  forget.onclick = async () => { try { await readings.forget(browserDisk()); await readings.remember(browserDisk()); forget.textContent = "Forgotten"; setTimeout(() => { forget.textContent = "Forget them now"; }, 2000); } catch { complain("The saved readings could not be deleted. Clear this site’s data in your browser instead."); } };
+  void (async () => { try { if (localStorage.getItem("remember") === "yes") { await readings.remember(browserDisk()); remember.checked = true; } } catch { /* nothing is saved then */ } showKept(); })();
+
+  /** One of our figures, with what Gemini said about it earlier. It works without the AI. */
+  $<HTMLButtonElement>("#example").onclick = async () => {
+    if (stop) return;
+    complain();
+    try {
+      const example = await (await fetch(new URL("./figures/example.json", import.meta.url))).json();
+      const next = await openPicture(await (await fetch(new URL(`./figures/${example.figure}.png`, import.meta.url))).blob());
+      opening++;
+      picture = next; question.value = example.question;
+      paintPicture($("canvas", drop), next.im); drop.classList.add("filled");
+      const { draft, problem } = fromReading(example.reading, next.im, example.question);
+      work = { ...next, draft, problem, byAI: true, note: `This is our own figure. Gemini read it on ${example.read}, and that reading was saved. Nothing was sent just now.` };
+      showMarking();
+    } catch { complain("The example could not be loaded. Check the connection and try again."); }
+  };
   $<HTMLButtonElement>("#cancel").onclick = () => stop?.abort();
   async function read() {
     if (!await complete() || stop) return;
@@ -140,11 +185,36 @@ export function setupOwn(done: (f: Finished, id?: string) => Promise<string | un
     const { im, png } = picture!, text = question.value.trim(), mine = stop = new AbortController();
     reading(true);
     try {
-      const response = await fetch("/api/read", { method: "POST", signal: mine.signal, headers: { "content-type": "application/json" }, body: JSON.stringify({ image: png, width: im.width, height: im.height, question: text, adult: true }) });
-      const reply = await response.json().catch(() => undefined);
-      if (!response.ok || !reply) throw new Error(reply?.error ?? (response.status === 429 ? "You have used AI reading a lot in the last few minutes. Wait ten minutes, or mark the figure by hand." : "The figure could not be read. Try again, or mark it by hand."));
+      const post = async (body: object) => {
+        const response = await fetch("/api/read", { method: "POST", signal: mine.signal, headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, question: text, adult: true }) });
+        const reply = await response.json().catch(() => undefined);
+        if (!response.ok || !reply) throw new Error(reply?.error ?? (response.status === 429 ? "You have used AI reading a lot in the last few minutes. Wait ten minutes, or mark the figure by hand." : "The figure could not be read. Try again, or mark it by hand."));
+        return reply;
+      };
+      const figure = await figureId(im);
+      // The engine is the judge of a reading: it is good enough when the question can be measured from it, in full colour.
+      const usable = async (r: unknown) => { const { draft } = fromReading(r as never, im, text); try { return !gaps(draft).length && await measures(im, toSpec(im, draft)); } catch { return false; } };
+      let reply = await readings.find(figure, text), note = reply && "You had this read before, so nothing was sent this time.";
+      const parts = reply ? undefined : readings.parts(figure);
+      if (parts) {
+        // The figure is known, so only the new question and the names go out.
+        const names = (xs: any[]) => (xs ?? []).map((x) => x.label).filter(Boolean);
+        reply = { ...parts, ...await post({ names: { kind: parts.kind, key: names(parts.key), categories: names(parts.categories) } }) };
+        if (!await usable(reply)) reply = undefined; else note = "This figure was read before, so only the new question was sent.";
+      }
+      let good = !!reply;
+      if (!reply) {
+        const sent = { image: await forSending(im, png), width: im.width, height: im.height };
+        reply = await post(sent);
+        if (!(good = await usable(reply))) {
+          // One more try, by a stronger model. If that is no better, the visitor starts from the first reading.
+          const second = await post({ ...sent, again: true }).catch((e) => { if (mine.signal.aborted) throw e; });
+          if (second && await usable(second)) { reply = second; good = true; }
+        }
+      }
       const { draft, problem } = fromReading(reply, im, text);
-      work = { im, png, draft, problem, byAI: true };
+      if (good) await readings.keep(figure, text, reply).catch(() => { /* only a convenience */ });
+      work = { im, png, draft, problem, note, byAI: true };
       reading(false);
       showMarking();
     } catch (e) {
@@ -162,7 +232,7 @@ export function setupOwn(done: (f: Finished, id?: string) => Promise<string | un
     $<HTMLElement>("#stage").style.setProperty("--shape", String(work!.im.width / work!.im.height));
     overlay.setAttribute("viewBox", `0 0 ${work!.im.width} ${work!.im.height}`);
     view("marking");
-    const notes = work!.problem ? [`The AI noted: ${work!.problem}`] : [];
+    const notes = [...work!.note ? [work!.note] : [], ...work!.problem ? [`The AI noted: ${work!.problem}`] : []];
     if (work!.byAI && !work!.draft.ask.type) notes.push("The AI could not match this question to something Same Paper can measure. Choose the closest one, or try another question.");
     tell(notes);
     fill();

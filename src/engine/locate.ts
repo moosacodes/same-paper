@@ -1,7 +1,7 @@
 // Turns rough positions, from an AI reading or a person's hand, into something the engine can measure.
 // Nothing here is trusted: names must match, positions must be on the image, and pixels have the last word.
 import { chroma, deltaE76, toLab, type Lab } from "./color.ts";
-import { touching } from "./read.ts";
+import { readSwatch, touching } from "./read.ts";
 import type { Box, FigureSpec, Op, Raster } from "./types.ts";
 
 export type Kind = FigureSpec["kind"];
@@ -81,8 +81,11 @@ export function fromReading(raw: unknown, im: Raster, text: string): { draft: Dr
     const box = boxOf(b);
     return box && words(g.label) ? [{ label: words(g.label), box }] : [];
   }));
+  const rough = draft.series.map((s) => s.swatch);
   draft.series = draft.series.map((s) => ({ ...s, swatch: snapSwatch(im, s.swatch) }));
-  if (graph) snapAxes(im, draft);
+  findSamples(im, draft, rough);
+  if (graph) { followLabels(im, draft); snapAxes(im, draft); straighten(im, draft); }
+  growPlot(im, draft);
 
   const a = r.asks ?? {}, named = (x: unknown, xs: { label: string }[]) => xs.find((y) => y.label === words(x))?.label ?? xs.find((y) => loose(y.label) === loose(words(x)))?.label ?? "";
   if (ASKABLE[draft.kind].includes(a.type)) draft.ask = {
@@ -193,6 +196,160 @@ export function snapSwatch(im: Raster, [bx, by, bw, bh]: Box): Box {
   const l = Math.min(...own.map((s) => s.l)), t = Math.min(...own.map((s) => s.t)), r = Math.max(...own.map((s) => s.r)), b = Math.max(...own.map((s) => s.b));
   const left = Math.max(0, x0 + l - 4), top = Math.max(0, y0 + t - 4);
   return [left, top, Math.min(im.width, x0 + r + 4) - left, Math.min(im.height, y0 + b + 4) - top];
+}
+
+const middle = (xs: number[]) => [...xs].sort((a, b) => a - b)[xs.length >> 1];
+/** Numbers a constant step apart, within `slack` steps. */
+const even = (xs: number[], slack: number) => {
+  const step = (xs.at(-1)! - xs[0]) / (xs.length - 1);
+  return xs.length >= 3 && step !== 0 && xs.every((x, i) => Math.abs(x - xs[0] - i * step) <= Math.abs(step) * slack);
+};
+
+/** When a rough box missed its key sample, looks for the samples close by. They are used only if there are exactly as many as
+    the key has entries, and are then matched by their order on the page. Anything less certain is left for the person to place. */
+function findSamples(im: Raster, d: Draft, boxes: Box[]): void {
+  const n = boxes.length;
+  /** A good box has its sample in the middle. One that only touches a sample at its edge may belong to the entry above or below. */
+  const coloured = ([x, y, w, h]: Box) => { for (let v = Math.round(y + h * 0.3); v < Math.min(im.height, y + h * 0.7); v++) for (let u = Math.round(x); u < Math.min(im.width, x + w); u++) if (chroma(labAt(im, u, v)) > 15) return true; return false; };
+  const shared = d.series.some(({ swatch: [x, y, w, h] }, i) => d.series.some(({ swatch: s }, j) => j < i && Math.min(x + w, s[0] + s[2]) - Math.max(x, s[0]) > w / 2 && Math.min(y + h, s[1] + s[3]) - Math.max(y, s[1]) > h / 2));
+  if (n < 2 || boxes.every(coloured) && !shared) return;
+  /** Reading order: rows from top to bottom, and left to right along each row. */
+  const inOrder = <T>(xs: T[], at: (x: T) => Box) => {
+    const tall = Math.max(10, middle(xs.map((x) => at(x)[3])) * 0.8), cy = (x: T) => at(x)[1] + at(x)[3] / 2, rows: T[][] = [];
+    for (const x of [...xs].sort((a, b) => cy(a) - cy(b))) { const row = rows.at(-1); row && cy(x) - cy(row[0]) <= tall ? row.push(x) : rows.push([x]); }
+    return rows.map((r) => r.sort((a, b) => at(a)[0] - at(b)[0]));
+  };
+  const [px, py, pw, ph] = d.plot, u = Math.max(1, im.width / 760);
+  for (const pad of [12, 20, 30, 40, 60, 90, 120].map((p) => p * u)) {
+    const side = pad <= 40 * u ? Math.min(pad, 30 * u) : pad; // the figure itself is often just beside the key
+    const x0 = Math.max(0, Math.floor(Math.min(...boxes.map((b) => b[0])) - side)), y0 = Math.max(0, Math.floor(Math.min(...boxes.map((b) => b[1])) - pad));
+    const w = Math.min(im.width, Math.ceil(Math.max(...boxes.map((b) => b[0] + b[2])) + side)) - x0, h = Math.min(im.height, Math.ceil(Math.max(...boxes.map((b) => b[1] + b[3])) + pad)) - y0;
+    const ink: number[] = [];
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const X = x0 + x, Y = y0 + y;
+      if (X >= px && X < px + pw && Y >= py && Y < py + ph) continue;
+      if (chroma(labAt(im, X, Y)) > 15) ink.push(y * w + x);
+    }
+    const found: Box[] = [];
+    for (const g of touching(ink, w)) {
+      if (g.length < 6) continue;
+      const xs = g.map((i) => i % w), ys = g.map((i) => Math.floor(i / w)), l = Math.min(...xs), t = Math.min(...ys);
+      found.push([x0 + l, y0 + t, Math.max(...xs) - l + 1, Math.max(...ys) - t + 1]);
+    }
+    // The dashes of one line sample belong together.
+    found.sort((a, b) => a[0] - b[0]);
+    let samples: Box[] = [];
+    for (const f of found) {
+      const s = samples.find((s) => f[0] - s[0] - s[2] <= 10 * u && Math.abs(f[1] + f[3] / 2 - s[1] - s[3] / 2) <= 3 * u && Math.max(f[3], s[3]) <= 8 * u);
+      if (s) { const b = Math.max(s[1] + s[3], f[1] + f[3]); s[2] = f[0] + f[2] - s[0]; s[1] = Math.min(s[1], f[1]); s[3] = b - s[1]; } else samples.push([...f]);
+    }
+    // Specks left by compression are far smaller than a sample.
+    const largest = Math.max(...samples.map((s) => s[2] * s[3]));
+    samples = samples.filter((s) => s[2] * s[3] >= largest * 0.15);
+    if (samples.length > n) return;
+    // A sample cut off by the edge of the search needs a wider search.
+    if (samples.length < n || samples.some(([x, y, a, b]) => x <= x0 || y <= y0 || x + a >= x0 + w || y + b >= y0 + h)) continue;
+    const want = inOrder(d.series.map((s, i) => ({ s, box: boxes[i] })), (x) => x.box), got = inOrder(samples, (s) => s), wide = middle(samples.map((s) => s[2]));
+    // Samples of one key are alike in size and laid out in the same rows as the names.
+    if (samples.some((s) => s[2] > wide * 2 || s[2] < wide / 2) || want.map((r) => r.length).join() !== got.map((r) => r.length).join()) return;
+    want.flat().forEach(({ s }, i) => { s.swatch = snapSwatch(im, got.flat()[i]); });
+    return;
+  }
+}
+
+/** Widens a data box drawn a little too tight: out to the axis marks of a graph, or to the end of the key's colours elsewhere. */
+function growPlot(im: Raster, d: Draft): void {
+  let [l, t, w, h] = d.plot, r = l + w, b = t + h;
+  const far = 0.1, room = [im.width * far, im.height * far];
+  if (d.kind === "line" || d.kind === "bar") {
+    const xs = d.categories.flatMap((c) => [c.x - c.w / 2 - 2, c.x + c.w / 2 + 2]), ys = d.ticks.map((q) => q.y);
+    const to = [Math.min(l, ...xs), Math.min(t, ...ys.map((y) => y - 3)), Math.max(r, ...xs), Math.max(b, ...ys.map((y) => y + 3))];
+    // Anything further out is a misplaced mark, which the person has to see.
+    if (l - to[0] <= room[0]) l = to[0]; if (t - to[1] <= room[1]) t = to[1];
+    if (to[2] - r <= room[0]) r = to[2]; if (to[3] - b <= room[1]) b = to[3];
+  } else {
+    let inks: Lab[];
+    try { inks = d.series.map((s) => readSwatch(im, s.swatch, s.label).lab); } catch { return; }
+    const keys = d.series.map((s) => s.swatch), start = [l, t, r, b];
+    const drawn = (x: number, y: number) => x >= 0 && y >= 0 && x < im.width && y < im.height && !keys.some(([a, c, e, f]) => x >= a - 2 && x < a + e + 2 && y >= c - 2 && y < c + f + 2) && inks.some((q) => deltaE76(labAt(im, x, y), q) < 10);
+    const edge = (n: number, at: (i: number) => [number, number]) => { let k = 0; for (let i = 0; i < n; i++) if (drawn(...at(i))) k++; return k > 3; };
+    [l, t, r, b] = [Math.floor(l), Math.floor(t), Math.ceil(r), Math.ceil(b)];
+    for (let moved = true; moved;) {
+      moved = false;
+      if (start[0] - l < room[0] && edge(b - t, (i) => [l - 1, t + i])) { l--; moved = true; }
+      if (r - start[2] < room[0] && edge(b - t, (i) => [r, t + i])) { r++; moved = true; }
+      if (start[1] - t < room[1] && edge(r - l, (i) => [l + i, t - 1])) { t--; moved = true; }
+      if (b - start[3] < room[1] && edge(r - l, (i) => [l + i, b])) { b++; moved = true; }
+    }
+  }
+  l = Math.max(0, l); t = Math.max(0, t);
+  d.plot = [l, t, Math.min(im.width, r) - l, Math.min(im.height, b) - t];
+}
+
+/** Moves axis marks level with the labels printed beside them, when there are exactly as many labels, evenly spaced. */
+function followLabels(im: Raster, d: Draft): void {
+  const u = Math.max(1, im.width / 760), [px, py, pw, ph] = d.plot.map(Math.round) as Box;
+  const dark = (x: number, y: number) => { if (x < 0 || y < 0 || x >= im.width || y >= im.height) return false; const lab = labAt(im, x, y); return lab[0] < 65 && chroma(lab) < 25; };
+  /** Runs of positions that hold ink, joined across gaps of up to `gap`. */
+  const runs = (ink: boolean[], from: number, gap: number) => {
+    const out: [number, number][] = [];
+    ink.forEach((v, i) => { if (!v) return; const last = out.at(-1), at = from + i; last && at - last[1] <= gap + 1 ? last[1] = at : out.push([at, at]); });
+    return out;
+  };
+  const centres = (r: [number, number][]) => r.map(([a, b]) => (a + b + 1) / 2);
+  const range = (a: number, b: number) => Array.from({ length: Math.max(0, b - a) }, (_, i) => a + i);
+
+  const ticks = [...d.ticks].sort((a, b) => b.value - a.value), n = ticks.length;
+  if (n >= 3 && even(ticks.map((t) => t.value), 0.01)) {
+    const ys = range(Math.max(0, py - Math.round(ph * 0.15)), Math.min(im.height, py + ph + Math.round(ph * 0.25)));
+    // An axis line is dark nearly all the way down. Text is not.
+    const xs = range(px - Math.round(42 * u), px + Math.round(4 * u)).filter((x) => ys.filter((y) => dark(x, y)).length < ys.length * 0.4);
+    const rows = runs(ys.map((y) => xs.some((x) => dark(x, y))), ys[0], 1).filter(([a, b]) => b - a >= 5 * u && b - a <= 20 * u);
+    const at = centres(rows);
+    if (rows.length === n && even(at, 0.04)) ticks.forEach((t, k) => { if (Math.abs(t.y - at[k]) > 3 * u) t.y = at[k]; });
+  }
+  const cats = [...d.categories].sort((a, b) => a.x - b.x), m = cats.length;
+  if (m >= 3 && even(cats.map((c) => c.x), 0.12)) {
+    const xs = range(Math.max(0, px - Math.round(20 * u)), Math.min(im.width, px + pw + Math.round(pw * 0.1)));
+    const from = Math.max(0, py + ph - Math.round(ph * 0.1)), down = range(from, Math.min(im.height, py + ph + Math.round(60 * u)));
+    const across = down.map((y) => xs.filter((x) => dark(x, y)).length), axis = across.findLastIndex((k) => k > xs.length * 0.6);
+    const line = runs(across.map((k, i) => i > axis + 3 && k > 0), from, 1).find(([a, b]) => b - a >= 5 * u);
+    if (axis >= 0 && line) {
+      const ink = xs.map((x) => range(line[0], line[1] + 1).some((y) => dark(x, y)));
+      for (let gap = 3; gap <= 14; gap++) {
+        const words = runs(ink, xs[0], gap * u);
+        if (words.length !== m) continue;
+        const at = centres(words);
+        if (even(at, 0.05)) cats.forEach((c, k) => { if (Math.abs(c.x - at[k]) > 3 * u) c.x = at[k]; });
+        break;
+      }
+    }
+  }
+}
+
+/** Puts misplaced axis numbers right when the figure itself shows where they go. */
+function straighten(im: Raster, d: Draft): void {
+  const ticks = d.ticks.filter((t) => Number.isFinite(t.value)).sort((a, b) => a.value - b.value), n = ticks.length;
+  if (n < 3 || n !== d.ticks.length || !even(ticks.map((t) => t.value), 0.01)) return;
+  // 1. As many evenly spaced gridlines as there are numbers: the lowest number goes on the lowest line, and so on up.
+  const [px, py, pw, ph] = d.plot.map(Math.round) as Box, rows: number[] = [];
+  for (let y = Math.max(0, py - 24); y < Math.min(im.height, py + ph + 24); y++) {
+    let ink = 0, all = 0;
+    for (let x = Math.max(0, px + 4); x < Math.min(im.width, px + pw - 4); x++) { const lab = labAt(im, x, y); if (chroma(lab) >= 12) continue; all++; if (lab[0] < 96) ink++; } // bars hide parts of a gridline
+    if (all > 40 && ink / all >= 0.5) rows.push(y);
+  }
+  const lines: number[][] = [];
+  for (const y of rows) { const last = lines.at(-1); last && y - last.at(-1)! <= 1 ? last.push(y) : lines.push([y]); }
+  const at = lines.filter((l) => l.length <= 5).map((l) => (l[0] + l.at(-1)!) / 2).reverse();
+  if (at.length === n && even(at, 0.04)) { ticks.forEach((t, i) => { t.y = at[i]; }); return; }
+  // 2. Otherwise, when most of the numbers agree on one scale, the others move onto it.
+  let best: { y: (v: number) => number; ok: number } | undefined;
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+    const slope = (ticks[j].y - ticks[i].y) / (ticks[j].value - ticks[i].value), y = (v: number) => ticks[i].y + (v - ticks[i].value) * slope;
+    const ok = slope < 0 ? ticks.filter((t) => Math.abs(y(t.value) - t.y) <= 2).length : 0;
+    if (ok > (best?.ok ?? 0)) best = { y, ok };
+  }
+  if (best && best.ok < n && best.ok >= 3 && best.ok > n / 2) for (const t of ticks) if (Math.abs(best.y(t.value) - t.y) > 2) t.y = best.y(t.value);
 }
 
 /** Moves axis positions onto gridlines or tick marks when there is a clear one close by. */

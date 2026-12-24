@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="./app/style.css">
 <script type="module" src="./app/main.js"></script>
 </head>
-<body>
+<body class="trial">
 <header>
   <p class="name">Same Paper</p>
   <p class="purpose">Checks whether an exam question still works when its colour is lost.</p>
@@ -34,12 +34,15 @@
         <canvas role="img" aria-label="Your figure"></canvas>
         <p>Drop a picture of the figure here, or paste it.</p>
         <button type="button" id="choose">Choose a picture</button>
+        <button type="button" id="example" class="plain">Use one of ours</button>
         <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
       </div>
       <div class="asked">
         <label for="own-question">The question, word for word</label>
         <textarea id="own-question" rows="4" maxlength="1000"></textarea>
         <label class="adult" id="adult-line" hidden><input type="checkbox" id="adult"><span>I am 18 or over. Google requires this for AI reading.</span></label>
+        <label class="adult" id="remember-line" hidden><input type="checkbox" id="remember"><span>Remember readings on this computer for 30 days. This saves names and positions, never the picture.</span></label>
+        <button type="button" id="forget" class="plain" hidden>Forget them now</button>
         <p id="trouble" role="alert"></p>
         <div class="actions">
           <button type="submit" id="read" class="main" hidden>Read the figure</button>
@@ -63,7 +66,7 @@
   </section>
 
   <section class="bench" aria-label="Comparison">
-    <h1 id="headline" aria-live="polite">Two papers. Two different right answers.</h1>
+    <h1 id="headline" aria-live="polite" tabindex="-1">Try this one. It’s worth one mark.</h1>
     <p id="detail" class="detail"></p>
 
     <div class="desk" id="desk">
@@ -85,6 +88,7 @@
       <div class="handle" id="handle" role="slider" tabindex="0" aria-label="Colour removed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span>Drag down</span></div>
       <p class="busy" id="busy" role="status" hidden></p>
     </div>
+    <div id="attempt" class="attempt" role="group" aria-label="Your answer"></div>
 
     <div class="controls">
       <fieldset id="conditions">

@@ -36,7 +36,8 @@ export function readPng(path: string): Raster {
   return { width, height, data };
 }
 
-export function writePng(path: string, im: Raster) {
+export const writePng = (path: string, im: Raster) => writeFileSync(path, encodePng(im));
+export function encodePng(im: Raster): Buffer {
   const chunk = (type: string, body: Buffer) => {
     const out = Buffer.alloc(body.length + 12);
     out.writeUInt32BE(body.length, 0); out.write(type, 4, "latin1"); body.copy(out, 8);
@@ -47,7 +48,7 @@ export function writePng(path: string, im: Raster) {
   head.writeUInt32BE(im.width, 0); head.writeUInt32BE(im.height, 4); head.set([8, 6, 0, 0, 0], 8);
   const raw = Buffer.alloc((im.width * 4 + 1) * im.height);
   for (let y = 0; y < im.height; y++) raw.set(im.data.subarray(y * im.width * 4, (y + 1) * im.width * 4), y * (im.width * 4 + 1) + 1);
-  writeFileSync(path, Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk("IHDR", head), chunk("IDAT", deflateSync(raw)), chunk("IEND", Buffer.alloc(0))]));
+  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk("IHDR", head), chunk("IDAT", deflateSync(raw)), chunk("IEND", Buffer.alloc(0))]);
 }
 
 /** Places images side by side with a gap, for looking at results. */

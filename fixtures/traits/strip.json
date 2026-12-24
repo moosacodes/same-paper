@@ -1,0 +1,62 @@
+{
+ "name": "strip",
+ "kind": "map",
+ "plot": [
+  42,
+  32,
+  556,
+  356
+ ],
+ "series": [
+  {
+   "label": "0 to 10",
+   "swatch": [
+    84,
+    413,
+    62,
+    18
+   ]
+  },
+  {
+   "label": "11 to 20",
+   "swatch": [
+    154,
+    413,
+    62,
+    18
+   ]
+  },
+  {
+   "label": "21 to 30",
+   "swatch": [
+    224,
+    413,
+    62,
+    18
+   ]
+  },
+  {
+   "label": "31 to 40",
+   "swatch": [
+    294,
+    413,
+    62,
+    18
+   ]
+  }
+ ],
+ "points": [
+  {
+   "label": "the west",
+   "x": 170,
+   "y": 190
+  }
+ ],
+ "question": {
+  "text": "What does the key say about the west?",
+  "op": {
+   "type": "seriesAt",
+   "point": "the west"
+  }
+ }
+}

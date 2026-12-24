@@ -15,10 +15,10 @@ function hatch(k: number, x: number, y: number): boolean {
   const mod = (v: number, n: number) => ((v % n) + n) % n;
   switch (k % 6) {
     case 1: return mod(x + y, 8) < 3;
-    case 2: return mod(x, 7) < 2 && mod(y, 7) < 2;
-    case 3: return mod(x, 9) < 3 || mod(y, 9) < 3;
-    case 4: return mod(y, 8) < 4;
-    case 5: return mod(x, 8) < 4;
+    case 2: return mod(x, 9) < 3 || mod(y, 9) < 3;
+    case 3: return mod(y, 8) < 4;
+    case 4: return mod(x, 8) < 4;
+    case 5: return mod(x, 9) < 5 && mod(y, 9) < 5; // smaller dots fail the retest: one pixel of blur hides them
     default: return false;
   }
 }
@@ -272,6 +272,7 @@ export interface RepairReport {
   results: Result[];
   before: Answer;
   after: Answer;
+  /** The answer and every measured value are what they were. */
   answerKept: boolean;
   /** Series or places whose marks could not carry the new signal. These need redrawing by hand. */
   unmarked: string[];
@@ -285,8 +286,22 @@ export function repairAndRetest(im: Raster, spec: FigureSpec, conditions: Condit
   const old = readFigure(im, spec).measured;
   const before = answer(spec, old, identity);
   const reading = readFigure(image, spec, close);
-  const after = answer(spec, reading.measured, identity);
-  const answerKept = sameAnswer(before, after, old.tolerance * 1.5);
+  let after: Answer;
+  try { after = answer(spec, reading.measured, identity); } catch {
+    // The repaired copy can no longer be measured, so it must not be offered as fixed.
+    return { image, results: conditions.map((c) => examine(image, spec, c, close, reading)), before, after: before, answerKept: false, unmarked, passed: false };
+  }
+  // Every value on the figure must still read the same, not only the one that was asked about.
+  const now = reading.measured, valuesKept = old.values.every((row, s) => row.every((v, c) => Number.isNaN(v) || Math.abs(v - now.values[s][c]) <= old.tolerance * 1.5));
+  // A place keeps its colour around it. Its exact middle can be paper now, when the new shape is an outline.
+  const placesKept = (spec.points ?? []).every(({ label, x, y }) => {
+    const s = old.at.get(label);
+    if (s === undefined) return true;
+    for (let v = Math.max(0, Math.round(y) - 7); v <= Math.min(im.height - 1, y + 7); v++) for (let u = Math.max(0, Math.round(x) - 7); u <= Math.min(im.width - 1, x + 7); u++) if (now.masks[s][v * im.width + u]) return true;
+    return false;
+  });
+  const dataKept = valuesKept && placesKept;
+  const answerKept = dataKept && sameAnswer(before, after, old.tolerance * 1.5);
   const results = conditions.map((c) => examine(image, spec, c, close, reading));
   return { image, results, before, after, answerKept, unmarked, passed: answerKept && !unmarked.length && results.every((r) => r.verdict === "safe") };
 }

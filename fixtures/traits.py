@@ -14,7 +14,7 @@ class Page:
     def poly(s, pts, c, o="#222"): s.d.polygon([(x * 4, y * 4) for x, y in pts], fill=c, outline=o, width=4)
     def save(s, name, **spec):
         s.im.resize(s.size, Image.LANCZOS).save(f"{OUT}/{name}.png")
-        json.dump(dict(name=name, **spec), open(f"{OUT}/{name}.json", "w"), indent=1)
+        json.dump(dict(name=name, **spec), open(f"{OUT}/{name}.json", "w", newline="\n"), indent=1)
 
 key = lambda *a: [dict(label=l, swatch=list(b)) for l, b in a]
 ask = lambda text, **op: dict(text=text, op=op)
@@ -64,3 +64,29 @@ for i, (n, c) in enumerate(tops): p.poly([(x, b + g) for x, b, g in zip(xs, base
 for i, (n, c) in enumerate(tops): p.box(80, 404 + 26 * i, 20, 20, c); p.text(108, 406 + 26 * i, n)
 p.save("thin-band", kind="area", plot=[80, 60, 480, 320], series=key(*[(n, (76, 401 + 26 * i, 27, 26)) for i, (n, _) in enumerate(tops)]),
        points=[dict(label="start of year 4", x=260, y=140)], question=ask("Which source is the middle band at the start of year 4?", type="seriesAt", point="start of year 4"))
+
+# Stacked bars. The tallest stack top belongs to a thin segment, and one bar leaves a series out.
+def stacked(name, rows, cats, cols, q):
+    p = Page(640, 520); p.line([(80, 40), (80, 380), (560, 380)], "#222", 1)
+    for g in range(1, 5): p.line([(80, 380 - 68 * g), (560, 380 - 68 * g)], "#c8c9cb", 1); p.text(50, 372 - 68 * g, str(25 * g))
+    xs = [80 + 480 * (i + .5) / len(cats) for i in range(len(cats))]
+    for i, x in enumerate(xs):
+        y = 380
+        for (n, vs), c in zip(rows, cols):
+            h = vs[i] * 2.72
+            if h: p.poly([(x - 30, y - h), (x + 30, y - h), (x + 30, y), (x - 30, y)], c, None)
+            y -= h
+        p.text(x - 22, 386, cats[i])
+    for i, ((n, _), c) in enumerate(zip(rows, cols)): p.box(80 + 150 * (i % 3), 414 + 30 * (i // 3), 20, 20, c); p.text(108 + 150 * (i % 3), 416 + 30 * (i // 3), n)
+    p.save(name, kind="bar", plot=[82, 42, 476, 337], series=key(*[(n, (76 + 150 * (i % 3), 411 + 30 * (i // 3), 27, 26)) for i, (n, _) in enumerate(rows)]),
+           categories=[dict(label=c, x=x, w=60) for c, x in zip(cats, xs)], axis=dict(v0=0, y0=380, v1=100, y1=108), question=q, values=[v for _, v in rows])
+stacked("stacked", [("Coal", [48, 20, 30]), ("Gas", [22, 34, 0]), ("Wind", [9, 30, 41])], ["1990", "2005", "2020"], ["#b87033", "#3f8f5a", "#7a6fc0"],
+        ask("Which source is largest in 1990?", type="argmax", at="1990"))
+
+# A map key drawn as a strip: the squares touch, so no paper separates them.
+p = Page(640, 520); C = [("0 to 10", "#f6d6a8"), ("11 to 20", "#e39a5b"), ("21 to 30", "#4f9bbd"), ("31 to 40", "#8b2f3d")]
+A = [(60, 80), (220, 50), (300, 110), (290, 230), (220, 330), (130, 340), (70, 240)]; B = [(300, 110), (500, 60), (580, 150), (570, 280), (460, 340), (220, 330), (290, 230)]
+p.box(40, 30, 560, 360, None); p.poly(A, C[1][1]); p.poly(B, C[2][1])
+for i, (n, c) in enumerate(C): p.box(80 + 70 * i, 410, 70, 24, c); p.text(86 + 70 * i, 440, n)
+p.save("strip", kind="map", plot=[42, 32, 556, 356], series=key(*[(n, (84 + 70 * i, 413, 62, 18)) for i, (n, _) in enumerate(C)]),
+       points=[dict(label="the west", x=170, y=190)], question=ask("What does the key say about the west?", type="seriesAt", point="the west"))

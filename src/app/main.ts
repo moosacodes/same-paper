@@ -122,7 +122,11 @@ function printTo(target: number, ms: number) {
   moving = requestAnimationFrame(step);
 }
 
+/** What the visitor hears straight after trying the question. Any later action puts the usual text back. */
+let reveal: [string, string] | undefined;
+
 function headline(p: Papers): [string, string] {
+  if (reveal) return reveal;
   const [a, b] = p.pair, seen = SEEN[shown.condition], swap = `Paper B is paper A with ${a} and ${b} swapped in the key.`;
   const differ = say(p.answerA) !== say(p.answerB), done = printed > .985;
   if (unread(p)) return ["This question couldn’t be checked.", p.detail];
@@ -199,6 +203,7 @@ function fail(e: unknown) {
 }
 
 function setLaid(on: boolean) {
+  reveal = undefined;
   laid = on;
   lay.setAttribute("aria-pressed", String(on));
   lay.textContent = on ? "Separate the papers" : "Lay B on A";
@@ -219,6 +224,7 @@ let landing = 0;
 
 /** Shows the chosen question in the chosen view. A newer choice always wins over a slower, older one. */
 async function open(keepRepair = false) {
+  reveal = undefined;
   const mine = ++request, q = question, c = condition, pair = keepRepair && fixed ? fixed.papers.pair : undefined;
   const slow = setTimeout(() => mine === request && busy("Checking"), 160);
   lock(true);
@@ -275,7 +281,7 @@ const yours = setupOwn(async (finished, id) => {
   setPrinted(0);
   setTimeout(() => { if (question === q && printed === 0) printTo(1, 1900); }, 1500);
   return undefined;
-}, () => pick(question));
+}, () => pick(question), async (im, spec) => !unread(await run<Papers>({ task: "inspect", im, spec, condition: "color" })));
 let revision = 0;
 const openOwn = $<HTMLButtonElement>("#open-own");
 const showOwn = () => { ++request; busy(); $(".bench").hidden = true; };
@@ -296,6 +302,7 @@ async function markAll() {
 handle.onpointerdown = (e) => {
   e.preventDefault();
   handle.focus({ preventScroll: true });
+  reveal = undefined;
   handle.setPointerCapture(e.pointerId);
   cancelAnimationFrame(moving);
   const box = $("#sheet-a .figure").getBoundingClientRect(), grab = e.clientY - (box.top + box.height * printed);
@@ -316,6 +323,7 @@ handle.onkeydown = (e) => {
   if (e.key === "Enter" || e.key === " ") { e.preventDefault(); printTo(printed > .5 ? 0 : 1, 900); }
   if (to === undefined) return;
   e.preventDefault();
+  reveal = undefined;
   cancelAnimationFrame(moving);
   setPrinted(to);
 };
@@ -327,6 +335,7 @@ $("#conditions").onchange = (e) => {
   void markAll();
 };
 repairButton.onclick = async () => {
+  reveal = undefined;
   if (fixed) { fixed = undefined; return show(); }
   const mine = ++request;
   lock(true);
@@ -387,8 +396,30 @@ try {
   paper = await response.json();
   question = paper.questions[0];
   list();
-  setPrinted(0);
+  setPrinted(1);
   await open();
   void markAll();
-  setTimeout(() => { if (printed === 0) printTo(1, 1900); }, 1500);
-} catch (e) { fail(e); }
+  attempt();
+} catch (e) { document.body.classList.remove("trial"); fail(e); }
+
+/** The visitor sits the question first: one gray printout, nothing said about what is wrong with it. */
+function attempt() {
+  const p = papers!, q = question, choices = paper.figures[q.figure].regions!.map((r) => r.label);
+  const end = (said?: [string, string]) => {
+    document.body.classList.remove("trial");
+    $("#attempt").replaceChildren();
+    reveal = said;
+    spoken = "";
+    speak(); placeHandle();
+    if (said) { $("#headline").focus({ preventScroll: true }); scrollTo({ top: 0 }); setTimeout(() => { if (reveal) printTo(0, 1700); }, calm.matches ? 0 : 900); }
+  };
+  const [a, b] = [say(p.answerA), say(p.answerB)], why = `These are two different papers, and in gray they look the same. ${p.pair[0]} and ${p.pair[1]} have traded places in the key.`;
+  const choice = (text: string, said: [string, string]) => { const e = element("button", "", text) as HTMLButtonElement; e.type = "button"; e.onclick = () => end(said); return e; };
+  const skip = element("button", "plain", "Skip to the sample paper") as HTMLButtonElement;
+  skip.type = "button"; skip.onclick = () => { end(); printTo(0, 900); };
+  $("#attempt").replaceChildren(
+    ...choices.map((c) => choice(c, c === a || c === b ? [`${c} is right on one of these, and wrong on the other.`, why] : [`It isn’t ${c}. It’s ${a} on one paper and ${b} on the other.`, why])),
+    choice("I can’t tell", ["Nobody could.", why]), skip);
+  $("#headline").textContent = "Try this one. It’s worth one mark.";
+  $("#detail").textContent = "This is question 1 of our sample paper, printed in gray.";
+}

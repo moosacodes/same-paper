@@ -5,8 +5,9 @@ import { fileURLToPath } from "node:url";
 import { type Condition } from "../src/engine/color.ts";
 import { maskSeries } from "../src/engine/read.ts";
 import { repairAndRetest } from "../src/engine/repair.ts";
-import { examine, readFigure } from "../src/engine/twin.ts";
+import { examine, makeTwin, readFigure } from "../src/engine/twin.ts";
 import type { Raster } from "../src/engine/types.ts";
+import { proof } from "./proof.ts";
 import { readPng, writePng } from "./png.ts";
 
 // Each of these is a mistake the engine made on a real exam paper, redrawn with our own data.
@@ -67,4 +68,26 @@ test("a stacked chart in key order is never called broken, and a band too thin t
   const r = fix("thin-band", im, spec as never);
   assert.equal(r.passed, false, `${r.unmarked}`);
   assert.ok(r.unmarked.includes("Gas"), `${r.unmarked}`);
+});
+
+test("stacked bars are measured by the height of each segment, not by where it ends", () => {
+  const { im, spec } = load("stacked");
+  const { measured } = readFigure(im, spec);
+  spec.values.forEach((row: number[], s: number) => row.forEach((v, c) => assert.ok(Math.abs(measured.values[s][c] - v) < 1.5, `${s},${c}: ${measured.values[s][c]} for ${v}`)));
+  assert.equal((examine(im, spec, "color").answer as any)?.text, "Coal"); // Wind has the highest top edge
+  const r = fix("stacked", im, spec as never);
+  assert.ok(r.passed, JSON.stringify(r.results));
+  const p = proof(im, spec, r.image);
+  assert.deepEqual([p.moved, p.stray], [0, 0]);
+});
+
+test("a key drawn as a strip of touching squares is read, swapped and repaired", () => {
+  const { im, spec } = load("strip");
+  const r = examine(im, spec, "color");
+  assert.equal((r.answer as any)?.text, "11 to 20");
+  const { swatches } = readFigure(im, spec);
+  assert.ok(swatches.every((s) => s.joined));
+  const twin = readFigure(makeTwin(im, swatches[1], swatches[2]), spec).swatches;
+  assert.deepEqual([twin[1].color, twin[2].color], [swatches[2].color, swatches[1].color]);
+  assert.ok(fix("strip", im, spec as never).passed);
 });

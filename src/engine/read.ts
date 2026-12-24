@@ -5,6 +5,8 @@ export interface Swatch {
   color: RGB;
   lab: Lab;
   background: RGB;
+  /** One cell of a key whose squares touch, so there is no paper around it. */
+  joined?: true;
   /** Tight bounds of the swatch artwork, including soft edges. */
   bounds: Box;
 }
@@ -51,17 +53,30 @@ export function readSwatch(im: Raster, box: Box, label: string, strokes = false)
   }
   const background = commonest(edge)[0].color;
   const bgLab = toLab(...background);
+  // A box whose edge is a strong colour lies inside a cell of a strip, not around a separate key square.
+  const inside = !strokes && (bgLab[0] < 80 || chroma(bgLab) > 20) ? readJoined(im, [x0, y0, w, h]) : undefined;
+  if (inside) return inside;
   const solid = strokes ? undefined : readFilled(im, [x0, y0, w, h], bgLab); // line keys are strokes, not shapes
   if (solid) return { color: solid.color, lab: toLab(...solid.color), background, bounds: solid.bounds };
 
   const inks = commonest(all.filter((p) => deltaE76(toLab(...p), bgLab) > 12));
   const total = inks.reduce((n, c) => n + c.count, 0);
-  if (total < 12) throw new UnreadableError(`No colour was found in the key entry for ${label}.`);
+  if (total < 12) {
+    const cell = strokes ? undefined : readJoined(im, [x0, y0, w, h]);
+    if (cell) return cell;
+    throw new UnreadableError(`No colour was found in the key entry for ${label}.`);
+  }
   // Prefer the most colourful substantial ink: stray label text is black or gray.
-  const main = inks.filter((c) => c.count >= total * 0.08);
+  let main = inks.filter((c) => c.count >= total * (strokes ? 0.03 : 0.08));
+  if (strokes) {
+    // Compression tints the paper around a thin line. The line itself is what stands out most.
+    const far = (c: { color: RGB }) => deltaE76(toLab(...c.color), bgLab), most = Math.max(...main.filter((c) => chroma(toLab(...c.color)) > 10).map(far), 0);
+    main = main.filter((c) => far(c) >= most * 0.4);
+  }
   main.sort((a, b) => chroma(toLab(...b.color)) - chroma(toLab(...a.color)) || b.count - a.count);
   const vivid = main[0] ?? inks[0];
-  const color = (chroma(toLab(...vivid.color)) > 10 ? vivid : inks[0]).color;
+  const shade = (chroma(toLab(...vivid.color)) > 10 ? vivid : inks[0]).color;
+  const color = strokes ? fullInk(all, shade, background) : shade;
   const lab = toLab(...color);
 
   // Start from pixels in the key colour, then take in the faint or smeared parts of the same
@@ -101,6 +116,70 @@ export function readSwatch(im: Raster, box: Box, label: string, strokes = false)
   });
   const bounds = clip(im, [l - 2, t - 2, r - l + 5, b - t + 5]);
   return { color, lab, background, bounds };
+}
+
+/** A thin line is mostly soft edge, so its commonest shade can be a faded one. Follows that shade away from the paper to the full ink. */
+function fullInk(pixels: RGB[], shade: RGB, paper: RGB): RGB {
+  const way = shade.map((v, k) => v - paper[k]), size = Math.hypot(...way), pale = chroma(toLab(...shade));
+  const along = pixels.flatMap((p) => {
+    const d = p.map((v, k) => v - paper[k]), t = d.reduce((a, v, k) => a + v * way[k], 0) / size, off = Math.sqrt(Math.max(0, d.reduce((a, v) => a + v * v, 0) - t * t));
+    // Black label text lies in another direction from the paper, or has less colour than the line.
+    return t >= size * 0.9 && off <= t * 0.25 && chroma(toLab(...p)) >= pale * 0.8 ? [{ p, t }] : [];
+  }).sort((a, b) => b.t - a.t);
+  const deepest = along.slice(0, Math.max(3, Math.round(along.length * 0.25)));
+  const ink = [0, 1, 2].map((k) => Math.round(deepest.reduce((a, { p }) => a + p[k], 0) / deepest.length)) as RGB;
+  return along.length >= 6 && deltaE76(toLab(...ink), toLab(...shade)) > SAME_INK / 2 ? ink : shade;
+}
+
+/**
+ * Reads one cell of a key drawn as a strip, where the squares touch each other and no paper
+ * separates them. The box must lie inside a single flat colour that ends nearby on at least
+ * three sides, so a patch of tinted page is never taken for a key entry.
+ */
+function readJoined(im: Raster, [x0, y0, w, h]: Box): Swatch | undefined {
+  if (w < 5 || h < 5) return undefined;
+  const inner: RGB[] = [];
+  for (let y = y0 + Math.floor(h * 0.2); y < y0 + h * 0.8; y++) for (let x = x0 + Math.floor(w * 0.2); x < x0 + w * 0.8; x++) inner.push(px(im, x, y));
+  const color = [0, 1, 2].map((c) => inner.map((p) => p[c]).sort((a, b) => a - b)[inner.length >> 1]) as RGB;
+  const lab = toLab(...color);
+  const same = (x: number, y: number) => deltaE76(toLab(...px(im, x, y)), lab) <= SAME_INK / 2;
+  if (inner.filter((p) => deltaE76(toLab(...p), lab) <= SAME_INK / 2).length < inner.length * 0.45) return undefined; // a repaired cell carries a pattern
+
+  // Walk outwards from the middle until the colour stops. `end` is the last pixel inside the cell.
+  const cx = x0 + (w >> 1), cy = y0 + (h >> 1), reach = Math.max(w, h);
+  const pale = lab[0] > 92 && chroma(lab) < 8; // never step over the outline of a white cell onto the paper
+  const walk = (dx: number, dy: number, start: number) => {
+    const half = Math.floor((dx ? h : w) * 0.2);
+    let last = -1;
+    for (let d = 0; d <= start + reach; d++) {
+      const x = cx + dx * d, y = cy + dy * d;
+      if (x < 0 || y < 0 || x >= im.width || y >= im.height) return undefined;
+      let hits = 0;
+      for (let k = -half; k <= half; k++) {
+        const u = x + (dx ? 0 : k), v = y + (dx ? k : 0);
+        if (u >= 0 && v >= 0 && u < im.width && v < im.height && same(u, v)) hits++;
+      }
+      if (hits >= (2 * half + 1) * 0.3) last = d;
+      else if (d - last > (pale ? 0 : 4)) return Math.max(0, last); // stripes of a pattern are at most four pixels thick
+    }
+    return undefined;
+  };
+  const sides = [walk(-1, 0, w >> 1), walk(1, 0, w >> 1), walk(0, -1, h >> 1), walk(0, 1, h >> 1)];
+  if (sides.filter((s) => s !== undefined).length < 3) return undefined;
+
+  const around: RGB[] = [];
+  for (let y = Math.max(0, y0 - reach * 2); y < Math.min(im.height, y0 + h + reach * 2); y++) {
+    for (let x = Math.max(0, x0 - reach * 2); x < Math.min(im.width, x0 + w + reach * 2); x++) {
+      const p = px(im, x, y), l = toLab(...p);
+      if (l[0] > 85 && chroma(l) < 12) around.push(p);
+    }
+  }
+  if (!around.length) return undefined;
+  const background = commonest(around)[0].color;
+  // White cells count only when something closes all four sides.
+  if (deltaE76(lab, toLab(...background)) <= 12 && sides.some((s) => s === undefined)) return undefined;
+  const [l, r, t, b] = sides.map((s, i) => s ?? (i < 2 ? w >> 1 : h >> 1));
+  return { color, lab, background, bounds: clip(im, [cx - l, cy - t, l + r + 1, t + b + 1]), joined: true };
 }
 
 /**
@@ -301,6 +380,10 @@ export function measure(im: Raster, spec: FigureSpec, masks: Uint8Array[], swatc
     tolerance = Math.abs(perPixel) * 4; // each reading can be off by about two pixels
     const [, py, , ph] = clip(im, spec.plot);
     const toValue = (y: number) => axis.v0 + (y - axis.y0) * perPixel;
+    if (spec.kind === "bar" && isStacked(masks, W, categories, py, ph)) {
+      values = stackedValues(masks, W, categories, py, ph, axis.y0).map((row) => row.map((n) => n * Math.abs(perPixel)));
+      return { masks, pixels, values, tolerance, at, areas };
+    }
     values = masks.map((m) => categories.map((c) => {
       const y = spec.kind === "line" ? lineY(m, W, c.x, py, ph) : barTop(m, W, c, py, ph);
       return y === undefined ? NaN : toValue(y);
@@ -310,14 +393,38 @@ export function measure(im: Raster, spec: FigureSpec, masks: Uint8Array[], swatc
 }
 
 function columnY(m: Uint8Array, W: number, x: number, py: number, ph: number): number | undefined {
-  let sum = 0, n = 0;
-  for (let y = py; y < py + ph; y++) if (m[y * W + x]) { sum += y + 0.5; n++; }
-  return n ? sum / n : undefined;
+  // A line is in one place in each column. Marks far from the largest group are strays from another line.
+  let best: { sum: number; n: number } | undefined, group = { sum: 0, n: 0 }, last = -1e9;
+  for (let y = py; y < py + ph; y++) if (m[y * W + x]) {
+    if (y - last > 14) group = { sum: 0, n: 0 };
+    group.sum += y + 0.5; group.n++; last = y;
+    if (group.n > (best?.n ?? 0)) best = group;
+  }
+  return best && best.sum / best.n;
+}
+
+/** The marks within `reach` columns of x, without groups far smaller than the largest one: those are strays from another line. */
+function withoutSpecks(m: Uint8Array, W: number, x: number, reach: number, py: number, ph: number): Uint8Array {
+  const x0 = Math.max(0, x - reach), w = Math.min(W - 1, x + reach) - x0 + 1, GAP = 5, left = new Set<number>(), groups: number[][] = [];
+  for (let v = 0; v < ph; v++) for (let u = 0; u < w; u++) if (m[(py + v) * W + x0 + u]) left.add(v * w + u);
+  for (const first of left) {
+    left.delete(first);
+    const group = [first];
+    for (const p of group) {
+      const u = p % w, v = (p - u) / w;
+      for (let b = Math.max(0, v - GAP); b <= Math.min(ph - 1, v + GAP); b++) for (let a = Math.max(0, u - GAP); a <= Math.min(w - 1, u + GAP); a++) if (left.delete(b * w + a)) group.push(b * w + a);
+    }
+    groups.push(group);
+  }
+  const out = new Uint8Array(m.length), largest = Math.max(0, ...groups.map((g) => g.length));
+  for (const g of groups) if (g.length >= largest * 0.35) for (const p of g) out[(py + Math.floor(p / w)) * W + x0 + (p % w)] = 1;
+  return out;
 }
 
 /** Reads the line at x. If another line covers it there, interpolates from both sides. */
 function lineY(m: Uint8Array, W: number, cx: number, py: number, ph: number): number | undefined {
   const x = Math.floor(cx);
+  m = withoutSpecks(m, W, x, 14, py, ph);
   const here = columnY(m, W, x, py, ph);
   if (here !== undefined) return here;
   const reach = 14;
@@ -330,6 +437,64 @@ function lineY(m: Uint8Array, W: number, cx: number, py: number, ph: number): nu
   }
   if (l && r) return (l[1] * r[0] + r[1] * l[0]) / (l[0] + r[0]);
   return (l ?? r)?.[1];
+}
+
+/**
+ * First and last row of the longest marked stretch in a column. Gridlines and outlines can share the
+ * colour of a gray series, but they are only a pixel or two thick, so short stretches do not count.
+ */
+function extent(m: Uint8Array, W: number, x: number, py: number, ph: number): [number, number] | undefined {
+  let best: [number, number] | undefined, top = -1, last = -9;
+  for (let y = py; y < py + ph; y++) {
+    if (!m[y * W + x]) continue;
+    if (y - last > 3) top = y;
+    last = y;
+    if (y - top >= 2 && (!best || y - top > best[1] - best[0])) best = [top, y];
+  }
+  return best;
+}
+
+type Slot = { x: number; w?: number };
+const columns = (c: Slot) => {
+  const half = (c.w ?? 40) / 2, out: number[] = [];
+  for (let x = Math.ceil(c.x - half); x < c.x + half; x++) out.push(x);
+  return out;
+};
+
+/** Bars are stacked when different series are drawn one above the other, not side by side. */
+function isStacked(masks: Uint8Array[], W: number, categories: Slot[], py: number, ph: number): boolean {
+  let shared = 0, marked = 0;
+  for (const c of categories) {
+    const counts = columns(c).map((x) => masks.map((m) => !!extent(m, W, x, py, ph)));
+    if (masks.filter((_, s) => counts.filter((n) => n[s]).length >= 3).length < 2) continue;
+    for (const n of counts) {
+      const here = n.filter(Boolean).length;
+      if (here) marked++;
+      if (here > 1) shared++;
+    }
+  }
+  return marked > 0 && shared > marked * 0.5;
+}
+
+/**
+ * Height of each segment, in pixels. A series that is not in a bar counts as zero, but only when the
+ * segments that were found fill the bar down to the axis: otherwise something was missed.
+ */
+function stackedValues(masks: Uint8Array[], W: number, categories: Slot[], py: number, ph: number, y0: number): number[][] {
+  const out = masks.map(() => categories.map(() => NaN));
+  categories.forEach((c, k) => {
+    const found = masks.map((m) => {
+      const spans = columns(c).flatMap((x) => { const e = extent(m, W, x, py, ph); return e ? [e] : []; });
+      const mid = (i: 0 | 1) => spans.map((e) => e[i]).sort((a, b) => a - b)[spans.length >> 1];
+      return spans.length >= 3 ? { top: mid(0), size: mid(1) - mid(0) + 1 } : undefined;
+    });
+    const drawn = found.filter((f) => f !== undefined);
+    if (!drawn.length) return;
+    const height = y0 - Math.min(...drawn.map((f) => f.top)), filled = drawn.reduce((n, f) => n + f.size, 0);
+    const complete = Math.abs(height - filled) <= Math.max(4 * (drawn.length + 1), height * 0.1);
+    found.forEach((f, s) => { out[s][k] = f ? f.size : complete ? 0 : NaN; });
+  });
+  return out;
 }
 
 function barTop(m: Uint8Array, W: number, c: { x: number; w?: number }, py: number, ph: number): number | undefined {

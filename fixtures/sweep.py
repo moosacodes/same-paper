@@ -131,6 +131,7 @@ for num in range(count):
                 (names[i], cols[i], data[i], {"dash": DASHES[i]} if style == "dash" else {"marker": MARKS[i]} if style == "marker" else {})
                 for i in range(n)], 100, {"text": text, "op": op}, step=20, width=rnd.choice([2, 3, 4]), legend_order=order, quality=quality)
             note = style
+            made[1]["values"] = dict(zip(names, data))
         else:
             made = bar_chart("Readings by site", cats, [(names[i], cols[i], data[i]) for i in range(n)], 100,
                              {"text": text, "op": op}, step=20, legend_order=order, quality=quality)
@@ -144,6 +145,7 @@ for num in range(count):
                 p[i], p[j] = j, i
                 if ans(p) != ans(base) and same_gray(cols[i], cols[j]):
                     worst = "broken" if rank[i] > rank[j] or worst == "broken" else "uncertain"
+            made[1]["values"] = dict(zip(names, data))
             jitter(made[1])
             write(out, f"{seed}-{num:04d}-bar-{q}", made, {"gray": worst}, note)
             continue
@@ -157,6 +159,7 @@ for num in range(count):
         ans = lambda p: max(range(n), key=lambda l: vals[p[l]])
         made = pie_chart("Share by site", [(names[i], cols[i], vals[i]) for i in range(n)],
                          {"text": "Which has the largest share?", "op": {"type": "argmax"}}, legend_order=order, quality=quality)
+        made[1]["values"] = dict(zip(names, vals))
         mids, run = [], 0
         for v in vals:
             mids.append(360 * (run + v / 2) / total)

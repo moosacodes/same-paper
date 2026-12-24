@@ -6,7 +6,8 @@ import { stripTypeScriptTypes } from "node:module";
 import { dirname, extname, join, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { answer } from "./src/server/api.ts";
-import { findKey } from "./src/server/reader.ts";
+import { Quota } from "./src/server/quota.ts";
+import { findKey, MODELS } from "./src/server/reader.ts";
 
 const root = dirname(fileURLToPath(import.meta.url)), out = join(root, "dist");
 
@@ -50,8 +51,9 @@ if (process.argv.includes("--vercel")) buildForVercel(); else build();
 if (at > 0) {
   const port = Number(process.argv[at + 1] ?? 4173);
   const types: Record<string, string> = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".png": "image/png" };
+  const quota = new Quota(MODELS);
   createServer((req, res) => {
-    if (req.url === "/api/read") return void answer(req, res, { key: findKey(join(root, ".env")), hosted: false, hosts: [`localhost:${port}`, `127.0.0.1:${port}`] });
+    if (req.url === "/api/read") return void answer(req, res, { key: findKey(join(root, ".env")), hosted: false, quota, hosts: [`localhost:${port}`, `127.0.0.1:${port}`] });
     try {
       const path = normalize(decodeURIComponent(new URL(req.url!, "http://x").pathname)).replace(/^[\\/]+/, "") || "index.html";
       if (path === "index.html") build();

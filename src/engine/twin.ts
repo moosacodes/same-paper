@@ -35,10 +35,12 @@ export function applyCondition(im: Raster, transform: Transform): Raster {
 /** The twin: the same figure with two key entries exchanged. Every other pixel is untouched. */
 export function makeTwin(im: Raster, a: Swatch, b: Swatch): Raster {
   const out = copy(im);
-  for (const s of [a, b]) {
-    const [x, y, w, h] = s.bounds;
-    for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) out.data.set([...s.background, 255], (j * im.width + i) * 4);
-  }
+  const fill = ([x, y, w, h]: Box, c: readonly number[]) => {
+    for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) out.data.set([...c, 255], (j * im.width + i) * 4);
+  };
+  // Cells of a strip can differ in width, so their colours are exchanged and their edges stay put.
+  if (a.joined && b.joined) { fill(a.bounds, b.color); fill(b.bounds, a.color); return out; }
+  for (const s of [a, b]) fill(s.bounds, s.background);
   const paste = (from: Box, to: Box) => {
     const dx = Math.round(to[0] + to[2] / 2 - from[0] - from[2] / 2);
     const dy = Math.round(to[1] + to[3] / 2 - from[1] - from[3] / 2);
@@ -216,7 +218,8 @@ export function examine(im: Raster, spec: FigureSpec, condition: Condition, clos
       }
     }
     const missing = measured.pixels.findIndex((n) => n < 20);
-    if (missing >= 0) {
+    // Reading one place on a map does not need every key entry to be used somewhere on it.
+    if (missing >= 0 && spec.question.op.type !== "seriesAt") {
       return result("uncertain", "series-not-found", `The key colour for ${spec.series[missing].label} was not found in the figure.`);
     }
     const identity = spec.series.map((_, i) => i);
