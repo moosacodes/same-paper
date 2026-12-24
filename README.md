@@ -4,6 +4,8 @@ Same Paper finds exam questions that stop working when colour is lost, shows why
 
 Schools print colour exams in black and white, and some students cannot tell certain colours apart. A graph can look fine on screen and still leave a student guessing which line is which.
 
+**Try it:** https://same-paper.vercel.app
+
 ## How it works
 
 1. Take the figure and swap two entries in its key. Leave every other dot of ink alone. The result is a second, equally valid paper, usually with a different right answer.
