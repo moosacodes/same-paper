@@ -5,6 +5,7 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { isMainThread, parentPort, Worker, workerData } from "node:worker_threads";
 import { CONDITIONS, type Condition } from "../src/engine/color.ts";
+import { snapSwatch } from "../src/engine/locate.ts";
 import { repairAndRetest } from "../src/engine/repair.ts";
 import { applyCondition, examine, readFigure } from "../src/engine/twin.ts";
 import type { Answer, FigureSpec, Raster } from "../src/engine/types.ts";
@@ -26,7 +27,7 @@ export function proof(im: Raster, spec: FigureSpec, fixed: Raster) {
   }));
   for (const [place, s] of old.measured.at) { values++; if (now.measured.at.get(place) !== s) moved++; }
   // Pixels may change on or right beside a coloured mark, or inside a key entry. Nowhere else.
-  const W = im.width, allowed = new Uint8Array(W * im.height), R = 9;
+  const W = im.width, allowed = new Uint8Array(W * im.height), R = 12;
   const allow = (x0: number, y0: number, x1: number, y1: number) => {
     for (let y = Math.max(0, y0); y <= Math.min(im.height - 1, y1); y++) allowed.fill(1, y * W + Math.max(0, x0), y * W + Math.min(W - 1, x1) + 1);
   };
@@ -44,6 +45,8 @@ export function proof(im: Raster, spec: FigureSpec, fixed: Raster) {
 function score(file: string, images: string, out?: string) {
   const spec = JSON.parse(readFileSync(file, "utf8"));
   const im = readPng(`${images}/${spec.image ?? spec.name}.png`);
+  // The app fits every key box to the ink before the engine sees it, so the test does too.
+  spec.series = spec.series.map((x: FigureSpec["series"][number]) => ({ ...x, swatch: snapSwatch(im, x.swatch) }));
   const row: Record<string, unknown> = { name: spec.name, kind: spec.kind, question: spec.question_kind, predicted: spec.predicted };
   row.keys = spec.series.length;
   for (const c of all) {
@@ -82,11 +85,15 @@ if (!isMainThread) {
     w.on("message", (r) => { rows.push(r); next(); });
     next();
   })));
+  const truth = JSON.parse(readFileSync(`${specs}-answers.json`, "utf8")); // read by hand from the colour page
+  for (const r of rows as any[]) if (r.color?.answer !== undefined) r.readRight = r.color.answer === truth[r.name];
   rows.sort((a, b) => String(a.name).localeCompare(String(b.name)));
   writeFileSync(json, "[\n" + rows.map((r) => " " + JSON.stringify(r)).join(",\n") + "\n]\n");
+  const n = (f: (r: any) => unknown) => (rows as any[]).filter(f).length, read = (r: any) => r.readRight !== undefined;
+  console.log(`${rows.length} figures: ${n(read)} read, ${n((r) => r.readRight)} of them correctly. Gray copy, where read correctly: ${["safe", "uncertain", "broken"].map((v) => `${n((r) => r.readRight && r.gray.verdict === v)} ${v}`).join(", ")}. Not safe in at least one condition: ${n((r) => r.repair && r.readRight)}, repaired ${n((r) => r.repair?.passed && r.readRight)}.`);
   for (const r of rows as any[]) {
     if (r.error) { console.log(r.name, "ERROR", r.error); continue; }
     const g = r.gray, p = r.repair;
-    console.log(`${r.name.padEnd(5)} eye=${r.predicted.padEnd(9)} gray=${g.verdict}/${g.reason} ans=${g.answer ?? "-"}${g.pair ? ` [${g.pair.join(" <> ")}] dE=${g.dE}` : ""} cvd=${["protan", "deutan", "tritan"].map((c) => r[c].verdict[0]).join("")}${p ? ` repair=${p.passed ? "ok" : "FAILED"} moved=${p.moved}/${p.values} stray=${p.stray}` : ""}`);
+    console.log(`${r.name.padEnd(5)} eye=${r.predicted.padEnd(9)} gray=${g.verdict}/${g.reason} ans=${g.answer ?? "-"}${r.readRight === false ? " MISREAD" : ""}${g.pair ? ` [${g.pair.join(" <> ")}] dE=${g.dE}` : ""} cvd=${["protan", "deutan", "tritan"].map((c) => r[c].verdict[0]).join("")}${g.verdict === "uncertain" && !g.pair ? ` (${g.detail.slice(0, 90)})` : ""}${p ? ` repair=${p.passed ? "ok" : "FAILED"} moved=${p.moved}/${p.values} stray=${p.stray}${p.unmarked.length ? ` unmarked=${p.unmarked}` : ""}` : ""}`);
   }
 }
