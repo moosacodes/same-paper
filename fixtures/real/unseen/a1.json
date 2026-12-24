@@ -1,0 +1,3 @@
+{"name":"a1","image":"a1","source":"AQA 7037/1 June 2022, item 1","question_kind":"adapted","predicted":"uncertain","kind":"map","plot":[5,5,1240,825],
+"series":[{"label":"Probable climate change impact","swatch":[18,882,10,10]},{"label":"Possible climate change impact","swatch":[18,907,10,10]},{"label":"Probable direct human impact","swatch":[18,932,10,10]},{"label":"Possible direct human impact","swatch":[18,957,10,10]},{"label":"Probable natural variability","swatch":[18,982,10,10]}],"points":[{"label":"the topmost dot of the first entry","x":221,"y":39}],
+"question":{"text":"What does the key say about the topmost dot of the first entry?","op":{"type":"seriesAt","point":"the topmost dot of the first entry"}}}

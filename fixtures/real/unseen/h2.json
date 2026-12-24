@@ -1,0 +1,3 @@
+{"name":"h2","image":"h2","source":"AQA 7037/2 question papers, item 2","question_kind":"adapted","predicted":"safe","kind":"map","plot":[8,8,972,524],
+"series":[{"label":"$100bn or more","swatch":[28,605,26,14]},{"label":"$50-99.9bn","swatch":[28,634,26,15]},{"label":"$10-49.9bn","swatch":[28,664,26,14]},{"label":"$1-9.9bn","swatch":[28,694,26,14]}],"points":[{"label":"Norway","x":379,"y":63}],
+"question":{"text":"What does the key say about Norway?","op":{"type":"seriesAt","point":"Norway"}}}

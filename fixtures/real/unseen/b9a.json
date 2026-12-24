@@ -1,0 +1,4 @@
+{"name":"b9a","image":"b9a","source":"AQA 7037/1 June 2023, item 9a","question_kind":"adapted","predicted":"uncertain","kind":"bar","plot":[47,14,808,342],
+"series":[{"label":"Tasmania","swatch":[95,62,18,17]},{"label":"Victoria","swatch":[95,95,18,17]},{"label":"South Australia","swatch":[95,127,18,18]},{"label":"Capital Territory","swatch":[95,160,18,17]},{"label":"New South Wales","swatch":[95,192,18,18]},{"label":"Western Australia","swatch":[95,225,18,17]},{"label":"Queensland","swatch":[95,258,18,17]}],
+"categories":[{"label":"Aug","x":151,"w":44},{"label":"Oct","x":284,"w":44},{"label":"Nov","x":351,"w":44},{"label":"Dec","x":417,"w":44},{"label":"Jan","x":484,"w":44},{"label":"Feb","x":550,"w":44}],"axis":{"v0":0,"y0":356,"v1":6,"y1":14},
+"question":{"text":"Which is highest at Aug?","op":{"type":"argmax","at":"Aug"}}}

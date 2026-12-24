@@ -1,0 +1,4 @@
+{"name":"f7a","image":"f7a","source":"AQA 7037/2 November 2020, item 7a","question_kind":"adapted","predicted":"uncertain","kind":"bar","plot":[150,28,552,414],
+"series":[{"label":"PM2.5 pollution","swatch":[745,191,21,20]},{"label":"Household air pollution","swatch":[745,231,21,20]}],
+"categories":[{"label":"Low","x":196,"w":55},{"label":"Low middle","x":288,"w":55},{"label":"Middle","x":380,"w":55},{"label":"High middle","x":472,"w":55},{"label":"High","x":563,"w":55},{"label":"Global","x":655,"w":55}],"axis":{"v0":0,"y0":442,"v1":18,"y1":28},
+"question":{"text":"Which is highest at Low?","op":{"type":"argmax","at":"Low"}}}

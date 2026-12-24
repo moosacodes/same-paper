@@ -1,0 +1,3 @@
+{"name":"d11","image":"d11","source":"AQA 7037/1 November 2021, item 11","question_kind":"adapted","predicted":"broken","kind":"map","plot":[9,8,1487,291],
+"series":[{"label":"Tropical storm","swatch":[26,355,10,10]},{"label":"Extreme heat","swatch":[167,355,10,10]},{"label":"Drought and fires","swatch":[307,355,10,10]},{"label":"Flooding","swatch":[498,355,10,10]},{"label":"Coral bleaching","swatch":[655,355,10,10]}],"points":[{"label":"the topmost dot of the first entry","x":132,"y":70}],
+"question":{"text":"What does the key say about the topmost dot of the first entry?","op":{"type":"seriesAt","point":"the topmost dot of the first entry"}}}

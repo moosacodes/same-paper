@@ -1,0 +1,3 @@
+{"name":"f10a","image":"f10a","source":"AQA 7037/2 November 2020, item 10a","question_kind":"adapted","predicted":"safe","kind":"map","plot":[8,10,690,445],
+"series":[{"label":"Existing pipeline","swatch":[712,94,50,8]},{"label":"Planned pipeline","swatch":[712,122,50,8]}],"points":[{"label":"Nord Stream","x":473,"y":93}],
+"question":{"text":"What does the key say about Nord Stream?","op":{"type":"seriesAt","point":"Nord Stream"}}}

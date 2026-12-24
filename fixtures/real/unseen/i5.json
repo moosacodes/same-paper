@@ -1,0 +1,3 @@
+{"name":"i5","image":"i5","source":"AQA 8035/1 November 2020, item 5","question_kind":"exam","predicted":"safe","kind":"map","plot":[54,46,830,435],
+"series":[{"label":"Below 0","swatch":[224,562,63,14]},{"label":"0-0.5","swatch":[295,562,63,14]},{"label":"0.5-1","swatch":[366,562,64,14]},{"label":"1-1.5","swatch":[438,562,63,14]},{"label":"1.5-2","swatch":[509,562,63,14]},{"label":"2-2.5","swatch":[580,562,63,14]},{"label":"Above 2.5","swatch":[651,562,63,14]}],"points":[{"label":"land north of 60 degrees north","x":248,"y":60}],
+"question":{"text":"Areas north of 60°N will have the greatest increase in temperature. How large is it there?","op":{"type":"seriesAt","point":"land north of 60 degrees north"}}}

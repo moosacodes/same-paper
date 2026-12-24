@@ -1,0 +1,3 @@
+{"name":"d7","image":"d7","source":"AQA 7037/1 November 2021, item 7","question_kind":"adapted","predicted":"safe","kind":"map","plot":[20,80,845,922],
+"series":[{"label":"Boundary of glacier","swatch":[24,1058,48,6]},{"label":"Grounding line position","swatch":[24,1092,48,5]}],"points":[{"label":"the topmost line of the first entry","x":430,"y":107}],
+"question":{"text":"What does the key say about the topmost line of the first entry?","op":{"type":"seriesAt","point":"the topmost line of the first entry"}}}

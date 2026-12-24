@@ -1,0 +1,3 @@
+{"name":"d5","image":"d5","source":"AQA 7037/1 November 2021, item 5","question_kind":"adapted","predicted":"safe","kind":"map","plot":[8,8,570,660],
+"series":[{"label":"Accretion","swatch":[21,753,70,10]},{"label":"Erosion","swatch":[21,788,70,10]},{"label":"Stable","swatch":[21,822,70,10]},{"label":"No data","swatch":[21,857,70,10]}],"points":[{"label":"the Canary Islands","x":114,"y":622}],
+"question":{"text":"What does the key say about the Canary Islands?","op":{"type":"seriesAt","point":"the Canary Islands"}}}

@@ -1,0 +1,4 @@
+{"name":"m1a","image":"m1a","source":"AQA 8035/3 insert November 2020, item 1a","question_kind":"adapted","predicted":"safe","kind":"line","plot":[188,48,676,231],
+"series":[{"label":"Urban","swatch":[885,129,32,10]},{"label":"Rural","swatch":[885,188,32,10]}],
+"categories":[{"label":"1950","x":188},{"label":"1960","x":256},{"label":"1970","x":323},{"label":"1980","x":391},{"label":"1990","x":458},{"label":"2000","x":526},{"label":"2010","x":594},{"label":"2020","x":661},{"label":"2030","x":729},{"label":"2040","x":796},{"label":"2050","x":864}],"axis":{"v0":0,"y0":279,"v1":7000,"y1":48},
+"question":{"text":"Which is highest at 1950?","op":{"type":"argmax","at":"1950"}}}

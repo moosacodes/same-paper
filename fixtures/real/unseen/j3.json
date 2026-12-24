@@ -1,0 +1,3 @@
+{"name":"j3","image":"j3","source":"AQA 8035/1 November 2021, item 3","question_kind":"adapted","predicted":"safe","kind":"map","plot":[5,5,945,770],
+"series":[{"label":"Rising air","swatch":[9,816,50,5],"directLabel":true},{"label":"Sinking air","swatch":[9,848,50,5],"directLabel":true},{"label":"Surface wind","swatch":[9,880,50,5],"directLabel":true}],"points":[{"label":"the high pressure at the top","x":491,"y":84}],
+"question":{"text":"What does the key say about the high pressure at the top?","op":{"type":"seriesAt","point":"the high pressure at the top"}}}

@@ -1,0 +1,4 @@
+{"name":"a12b","image":"a12","source":"AQA 7037/1 June 2022, item 12b","question_kind":"adapted","predicted":"safe","kind":"line","plot":[501,492,290,116],
+"series":[{"label":"Elephant","swatch":[474,687,29,10]},{"label":"Giraffe","swatch":[474,707,29,10]}],
+"categories":[{"label":"1977","x":501},{"label":"1981","x":534},{"label":"1985","x":566},{"label":"1989","x":597},{"label":"1993","x":628},{"label":"1997","x":659},{"label":"2001","x":691},{"label":"2005","x":722},{"label":"2009","x":754},{"label":"2013","x":785}],"axis":{"v0":0,"y0":608,"v1":1600,"y1":492},
+"question":{"text":"Which is highest at 1977?","op":{"type":"argmax","at":"1977"}}}

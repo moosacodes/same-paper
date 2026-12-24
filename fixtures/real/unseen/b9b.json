@@ -1,0 +1,3 @@
+{"name":"b9b","image":"b9b","source":"AQA 7037/1 June 2023, item 9b","question_kind":"adapted","predicted":"uncertain","kind":"map","plot":[315,5,580,545],
+"series":[{"label":"Winter and spring","swatch":[30,248,16,16]},{"label":"Spring","swatch":[30,307,16,16]},{"label":"Spring and summer","swatch":[30,370,16,16]},{"label":"Summer","swatch":[30,429,16,16]},{"label":"Summer and autumn","swatch":[30,491,16,15]}],"points":[{"label":"Queensland","x":750,"y":194}],
+"question":{"text":"What does the key say about Queensland?","op":{"type":"seriesAt","point":"Queensland"}}}

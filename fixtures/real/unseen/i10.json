@@ -1,0 +1,3 @@
+{"name":"i10","image":"i10","source":"AQA 8035/1 November 2020, item 10","question_kind":"adapted","predicted":"safe","kind":"map","plot":[8,8,680,685],
+"series":[{"label":"Capital city","swatch":[702,50,11,11]},{"label":"Active wildfires","swatch":[703,80,9,9]}],"points":[{"label":"Brasilia","x":537,"y":379}],
+"question":{"text":"What does the key say about Brasilia?","op":{"type":"seriesAt","point":"Brasilia"}}}

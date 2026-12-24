@@ -1,0 +1,4 @@
+{"name":"m2a","image":"m2a","source":"AQA 8035/3 insert November 2020, item 2a","question_kind":"adapted","predicted":"uncertain","kind":"bar","plot":[182,58,607,324],
+"series":[{"label":"1990","swatch":[829,120,17,17]},{"label":"2000","swatch":[829,153,17,17]},{"label":"2010","swatch":[829,186,17,17]},{"label":"2014","swatch":[829,219,17,17]}],
+"categories":[{"label":"Sub-Saharan Africa","x":223,"w":54},{"label":"Southern Asia","x":296,"w":54},{"label":"South-eastern Asia","x":371,"w":54},{"label":"Eastern Asia","x":446,"w":54},{"label":"Northern Africa","x":521,"w":54},{"label":"Latin America and Caribbean","x":596,"w":54},{"label":"Western Asia","x":671,"w":54},{"label":"Oceania","x":746,"w":54}],"axis":{"v0":0,"y0":382,"v1":70,"y1":58},
+"question":{"text":"Which is highest at Sub-Saharan Africa?","op":{"type":"argmax","at":"Sub-Saharan Africa"}}}

@@ -1,0 +1,3 @@
+{"name":"k8","image":"k8","source":"AQA 8035/2 November 2020, item 8","question_kind":"adapted","predicted":"safe","kind":"map","plot":[5,8,535,920],
+"series":[{"label":"Below average","swatch":[560,111,19,18]},{"label":"Average","swatch":[560,145,19,19]},{"label":"Above average","swatch":[560,180,19,18]}],"points":[{"label":"Newcastle","x":440,"y":138}],
+"question":{"text":"What does the key say about Newcastle?","op":{"type":"seriesAt","point":"Newcastle"}}}

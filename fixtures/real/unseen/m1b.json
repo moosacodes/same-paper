@@ -1,0 +1,4 @@
+{"name":"m1b","image":"m1b","source":"AQA 8035/3 insert November 2020, item 1b","question_kind":"adapted","predicted":"safe","kind":"bar","plot":[7,50,870,280],
+"series":[{"label":"1950","swatch":[895,163,13,13]},{"label":"2007","swatch":[895,193,13,13]},{"label":"2030","swatch":[895,224,13,13]}],
+"categories":[{"label":"World","x":80,"w":113},{"label":"Africa","x":224,"w":113},{"label":"Asia","x":369,"w":113},{"label":"Europe","x":514,"w":113},{"label":"Latin America and Caribbean","x":659,"w":113},{"label":"North America","x":804,"w":113}],"axis":{"v0":0,"y0":330,"v1":60,"y1":150},
+"question":{"text":"Which is highest at World?","op":{"type":"argmax","at":"World"}}}

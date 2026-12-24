@@ -1,0 +1,4 @@
+{"name":"g1b","image":"g1b","source":"AQA 7037/2 November 2021, item 1b","question_kind":"adapted","predicted":"uncertain","kind":"bar","plot":[99,36,414,590],
+"series":[{"label":"North America and Oceania","swatch":[564,107,20,20]},{"label":"Europe","swatch":[564,142,20,21]},{"label":"Latin America and the Caribbean","swatch":[564,179,20,20]},{"label":"Asia","swatch":[564,215,20,20]},{"label":"Sub-Saharan Africa","swatch":[564,251,20,20]},{"label":"Middle East and North Africa","swatch":[564,287,20,20]}],
+"categories":[{"label":"August 1995","x":219,"w":118},{"label":"January 2016","x":395,"w":118}],"axis":{"v0":0,"y0":626,"v1":100,"y1":36},
+"question":{"text":"Which is highest at August 1995?","op":{"type":"argmax","at":"August 1995"}}}

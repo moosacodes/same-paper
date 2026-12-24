@@ -1,0 +1,3 @@
+{"name":"e6","image":"e6","source":"AQA 7037/2 June 2022, item 6","question_kind":"adapted","predicted":"broken","kind":"map","plot":[228,33,1188,888],
+"series":[{"label":"Africa","swatch":[266,124,8,8]},{"label":"Middle East, Central and South Asia","swatch":[266,165,8,8]},{"label":"Asia-Pacific","swatch":[266,248,8,8]},{"label":"South America","swatch":[266,292,8,8]},{"label":"Central America and Caribbean","swatch":[266,336,8,8]},{"label":"North America","swatch":[266,416,8,8]},{"label":"Europe","swatch":[266,459,8,8]}],"points":[{"label":"USA","x":1301,"y":237}],
+"question":{"text":"What does the key say about USA?","op":{"type":"seriesAt","point":"USA"}}}

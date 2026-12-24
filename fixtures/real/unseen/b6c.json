@@ -1,0 +1,4 @@
+{"name":"b6c","image":"b6c","source":"AQA 7037/1 June 2023, item 6c","question_kind":"adapted","predicted":"safe","kind":"bar","plot":[233,40,700,384],
+"series":[{"label":"Unprotected","swatch":[639,129,34,14]},{"label":"Protected","swatch":[639,160,34,14]}],
+"categories":[{"label":"Indonesia","x":269,"w":52},{"label":"Brazil","x":339,"w":52},{"label":"Australia","x":409,"w":52},{"label":"Mexico","x":479,"w":52},{"label":"Nigeria","x":549,"w":52},{"label":"Malaysia","x":619,"w":52},{"label":"Myanmar","x":689,"w":52},{"label":"Papua New Guinea","x":759,"w":52},{"label":"Bangladesh","x":829,"w":52},{"label":"Cuba","x":899,"w":52}],"axis":{"v0":0,"y0":424,"v1":30000,"y1":40},
+"question":{"text":"Which is highest at Indonesia?","op":{"type":"argmax","at":"Indonesia"}}}

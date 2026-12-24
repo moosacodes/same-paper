@@ -1,0 +1,3 @@
+{"name":"f3b","image":"f3b","source":"AQA 7037/2 November 2020, item 3b","question_kind":"adapted","predicted":"uncertain","kind":"map","plot":[15,20,945,650],
+"series":[{"label":"More than 25","swatch":[525,806,39,19]},{"label":"20-25","swatch":[525,843,39,19]},{"label":"15-19","swatch":[525,880,39,20]},{"label":"10-14","swatch":[525,918,39,19]},{"label":"5-9","swatch":[525,956,39,19]},{"label":"0-4","swatch":[525,993,39,19]}],"points":[{"label":"the country labelled 2","x":550,"y":112}],
+"question":{"text":"What does the key say about the country labelled 2?","op":{"type":"seriesAt","point":"the country labelled 2"}}}

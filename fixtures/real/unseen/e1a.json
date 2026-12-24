@@ -1,0 +1,4 @@
+{"name":"e1a","image":"e1a","source":"AQA 7037/2 June 2022, item 1a","question_kind":"adapted","predicted":"uncertain","kind":"line","plot":[211,40,633,367],
+"series":[{"label":"Antarctica","swatch":[20,519,56,10]},{"label":"West Antarctica","swatch":[20,550,56,10]},{"label":"East Antarctica","swatch":[20,580,56,10]},{"label":"Antarctic Peninsula","swatch":[20,611,56,10]}],
+"categories":[{"label":"1995","x":287},{"label":"2000","x":413},{"label":"2005","x":539},{"label":"2010","x":666},{"label":"2015","x":793}],"axis":{"v0":-4000,"y0":407,"v1":1000,"y1":40},
+"question":{"text":"Which is highest at 2005?","op":{"type":"argmax","at":"2005"}}}

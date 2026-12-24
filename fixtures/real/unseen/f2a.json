@@ -1,0 +1,3 @@
+{"name":"f2a","image":"f2a","source":"AQA 7037/2 November 2020, item 2a","question_kind":"adapted","predicted":"broken","kind":"pie","plot":[32,60,587,587],
+"series":[{"label":"Small-boat landing","swatch":[649,149,19,18]},{"label":"Ship cruise","swatch":[649,183,19,18]},{"label":"Small-boat cruising","swatch":[649,216,19,18]},{"label":"Station visit","swatch":[649,250,19,18]},{"label":"Kayaking","swatch":[649,284,19,18]},{"label":"Extended walk","swatch":[649,317,19,19]},{"label":"Swimming","swatch":[649,351,19,18]},{"label":"Ice landing","swatch":[649,385,19,18]},{"label":"Ice walk","swatch":[649,418,19,18]},{"label":"Other activities","swatch":[649,452,19,18]}],
+"question":{"text":"Which has the largest share?","op":{"type":"argmax"}}}

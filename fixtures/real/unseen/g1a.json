@@ -1,0 +1,3 @@
+{"name":"g1a","image":"g1a","source":"AQA 7037/2 November 2021, item 1a","question_kind":"adapted","predicted":"safe","kind":"area","plot":[223,35,720,354],
+"series":[{"label":"Europe","swatch":[31,492,20,20]},{"label":"Latin America and the Caribbean","swatch":[31,529,20,20]},{"label":"Asia","swatch":[31,565,20,20]},{"label":"Sub-Saharan Africa","swatch":[355,492,20,20]},{"label":"Middle East and North Africa","swatch":[355,529,20,20]}],"points":[{"label":"the largest band in 1960","x":281,"y":380}],
+"question":{"text":"What does the key say about the largest band in 1960?","op":{"type":"seriesAt","point":"the largest band in 1960"}}}

@@ -1,0 +1,4 @@
+{"name":"c3","image":"c3","source":"AQA 7037/1 November 2020, item 3","question_kind":"adapted","predicted":"safe","kind":"bar","plot":[70,819,852,328],
+"series":[{"label":"Low to medium risk","swatch":[26,87,31,18]},{"label":"High risk","swatch":[26,120,31,17]},{"label":"Very high risk","swatch":[26,152,31,18]}],
+"categories":[{"label":"Type 1","x":128,"w":83},{"label":"Type 2","x":233,"w":83},{"label":"Type 3","x":338,"w":83},{"label":"Type 4","x":443,"w":83},{"label":"Type 5","x":548,"w":83},{"label":"Type 6","x":653,"w":83},{"label":"Type 7","x":758,"w":83},{"label":"Total","x":863,"w":83}],"axis":{"v0":0,"y0":1147,"v1":90,"y1":819},
+"question":{"text":"Which is highest at Type 2?","op":{"type":"argmax","at":"Type 2"}}}

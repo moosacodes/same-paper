@@ -1,0 +1,4 @@
+{"name":"c9b","image":"c9b","source":"AQA 7037/1 November 2020, item 9b","question_kind":"adapted","predicted":"uncertain","kind":"bar","plot":[93,35,487,500],
+"series":[{"label":"Volcanic activity","swatch":[617,61,19,18]},{"label":"Drought","swatch":[617,98,19,18]},{"label":"Extreme temperature","swatch":[617,135,19,18]},{"label":"Wildfire","swatch":[617,194,19,18]},{"label":"Earthquake","swatch":[617,231,19,18]},{"label":"Landslide","swatch":[617,268,19,18]},{"label":"Storm","swatch":[617,304,19,18]},{"label":"Flood","swatch":[617,359,19,18]}],
+"categories":[{"label":"Occurrence","x":171,"w":104},{"label":"Number of deaths","x":336,"w":104},{"label":"Economic costs","x":501,"w":104}],"axis":{"v0":0,"y0":535,"v1":100,"y1":35},
+"question":{"text":"Which is highest at Number of deaths?","op":{"type":"argmax","at":"Number of deaths"}}}

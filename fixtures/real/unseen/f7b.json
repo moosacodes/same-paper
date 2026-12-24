@@ -1,0 +1,3 @@
+{"name":"f7b","image":"f7b","source":"AQA 7037/2 November 2020, item 7b","question_kind":"adapted","predicted":"uncertain","kind":"map","plot":[12,15,935,365],
+"series":[{"label":"More than 35","swatch":[30,308,32,14]},{"label":"25-35","swatch":[30,339,32,15]},{"label":"15-24","swatch":[30,370,32,15]},{"label":"10-14","swatch":[30,402,32,15]},{"label":"Less than 10","swatch":[30,434,32,15]}],"points":[{"label":"the largest patch","x":476,"y":166}],
+"question":{"text":"What does the key say about the largest patch?","op":{"type":"seriesAt","point":"the largest patch"}}}

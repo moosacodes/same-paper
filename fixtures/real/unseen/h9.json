@@ -1,0 +1,3 @@
+{"name":"h9","image":"h9","source":"AQA 7037/2 question papers, item 9","question_kind":"adapted","predicted":"broken","kind":"map","plot":[8,8,870,965],
+"series":[{"label":"Permian and Triassic","swatch":[35,1032,38,18]},{"label":"Carboniferous","swatch":[35,1071,38,17]},{"label":"Windermere","swatch":[35,1109,38,17]},{"label":"Borrowdale and Eycott","swatch":[35,1148,38,18]},{"label":"Skiddaw","swatch":[35,1217,38,18]},{"label":"Intrusive igneous","swatch":[35,1255,38,18]}],"points":[{"label":"Potts Gill","x":437,"y":142}],
+"question":{"text":"What does the key say about Potts Gill?","op":{"type":"seriesAt","point":"Potts Gill"}}}

@@ -1,0 +1,3 @@
+{"name":"l9","image":"l9","source":"AQA 8035/2 November 2021, item 9","question_kind":"adapted","predicted":"safe","kind":"map","plot":[8,10,980,490],
+"series":[{"label":"Low","swatch":[20,424,23,17]},{"label":"Medium","swatch":[20,454,23,16]},{"label":"High","swatch":[20,483,23,16]}],"points":[{"label":"the largest patch","x":697,"y":220}],
+"question":{"text":"What does the key say about the largest patch?","op":{"type":"seriesAt","point":"the largest patch"}}}

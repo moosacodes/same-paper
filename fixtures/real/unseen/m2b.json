@@ -1,0 +1,3 @@
+{"name":"m2b","image":"m2b","source":"AQA 8035/3 insert November 2020, item 2b","question_kind":"adapted","predicted":"safe","kind":"map","plot":[10,45,690,535],
+"series":[{"label":"0-40%","swatch":[26,456,18,17]},{"label":"41-70%","swatch":[26,490,18,17]},{"label":"71-100%","swatch":[26,523,18,18]},{"label":"No data","swatch":[26,557,18,17]}],"points":[{"label":"Ouagadougou","x":203,"y":250}],
+"question":{"text":"What does the key say about Ouagadougou?","op":{"type":"seriesAt","point":"Ouagadougou"}}}

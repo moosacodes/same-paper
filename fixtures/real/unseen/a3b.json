@@ -1,0 +1,3 @@
+{"name":"a3b","image":"a3b","source":"AQA 7037/1 June 2022, item 3b","question_kind":"adapted","predicted":"safe","kind":"map","plot":[30,15,620,550],
+"series":[{"label":"Highest on record","swatch":[716,114,42,48]},{"label":"Very much above average","swatch":[716,172,42,48]},{"label":"Above average","swatch":[716,230,42,48]},{"label":"Average","swatch":[716,288,42,48]},{"label":"Below average","swatch":[716,346,42,48]},{"label":"Very much below average","swatch":[716,404,42,48]},{"label":"Lowest on record","swatch":[716,462,42,48]}],"points":[{"label":"the largest patch","x":163,"y":149}],
+"question":{"text":"What does the key say about the largest patch?","op":{"type":"seriesAt","point":"the largest patch"}}}

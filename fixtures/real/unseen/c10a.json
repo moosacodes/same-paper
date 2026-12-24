@@ -1,0 +1,3 @@
+{"name":"c10a","image":"c10a","source":"AQA 7037/1 November 2020, item 10a","question_kind":"adapted","predicted":"uncertain","kind":"map","plot":[5,335,885,650],
+"series":[{"label":"Major hurricane","swatch":[26,98,35,10]},{"label":"Hurricane","swatch":[26,127,35,10]},{"label":"Tropical storm","swatch":[26,156,35,10]},{"label":"Tropical depression","swatch":[26,184,35,10]}],"points":[{"label":"the track on 9 October","x":283,"y":700}],
+"question":{"text":"What does the key say about the track on 9 October?","op":{"type":"seriesAt","point":"the track on 9 October"}}}

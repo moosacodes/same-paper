@@ -1,0 +1,3 @@
+{"name":"m1c","image":"m1c","source":"AQA 8035/3 insert November 2020, item 1c","question_kind":"adapted","predicted":"uncertain","kind":"map","plot":[50,50,975,495],
+"series":[{"label":"0-20%","swatch":[35,458,23,15]},{"label":"21-40%","swatch":[35,487,23,14]},{"label":"41-60%","swatch":[35,515,23,15]},{"label":"61-80%","swatch":[35,544,23,14]},{"label":"81-100%","swatch":[35,572,23,15]}],"points":[{"label":"the largest patch","x":512,"y":276}],
+"question":{"text":"What does the key say about the largest patch?","op":{"type":"seriesAt","point":"the largest patch"}}}

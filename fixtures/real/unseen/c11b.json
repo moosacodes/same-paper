@@ -1,0 +1,3 @@
+{"name":"c11b","image":"c11b","source":"AQA 7037/1 November 2020, item 11b","question_kind":"adapted","predicted":"safe","kind":"map","plot":[10,20,1410,580],
+"series":[{"label":"Improved","swatch":[34,418,36,26]},{"label":"Slightly improved","swatch":[34,466,36,25]},{"label":"Slightly degraded","swatch":[34,513,36,26]},{"label":"Degraded","swatch":[34,560,36,26]},{"label":"Highly degraded","swatch":[34,608,36,26]}],"points":[{"label":"the largest patch","x":746,"y":161}],
+"question":{"text":"What does the key say about the largest patch?","op":{"type":"seriesAt","point":"the largest patch"}}}

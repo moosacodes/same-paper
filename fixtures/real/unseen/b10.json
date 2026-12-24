@@ -1,0 +1,3 @@
+{"name":"b10","image":"b10","source":"AQA 7037/1 June 2023, item 10","question_kind":"adapted","predicted":"uncertain","kind":"map","plot":[8,8,790,900],
+"series":[{"label":"A, most hazardous","swatch":[29,1070,20,17]},{"label":"B, quite hazardous","swatch":[29,1105,20,17]},{"label":"C, not very hazardous","swatch":[29,1140,20,17]},{"label":"D, least hazardous","swatch":[29,1175,20,17]}],"points":[{"label":"Hamilton","x":403,"y":676}],
+"question":{"text":"What does the key say about Hamilton?","op":{"type":"seriesAt","point":"Hamilton"}}}

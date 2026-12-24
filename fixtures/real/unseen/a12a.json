@@ -1,0 +1,4 @@
+{"name":"a12a","image":"a12","source":"AQA 7037/1 June 2022, item 12a","question_kind":"adapted","predicted":"uncertain","kind":"line","plot":[63,487,361,134],
+"series":[{"label":"Buffalo","swatch":[29,687,29,10]},{"label":"Impala","swatch":[29,707,29,10]},{"label":"Sheep and goats","swatch":[158,687,29,10]},{"label":"Cattle","swatch":[158,707,29,10]}],
+"categories":[{"label":"1977","x":63},{"label":"1980","x":92},{"label":"1983","x":119},{"label":"1986","x":146},{"label":"1989","x":173},{"label":"1992","x":201},{"label":"1995","x":228},{"label":"1998","x":255},{"label":"2001","x":282},{"label":"2004","x":309},{"label":"2007","x":336},{"label":"2010","x":364},{"label":"2013","x":391},{"label":"2016","x":418}],"axis":{"v0":0,"y0":621,"v1":30000,"y1":487},
+"question":{"text":"Which is highest at 1977?","op":{"type":"argmax","at":"1977"}}}

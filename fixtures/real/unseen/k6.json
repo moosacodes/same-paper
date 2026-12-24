@@ -1,0 +1,3 @@
+{"name":"k6","image":"k6","source":"AQA 8035/2 November 2020, item 6","question_kind":"adapted","predicted":"broken","kind":"map","plot":[95,150,695,690],
+"series":[{"label":"Africa","swatch":[627,64,13,14]},{"label":"Australia","swatch":[627,91,13,13]},{"label":"Latin America and Caribbean","swatch":[627,117,13,14]},{"label":"Middle East","swatch":[627,162,13,13]},{"label":"Europe","swatch":[787,64,14,14]},{"label":"Asia","swatch":[787,91,14,13]},{"label":"North America","swatch":[787,117,14,14]},{"label":"Other countries","swatch":[787,144,14,13]}],"points":[{"label":"Thailand","x":437,"y":181}],
+"question":{"text":"What does the key say about Thailand?","op":{"type":"seriesAt","point":"Thailand"}}}

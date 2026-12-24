@@ -1,0 +1,4 @@
+{"name":"e5b","image":"e5b","source":"AQA 7037/2 June 2022, item 5b","question_kind":"adapted","predicted":"broken","kind":"line","plot":[191,93,709,354],
+"series":[{"label":"Water quality","swatch":[17,666,79,10]},{"label":"Number of invertebrate species","swatch":[17,697,79,10]}],
+"categories":[{"label":"May 1995","x":216},{"label":"Oct 1995","x":241},{"label":"Nov 1996","x":304},{"label":"May 1997","x":334},{"label":"Oct 1997","x":361},{"label":"May 2000","x":513},{"label":"Nov 2000","x":537},{"label":"Apr 2003","x":683},{"label":"Oct 2003","x":711},{"label":"Mar 2006","x":853},{"label":"Oct 2006","x":888}],"axis":{"v0":0,"y0":447,"v1":60,"y1":93},
+"question":{"text":"Which is highest at May 1995?","op":{"type":"argmax","at":"May 1995"}}}
