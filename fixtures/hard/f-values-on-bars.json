@@ -1,0 +1,64 @@
+{
+ "name": "f-values-on-bars",
+ "note": "numbers printed on the bars",
+ "expect": {
+  "gray": "broken"
+ },
+ "kind": "bar",
+ "plot": [
+  70,
+  50,
+  440,
+  340
+ ],
+ "series": [
+  {
+   "label": "Class 9A",
+   "swatch": [
+    542,
+    109,
+    30,
+    22
+   ]
+  },
+  {
+   "label": "Class 9B",
+   "swatch": [
+    542,
+    79,
+    30,
+    22
+   ]
+  }
+ ],
+ "question": {
+  "text": "Which class scored higher in Paper 1?",
+  "op": {
+   "type": "argmax",
+   "at": "Paper 1"
+  }
+ },
+ "categories": [
+  {
+   "label": "Paper 1",
+   "x": 143.3,
+   "w": 117.3
+  },
+  {
+   "label": "Paper 2",
+   "x": 290.0,
+   "w": 117.3
+  },
+  {
+   "label": "Paper 3",
+   "x": 436.7,
+   "w": 117.3
+  }
+ ],
+ "axis": {
+  "v0": 0,
+  "y0": 390,
+  "v1": 80,
+  "y1": 50
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "name": "08-map-key",
+ "note": "map key, no axes",
+ "expect": {
+  "gray": "broken",
+  "deutan": "broken"
+ },
+ "kind": "map",
+ "plot": [
+  70,
+  50,
+  440,
+  340
+ ],
+ "series": [
+  {
+   "label": "Woodland",
+   "swatch": [
+    542,
+    79,
+    30,
+    22
+   ]
+  },
+  {
+   "label": "Farmland",
+   "swatch": [
+    542,
+    109,
+    30,
+    22
+   ]
+  },
+  {
+   "label": "Urban",
+   "swatch": [
+    542,
+    139,
+    30,
+    22
+   ]
+  }
+ ],
+ "question": {
+  "text": "Name the land use at Q.",
+  "op": {
+   "type": "seriesAt",
+   "point": "Q"
+  }
+ },
+ "points": [
+  {
+   "label": "P",
+   "x": 201,
+   "y": 130
+  },
+  {
+   "label": "Q",
+   "x": 401,
+   "y": 130
+  },
+  {
+   "label": "R",
+   "x": 221,
+   "y": 290
+  },
+  {
+   "label": "S",
+   "x": 416,
+   "y": 290
+  }
+ ]
+}

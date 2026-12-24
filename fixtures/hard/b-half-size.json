@@ -1,0 +1,69 @@
+{
+ "name": "b-half-size",
+ "note": "small web image",
+ "expect": {
+  "gray": "broken"
+ },
+ "kind": "line",
+ "plot": [
+  35.0,
+  25.0,
+  220.0,
+  170.0
+ ],
+ "series": [
+  {
+   "label": "River Ashe",
+   "swatch": [
+    271.5,
+    40.5,
+    21.0,
+    9.0
+   ]
+  },
+  {
+   "label": "River Brock",
+   "swatch": [
+    271.5,
+    55.5,
+    21.0,
+    9.0
+   ]
+  }
+ ],
+ "question": {
+  "text": "Which river had the higher discharge in 2022?",
+  "op": {
+   "type": "argmax",
+   "at": "2022"
+  }
+ },
+ "categories": [
+  {
+   "label": "2016",
+   "x": 57.0
+  },
+  {
+   "label": "2018",
+   "x": 101.0
+  },
+  {
+   "label": "2020",
+   "x": 145.0
+  },
+  {
+   "label": "2022",
+   "x": 189.0
+  },
+  {
+   "label": "2024",
+   "x": 233.0
+  }
+ ],
+ "axis": {
+  "v0": 0,
+  "y0": 195.0,
+  "v1": 50,
+  "y1": 25.0
+ }
+}

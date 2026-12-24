@@ -1,0 +1,62 @@
+{
+ "name": "thin-band",
+ "kind": "area",
+ "plot": [
+  80,
+  60,
+  480,
+  320
+ ],
+ "series": [
+  {
+   "label": "Other",
+   "swatch": [
+    76,
+    401,
+    27,
+    26
+   ]
+  },
+  {
+   "label": "Gas",
+   "swatch": [
+    76,
+    427,
+    27,
+    26
+   ]
+  },
+  {
+   "label": "Wind",
+   "swatch": [
+    76,
+    453,
+    27,
+    26
+   ]
+  },
+  {
+   "label": "Hydro",
+   "swatch": [
+    76,
+    479,
+    27,
+    26
+   ]
+  }
+ ],
+ "points": [
+  {
+   "label": "start of year 4",
+   "x": 260,
+   "y": 140
+  }
+ ],
+ "question": {
+  "text": "Which source is the middle band at the start of year 4?",
+  "op": {
+   "type": "seriesAt",
+   "point": "start of year 4"
+  }
+ }
+}

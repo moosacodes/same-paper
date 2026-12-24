@@ -1,0 +1,10 @@
+{
+  "name": "same-paper",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "start": "node build.ts --serve 4173",
+    "test": "node --test \"test/*.test.ts\""
+  }
+}

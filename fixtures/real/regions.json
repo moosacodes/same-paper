@@ -1,0 +1,72 @@
+{
+ "name": "regions",
+ "predicted": "uncertain",
+ "kind": "map",
+ "plot": [
+  280,
+  130,
+  580,
+  322
+ ],
+ "series": [
+  {
+   "label": "Africa",
+   "swatch": [
+    148,
+    529,
+    18,
+    17
+   ]
+  },
+  {
+   "label": "Asia",
+   "swatch": [
+    148,
+    551,
+    18,
+    17
+   ]
+  },
+  {
+   "label": "Europe",
+   "swatch": [
+    148,
+    573,
+    18,
+    17
+   ]
+  },
+  {
+   "label": "North America",
+   "swatch": [
+    245,
+    529,
+    18,
+    17
+   ]
+  },
+  {
+   "label": "South America",
+   "swatch": [
+    245,
+    551,
+    18,
+    17
+   ]
+  }
+ ],
+ "points": [
+  {
+   "label": "USA",
+   "x": 761,
+   "y": 205
+  }
+ ],
+ "question": {
+  "text": "Which continent is the USA dot keyed to?",
+  "op": {
+   "type": "seriesAt",
+   "point": "USA"
+  }
+ }
+}

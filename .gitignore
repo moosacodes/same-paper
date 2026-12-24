@@ -1,0 +1,6 @@
+.env
+dist/
+.vercel/
+.claude/
+PLAN.md
+gate1-proof.png

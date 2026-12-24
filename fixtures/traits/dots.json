@@ -1,0 +1,88 @@
+{
+ "name": "dots",
+ "kind": "map",
+ "plot": [
+  42,
+  32,
+  556,
+  356
+ ],
+ "series": [
+  {
+   "label": "North",
+   "swatch": [
+    50,
+    410,
+    20,
+    20
+   ]
+  },
+  {
+   "label": "East",
+   "swatch": [
+    50,
+    434,
+    20,
+    20
+   ]
+  },
+  {
+   "label": "West",
+   "swatch": [
+    50,
+    458,
+    20,
+    20
+   ]
+  }
+ ],
+ "points": [
+  {
+   "label": "Corby",
+   "x": 90,
+   "y": 80
+  },
+  {
+   "label": "Cotgrave",
+   "x": 210,
+   "y": 130
+  },
+  {
+   "label": "Oadby",
+   "x": 330,
+   "y": 90
+  },
+  {
+   "label": "Cowes",
+   "x": 450,
+   "y": 170
+  },
+  {
+   "label": "Ossett",
+   "x": 120,
+   "y": 250
+  },
+  {
+   "label": "Goole",
+   "x": 260,
+   "y": 300
+  },
+  {
+   "label": "Coleford",
+   "x": 400,
+   "y": 290
+  },
+  {
+   "label": "Ockley",
+   "x": 520,
+   "y": 330
+  }
+ ],
+ "question": {
+  "text": "Which region is Cotgrave in?",
+  "op": {
+   "type": "seriesAt",
+   "point": "Cotgrave"
+  }
+ }
+}

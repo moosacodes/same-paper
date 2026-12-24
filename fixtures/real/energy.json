@@ -1,0 +1,72 @@
+{
+ "name": "energy",
+ "predicted": "uncertain",
+ "kind": "area",
+ "plot": [
+  234,
+  363,
+  631,
+  290
+ ],
+ "series": [
+  {
+   "label": "Other",
+   "swatch": [
+    102,
+    725,
+    25,
+    25
+   ]
+  },
+  {
+   "label": "Natural gas",
+   "swatch": [
+    102,
+    751,
+    25,
+    25
+   ]
+  },
+  {
+   "label": "Wind",
+   "swatch": [
+    102,
+    776,
+    25,
+    25
+   ]
+  },
+  {
+   "label": "Coal",
+   "swatch": [
+    238,
+    725,
+    25,
+    25
+   ]
+  },
+  {
+   "label": "Hydro",
+   "swatch": [
+    238,
+    751,
+    25,
+    25
+   ]
+  }
+ ],
+ "points": [
+  {
+   "label": "above coal, early 2017",
+   "x": 778,
+   "y": 402
+  }
+ ],
+ "question": {
+  "text": "Which source is the band directly above coal in early 2017?",
+  "op": {
+   "type": "seriesAt",
+   "point": "above coal, early 2017"
+  }
+ }
+}

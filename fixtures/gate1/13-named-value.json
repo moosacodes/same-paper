@@ -1,0 +1,70 @@
+{
+ "name": "13-named-value",
+ "note": "a number, but it needs the right line",
+ "expect": {
+  "gray": "broken"
+ },
+ "kind": "line",
+ "plot": [
+  70,
+  50,
+  440,
+  340
+ ],
+ "series": [
+  {
+   "label": "River Ashe",
+   "swatch": [
+    543,
+    81,
+    42,
+    18
+   ]
+  },
+  {
+   "label": "River Brock",
+   "swatch": [
+    543,
+    111,
+    42,
+    18
+   ]
+  }
+ ],
+ "question": {
+  "text": "What was the discharge of River Brock in 2024?",
+  "op": {
+   "type": "value",
+   "series": "River Brock",
+   "at": "2024"
+  }
+ },
+ "categories": [
+  {
+   "label": "2016",
+   "x": 114.0
+  },
+  {
+   "label": "2018",
+   "x": 202.0
+  },
+  {
+   "label": "2020",
+   "x": 290.0
+  },
+  {
+   "label": "2022",
+   "x": 378.0
+  },
+  {
+   "label": "2024",
+   "x": 466.0
+  }
+ ],
+ "axis": {
+  "v0": 0,
+  "y0": 390,
+  "v1": 50,
+  "y1": 50
+ }
+}

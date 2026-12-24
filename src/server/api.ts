@@ -1,0 +1,39 @@
+// Answers /api/read, both on this computer and on the hosted site.
+// GET says whether AI reading is available to this visitor. POST reads one figure.
+import type { IncomingMessage, ServerResponse } from "node:http";
+import { checkRequest, MAX_BODY, readFigureWithAI, ReaderError } from "./reader.ts";
+
+/** Gemini's free tier may not serve people in the EEA, the UK or Switzerland. Territories covered by the same rules are included. */
+const CLOSED = new Set(("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH "
+  + "AX GF GP MF MQ RE YT GI GG IM JE SJ").split(" "));
+
+export interface Site { key?: string; /** The hosted site must know where a visitor is. This computer does not check. */ hosted: boolean; hosts?: string[]; send?: typeof fetch }
+
+export function isOpenTo(country: unknown): boolean {
+  return typeof country === "string" && /^[A-Z]{2}$/.test(country) && country !== "XX" && !CLOSED.has(country);
+}
+
+export async function answer(req: IncomingMessage, res: ServerResponse, site: Site): Promise<void> {
+  const json = (status: number, body: unknown) => { res.writeHead(status, { "content-type": "application/json", "cache-control": "no-store" }).end(JSON.stringify(body)); };
+  const host = req.headers.host ?? "", open = !site.hosted || isOpenTo(req.headers["x-vercel-ip-country"]);
+  if (site.hosts && !site.hosts.includes(host)) return json(403, { error: "Not allowed." });
+  if (req.method === "GET") return json(200, { ready: !!site.key && open, reason: !site.key ? "off" : open ? undefined : "place" });
+  // Only our own page may ask, since every reading uses up the free allowance.
+  if (req.method !== "POST" || req.headers.origin !== `${site.hosted ? "https" : "http"}://${host}` || !req.headers["content-type"]?.startsWith("application/json")) return json(403, { error: "Not allowed." });
+  const left = new AbortController();
+  res.on("close", () => { if (!res.writableEnded) left.abort(); });
+  try {
+    if (!open) throw new ReaderError(451, "AI reading isn’t available in your country. You can mark the figure by hand.");
+    if (!site.key) throw new ReaderError(503, "AI reading is off because no API key is set. You can mark the figure by hand.");
+    const parts: Buffer[] = [];
+    let size = 0, body: any;
+    for await (const part of req) { size += part.length; if (size > MAX_BODY) throw new ReaderError(413, "This image file is too large."); parts.push(part); }
+    try { body = JSON.parse(Buffer.concat(parts).toString("utf8")); } catch { throw new ReaderError(400, "The request was not complete."); }
+    if (body?.adult !== true) throw new ReaderError(403, "Confirm that you are 18 or over to use AI reading.");
+    json(200, await readFigureWithAI(checkRequest(body), site.key, site.send ?? fetch, left.signal));
+  } catch (e) {
+    if (left.signal.aborted) return;
+    if (!(e instanceof ReaderError)) console.error(e);
+    json(e instanceof ReaderError ? e.status : 500, { error: e instanceof ReaderError ? e.message : "Something went wrong while reading the figure." });
+  }
+}

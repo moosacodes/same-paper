@@ -1,0 +1,70 @@
+{
+ "name": "pale",
+ "kind": "map",
+ "plot": [
+  42,
+  32,
+  556,
+  356
+ ],
+ "series": [
+  {
+   "label": "Ice",
+   "swatch": [
+    54,
+    399,
+    46,
+    33
+   ]
+  },
+  {
+   "label": "Grassland",
+   "swatch": [
+    54,
+    431,
+    46,
+    33
+   ]
+  },
+  {
+   "label": "Forest",
+   "swatch": [
+    54,
+    463,
+    46,
+    33
+   ]
+  }
+ ],
+ "regions": [
+  {
+   "label": "Westland",
+   "boxes": [
+    [
+     42,
+     40,
+     270,
+     320
+    ]
+   ]
+  },
+  {
+   "label": "Eastland",
+   "boxes": [
+    [
+     340,
+     40,
+     260,
+     320
+    ]
+   ]
+  }
+ ],
+ "question": {
+  "text": "Which land has the largest area of forest?",
+  "op": {
+   "type": "mostOf",
+   "series": "Forest"
+  }
+ }
+}

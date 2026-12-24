@@ -1,0 +1,69 @@
+{
+ "name": "sectors",
+ "predicted": "safe",
+ "kind": "line",
+ "plot": [
+  329,
+  338,
+  470,
+  422
+ ],
+ "series": [
+  {
+   "label": "Primary",
+   "swatch": [
+    174,
+    836,
+    57,
+    12
+   ]
+  },
+  {
+   "label": "Secondary",
+   "swatch": [
+    174,
+    860,
+    57,
+    12
+   ]
+  },
+  {
+   "label": "Service",
+   "swatch": [
+    174,
+    885,
+    57,
+    12
+   ]
+  }
+ ],
+ "categories": [
+  {
+   "label": "1966",
+   "x": 330
+  },
+  {
+   "label": "1996",
+   "x": 608
+  },
+  {
+   "label": "2016",
+   "x": 797
+  }
+ ],
+ "axis": {
+  "v0": 0,
+  "y0": 762,
+  "v1": 90,
+  "y1": 337
+ },
+ "question": {
+  "text": "Calculate the difference between employment in primary and secondary industry in 2016.",
+  "op": {
+   "type": "gap",
+   "a": "Primary",
+   "b": "Secondary",
+   "at": "2016"
+  }
+ }
+}

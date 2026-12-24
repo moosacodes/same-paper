@@ -1,0 +1,51 @@
+{
+ "name": "11-pie-in-order",
+ "note": "slices run clockwise from twelve in key order",
+ "expect": {
+  "gray": "uncertain"
+ },
+ "kind": "pie",
+ "plot": [
+  70,
+  50,
+  440,
+  340
+ ],
+ "series": [
+  {
+   "label": "Wind",
+   "swatch": [
+    542,
+    79,
+    30,
+    22
+   ]
+  },
+  {
+   "label": "Solar",
+   "swatch": [
+    542,
+    109,
+    30,
+    22
+   ]
+  },
+  {
+   "label": "Gas",
+   "swatch": [
+    542,
+    139,
+    30,
+    22
+   ]
+  }
+ ],
+ "question": {
+  "text": "Which source supplied more, wind or solar?",
+  "op": {
+   "type": "compare",
+   "a": "Wind",
+   "b": "Solar"
+  }
+ }
+}

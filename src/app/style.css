@@ -1,0 +1,194 @@
+/* The interface has no hue anywhere: colour belongs to the figures, so its loss is felt.
+   The surround is the neutral gray used in print viewing booths. Type is the exam hall's own Arial. */
+:root {
+  --booth: #b9b9b9; --shade: #a6a6a6; --ink: #111; --quiet: #3d3d3d; --paper: #fff;
+  --print: 0; --move: 520ms cubic-bezier(.3, .05, .2, 1);
+  font: 16px/1.45 Arial, "Liberation Sans", Helvetica, sans-serif; color: var(--ink); background: var(--booth);
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { min-height: 100vh; display: flex; flex-direction: column; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+header { width: 100%; max-width: 1860px; margin: 0 auto; display: flex; align-items: baseline; gap: 24px; padding: 18px 32px 0; }
+.name { font-weight: 700; font-size: 20px; letter-spacing: -.02em; }
+.purpose { color: var(--quiet); flex: 1; }
+.plain { background: none; border: 0; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+main { flex: 1; align-content: start; display: grid; grid-template-columns: 226px minmax(0, 1fr); gap: 40px; padding: 22px 32px 28px; max-width: 1860px; width: 100%; margin: 0 auto; }
+
+nav h2 { font-size: 16px; margin-bottom: 10px; }
+.questions { list-style: none; padding: 0; margin: 0 -10px; }
+.questions .number { align-self: center; }
+.questions button { display: grid; grid-template-columns: auto 1fr 26px; gap: 11px; align-items: center; width: 100%; text-align: left; background: none; border: 0; padding: 9px 10px; cursor: pointer; line-height: 1.2; }
+.questions button:hover { background: var(--shade); }
+.questions [aria-current="true"] { background: var(--paper) !important; }
+.number { display: inline-flex; align-self: start; font-weight: 700; font-size: 14px; line-height: 1; }
+.number b { border: 1.5px solid var(--ink); width: 20px; height: 22px; display: grid; place-items: center; background: var(--paper); }
+.number b + b { border-left: 0; }
+.number i { font-style: normal; width: 9px; text-align: center; align-self: end; }
+.mark { width: 26px; height: 26px; fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.note { color: var(--quiet); font-size: 14px; margin-top: 16px; }
+
+.bench { min-width: 0; display: flex; flex-direction: column; }
+h1 { font-size: clamp(27px, 3.05vw, 46px); line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
+.detail { margin: 9px 0 18px; max-width: 74ch; min-height: 1.45em; color: var(--quiet); }
+
+.desk { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; --shift: calc(50% + 14px); }
+.sheet { background: var(--paper); padding: 14px 24px 20px; display: flex; flex-direction: column; min-width: 0; overflow: clip; box-shadow: 0 1px 0 #8d8d8d; }
+#sheet-a, #sheet-b { transition: transform var(--move); }
+.which { font-weight: 700; margin-bottom: 8px; min-height: 1.45em; }
+.figure { position: relative; aspect-ratio: var(--shape, 1.357); }
+.figure canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.figure .seen { clip-path: inset(0 0 calc(100% - var(--print) * 100%) 0); }
+.bar { position: absolute; left: -50vw; right: -50vw; top: calc(var(--print) * 100%); height: 3px; margin-top: -1.5px; background: var(--ink); }
+
+.ask { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin-top: 16px; }
+.ask .marks { grid-column: 1 / -1; text-align: right; font-weight: 700; font-size: 14px; }
+.ask .answer { grid-column: 1 / -1; border-bottom: 1.5px solid var(--ink); font-size: 25px; font-weight: 700; letter-spacing: -.02em; line-height: 1.5; min-height: 1.5em; }
+
+.handle { position: absolute; left: calc(50% - 32px); width: 64px; height: 64px; display: grid; place-items: center; text-align: center; background: var(--ink); color: #fff; border-radius: 50%; font-size: 13px; line-height: 1.1; cursor: ns-resize; touch-action: none; user-select: none; transform: translateY(-50%); }
+.handle:hover { background: #000; }
+.failed .desk, .failed .controls, .failed .outcome > :not(#edit) { display: none; }
+.busy { position: absolute; inset: auto auto 12px 12px; background: var(--ink); color: #fff; padding: 6px 12px; }
+
+/* Laying one paper on the other. The third sheet holds what remains once equal pixels cancel. */
+#sheet-c { position: absolute; inset: 0 auto 0 50%; width: calc(50% - 14px); transform: translateX(-50%); opacity: 0; visibility: hidden; transition: opacity 700ms ease 0ms, visibility 0s 700ms; }
+.laid #sheet-a { transform: translateX(var(--shift)); }
+.laid #sheet-b { transform: translateX(calc(var(--shift) * -1)); }
+.landed #sheet-c { opacity: 1; visibility: visible; transition: opacity 700ms ease; }
+.landed .handle { left: calc(25% - 7px - 32px); }
+#sheet-c .answer + .answer { margin-top: 4px; }
+.both { display: flex; justify-content: space-between; align-items: baseline; }
+.both small { font-size: 14px; font-weight: 400; letter-spacing: 0; }
+
+.controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 28px; margin-top: 20px; align-items: center; }
+fieldset { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; }
+legend { float: left; font-weight: 700; margin-right: 18px; padding: 0; }
+label { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; cursor: pointer; }
+input[type="radio"] { appearance: none; width: 26px; height: 16px; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--paper); cursor: pointer; } /* the oval on a multiple-choice paper */
+input[type="radio"]:checked { background: var(--ink); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.actions button, dialog .main, .wide, .drop button { min-height: 46px; padding: 0 20px; background: var(--paper); border: 1.5px solid var(--ink); cursor: pointer; font-weight: 700; }
+.actions button:hover:not(:disabled), .wide:hover, .drop button:hover:not(:disabled) { background: #e6e6e6; }
+.actions .main, dialog .main { background: var(--ink); color: #fff; }
+.actions .main:hover:not(:disabled), dialog .main:hover { background: #333; }
+.actions button:disabled { opacity: .5; cursor: default; }
+.outcome { display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: baseline; min-height: 32px; margin-top: 12px; }
+.outcome p { flex: 1 1 340px; }
+.plain:disabled { opacity: .5; }
+#report { display: none; }
+
+dialog { margin: auto; max-width: 660px; padding: 30px 34px; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); max-height: 88vh; overflow: auto; }
+dialog::backdrop { background: rgb(60 60 60 / .6); }
+dialog h2 { font-size: 27px; letter-spacing: -.03em; margin-bottom: 12px; }
+dialog h3 { font-size: 17px; margin: 20px 0 8px; }
+dialog dl { display: grid; grid-template-columns: 92px 1fr; gap: 8px 14px; margin-top: 16px; }
+dialog dt { font-weight: 700; } dialog dd { margin: 0; }
+dialog ul { padding-left: 20px; } dialog li { margin-bottom: 7px; }
+dialog form { margin-top: 20px; }
+
+/* Your own figure: a blank sheet to put it on, then the same sheet with every mark open to correction. */
+#own { min-width: 0; }
+#own-title:focus, #problems:focus { outline: none; }
+nav h2#own-heading { margin-top: 24px; }
+.wide { width: 100%; margin-top: 20px; }
+.wide[aria-current="true"] { background: var(--ink); color: #fff; }
+.intake { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 28px; align-items: start; }
+.drop { background: var(--paper); min-height: min(56vh, 560px); padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; box-shadow: 0 1px 0 #8d8d8d; }
+.drop p { font-size: 20px; letter-spacing: -.01em; }
+.drop canvas, .filled p { display: none; }
+.filled canvas { display: block; max-width: 100%; max-height: min(50vh, 500px); }
+.over { outline: 4px solid var(--ink); outline-offset: -4px; }
+.over canvas { opacity: .4; }
+.asked > label, .group h2 { display: block; font-weight: 700; font-size: 16px; min-height: 0; margin-bottom: 8px; }
+textarea, .reading input, select { background: var(--paper); border: 1.5px solid var(--ink); border-radius: 0; padding: 9px 11px; color: inherit; font: inherit; min-width: 0; }
+textarea { width: 100%; resize: vertical; display: block; }
+.asked > .adult { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; margin: 14px 0 0; cursor: pointer; }
+.asked > .adult[hidden] { display: none; }
+.adult input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: #111; }
+#trouble { font-weight: 700; margin: 10px 0 14px; min-height: 1.45em; }
+#reading { margin-top: 20px; }
+.pass { height: 3px; margin: 12px 0 6px; background: var(--shade); overflow: hidden; }
+.pass::after { content: ""; display: block; width: 22%; height: 100%; background: var(--ink); animation: pass 1.8s ease-in-out infinite alternate; }
+@keyframes pass { to { transform: translateX(355%); } }
+.marking { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); gap: 32px; align-items: start; }
+.proof { position: sticky; top: 16px; padding: 24px 24px 14px; }
+#stage { position: relative; width: min(100%, calc((100vh - 130px) * var(--shape, 1.357))); margin: 0 auto; }
+#stage canvas, #stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#stage svg { overflow: visible; touch-action: pan-y; user-select: none; }
+.placing { cursor: crosshair; } .placing .spot { pointer-events: none; } #stage .placing { touch-action: none; }
+.spot { cursor: move; outline: none; touch-action: none; }
+.spot rect, .spot circle { fill: transparent; }
+.spot :is(rect, line, circle, path) { stroke: var(--ink); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.spot .halo { stroke: #fff; stroke-width: 5px; stroke-dasharray: none; }
+.spot line.halo { stroke-width: 11px; stroke-opacity: .75; }
+.plot rect { stroke-dasharray: 3 5; fill: none; } .plot .halo { stroke-width: 14px; stroke-opacity: 0; pointer-events: stroke; }
+.regions rect:not(.corner) { stroke-dasharray: 7 4; }
+.on > :is(rect, line, circle, path):not(.halo) { stroke-width: 3.5px; stroke-dasharray: none; }
+.on .halo { stroke-width: 8px; stroke-opacity: 1; }
+.spot .corner { fill: var(--ink); stroke: #fff; cursor: nwse-resize; }
+.spot text { font-weight: 700; fill: var(--ink); stroke: #fff; paint-order: stroke; pointer-events: none; }
+.group { margin-bottom: 24px; }
+.group > .plain { margin-top: 6px; }
+.quoted { margin-bottom: 12px; }
+.group select { max-width: 100%; min-height: 42px; }
+.blanks { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
+.blank { max-width: 100%; } .blank input { width: 130px; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 3px 6px; margin: 0 -6px; }
+.row canvas { width: 60px; height: 32px; }
+.series .row { grid-template-columns: auto minmax(0, 1fr) auto; }
+.row.on { background: var(--shade); }
+.rows:is(.ticks, .categories) { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+#problems p { background: var(--paper); border-left: 6px solid var(--ink); padding: 9px 13px; margin-bottom: 8px; }
+#problems:not(:empty) { margin-bottom: 14px; }
+
+@media (max-width: 1240px) { .marking { grid-template-columns: minmax(0, 1fr); } .proof { position: static; } #stage { width: min(100%, calc(70vh * var(--shape, 1.357))); } }
+
+/* On a short laptop screen the figures shrink so the controls stay in view. */
+@media (min-width: 1021px) { .figure { width: min(100%, max(280px, calc((100vh - 480px) * var(--shape, 1.357)))); margin-inline: auto; } }
+@media (max-width: 1020px) {
+  main { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .questions { display: flex; overflow-x: auto; margin: 0; }
+  .questions li { flex: none; }
+  .note { margin-top: 8px; }
+  .wide { width: auto; padding: 0 20px; }
+  .marking { grid-template-columns: minmax(0, 1fr); }
+  .proof { position: static; }
+}
+@media (max-width: 640px) {
+  header { flex-wrap: wrap; padding: 14px 16px 0; gap: 2px 16px; }
+  .purpose { order: 3; flex-basis: 100%; font-size: 14px; }
+  .name { flex: 1; }
+  main { padding: 14px 16px 24px; }
+  .desk { grid-template-columns: minmax(0, 1fr); gap: 16px; --shift: 0px; }
+  .sheet { padding: 12px 14px 16px; }
+  #sheet-a, #sheet-b { transition: transform var(--move); }
+  .laid #sheet-a { transform: none; }
+  .laid #sheet-b { transform: translateY(calc(-100% - 16px)); }
+  #sheet-c { inset: 0 0 auto 0; width: 100%; height: calc(50% - 8px); transform: none; }
+  /* A tab that sits above the bar at the top of the figure and below it at the bottom, clear of the drawing. */
+  .handle, .landed .handle { left: auto; right: 14px; width: 92px; height: 40px; border-radius: 0; font-size: 14px; transform: translateY(calc((var(--print) - 1) * 100%)); }
+  .ask { margin-top: 50px; }
+  .actions, .actions button, .wide { width: 100%; }
+  .intake { grid-template-columns: minmax(0, 1fr); }
+  .drop { min-height: 240px; }
+  .proof { margin: 0 -16px; padding: 16px 16px 10px; }
+}
+/* The report is one A4 page. */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: #fff; display: block; min-height: 0; font-size: 10.5pt; }
+  header, main, dialog { display: none !important; }
+  #report { display: block; }
+  #report h1 { font-size: 21pt; margin-bottom: 3mm; }
+  #report h2 { font-size: 11.5pt; margin: 5mm 0 2mm; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; width: 90%; }
+  .pair img { width: 100%; border: .3mm solid #999; }
+  .pair p { font-weight: 700; }
+  #report table { border-collapse: collapse; width: 100%; }
+  #report th, #report td { text-align: left; border-bottom: .3mm solid #111; padding: 1.2mm 0; }
+  #report .limits { margin-top: 5mm; font-size: 9pt; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition-duration: 1ms !important; transition-delay: 0s !important; } }

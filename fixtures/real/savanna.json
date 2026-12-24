@@ -1,0 +1,169 @@
+{
+ "name": "savanna",
+ "predicted": "broken",
+ "kind": "map",
+ "plot": [
+  112,
+  175,
+  771,
+  470
+ ],
+ "series": [
+  {
+   "label": "Tropical forest",
+   "swatch": [
+    119,
+    682,
+    45,
+    34
+   ]
+  },
+  {
+   "label": "Savanna",
+   "swatch": [
+    119,
+    718,
+    45,
+    34
+   ]
+  },
+  {
+   "label": "Desert",
+   "swatch": [
+    119,
+    754,
+    45,
+    34
+   ]
+  },
+  {
+   "label": "Polar and high-mountain ice",
+   "swatch": [
+    305,
+    682,
+    45,
+    34
+   ]
+  },
+  {
+   "label": "Mediterranean",
+   "swatch": [
+    305,
+    718,
+    45,
+    34
+   ]
+  },
+  {
+   "label": "Temperate grassland",
+   "swatch": [
+    305,
+    754,
+    45,
+    34
+   ]
+  },
+  {
+   "label": "Temperate deciduous forest",
+   "swatch": [
+    601,
+    682,
+    45,
+    34
+   ]
+  },
+  {
+   "label": "Coniferous forest",
+   "swatch": [
+    601,
+    718,
+    45,
+    34
+   ]
+  },
+  {
+   "label": "Tundra",
+   "swatch": [
+    601,
+    754,
+    45,
+    34
+   ]
+  }
+ ],
+ "regions": [
+  {
+   "label": "North America",
+   "boxes": [
+    [
+     120,
+     175,
+     222,
+     193
+    ]
+   ]
+  },
+  {
+   "label": "South America",
+   "boxes": [
+    [
+     248,
+     369,
+     125,
+     200
+    ]
+   ]
+  },
+  {
+   "label": "Africa",
+   "boxes": [
+    [
+     410,
+     297,
+     178,
+     212
+    ]
+   ]
+  },
+  {
+   "label": "Europe",
+   "boxes": [
+    [
+     436,
+     180,
+     170,
+     117
+    ]
+   ]
+  },
+  {
+   "label": "Asia",
+   "boxes": [
+    [
+     606,
+     180,
+     225,
+     260
+    ]
+   ]
+  },
+  {
+   "label": "Oceania",
+   "boxes": [
+    [
+     735,
+     441,
+     150,
+     110
+    ]
+   ]
+  }
+ ],
+ "question": {
+  "text": "Name the continent with the largest area of savanna.",
+  "op": {
+   "type": "mostOf",
+   "series": "Savanna"
+  }
+ }
+}

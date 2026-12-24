@@ -1,0 +1,79 @@
+{
+ "name": "income",
+ "predicted": "safe|uncertain",
+ "kind": "map",
+ "plot": [
+  110,
+  126,
+  779,
+  407
+ ],
+ "series": [
+  {
+   "label": "Low",
+   "swatch": [
+    117,
+    567,
+    27,
+    27
+   ]
+  },
+  {
+   "label": "Lower middle",
+   "swatch": [
+    497,
+    567,
+    27,
+    27
+   ]
+  },
+  {
+   "label": "Upper middle",
+   "swatch": [
+    117,
+    597,
+    27,
+    27
+   ]
+  },
+  {
+   "label": "High",
+   "swatch": [
+    497,
+    597,
+    27,
+    27
+   ]
+  },
+  {
+   "label": "No data",
+   "swatch": [
+    117,
+    626,
+    27,
+    27
+   ]
+  }
+ ],
+ "regions": [
+  {
+   "label": "South America",
+   "boxes": [
+    [
+     245,
+     326,
+     120,
+     200
+    ]
+   ]
+  }
+ ],
+ "question": {
+  "text": "South America has no low income countries. Correct?",
+  "op": {
+   "type": "present",
+   "series": "Low",
+   "region": "South America"
+  }
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "name": "growth",
+ "predicted": "uncertain",
+ "kind": "map",
+ "plot": [
+  181,
+  120,
+  636,
+  918
+ ],
+ "series": [
+  {
+   "label": "10 highest",
+   "swatch": [
+    583,
+    175,
+    19,
+    19
+   ]
+  },
+  {
+   "label": "10 lowest",
+   "swatch": [
+    583,
+    199,
+    19,
+    19
+   ]
+  }
+ ],
+ "points": [
+  {
+   "label": "Sunderland",
+   "x": 604,
+   "y": 518
+  }
+ ],
+ "question": {
+  "text": "Is Sunderland one of the 10 highest or the 10 lowest?",
+  "op": {
+   "type": "seriesAt",
+   "point": "Sunderland"
+  }
+ }
+}

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same Paper</title>
+<meta name="description" content="Finds exam questions that stop working when colour is lost, shows why, and repairs the figure.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2 1h8v11H2z' fill='white' stroke='black'/><path d='M6 4h8v11H6z' fill='white' stroke='black'/></svg>">
+<link rel="stylesheet" href="./app/style.css">
+<script type="module" src="./app/main.js"></script>
+</head>
+<body>
+<header>
+  <p class="name">Same Paper</p>
+  <p class="purpose">Checks whether an exam question still works when its colour is lost.</p>
+  <button type="button" class="plain" id="open-how">How it decides</button>
+</header>
+
+<main>
+  <nav aria-label="Questions">
+    <h2>Sample paper</h2>
+    <ol id="questions" class="questions"></ol>
+    <p class="note">We drew this paper and made up its data.</p>
+    <h2 id="own-heading" hidden>Your figures</h2>
+    <ol id="own-questions" class="questions"></ol>
+    <button type="button" id="open-own" class="wide" aria-current="false">Check your own figure</button>
+  </nav>
+
+  <section id="own" aria-label="Your own figure" hidden>
+    <h1 id="own-title" tabindex="-1">Check your own figure.</h1>
+    <p class="detail" id="own-detail"></p>
+    <form id="intake" class="intake" novalidate>
+      <div class="drop" id="drop">
+        <canvas role="img" aria-label="Your figure"></canvas>
+        <p>Drop a picture of the figure here, or paste it.</p>
+        <button type="button" id="choose">Choose a picture</button>
+        <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+      </div>
+      <div class="asked">
+        <label for="own-question">The question, word for word</label>
+        <textarea id="own-question" rows="4" maxlength="1000"></textarea>
+        <label class="adult" id="adult-line" hidden><input type="checkbox" id="adult"><span>I am 18 or over. Google requires this for AI reading.</span></label>
+        <p id="trouble" role="alert"></p>
+        <div class="actions">
+          <button type="submit" id="read" class="main" hidden>Read the figure</button>
+          <button type="button" id="by-hand">Mark it by hand</button>
+        </div>
+        <div id="reading" role="status" hidden><p>Finding the key and the axes. This can take up to a minute.</p><div class="pass"></div><button type="button" class="plain" id="cancel">Cancel</button></div>
+        <p class="note" id="privacy"></p>
+      </div>
+    </form>
+    <div id="marking" class="marking" hidden>
+      <div class="sheet proof">
+        <div id="stage"><canvas id="marked"></canvas><svg id="overlay" aria-label="Marks on the figure"></svg></div>
+        <p class="note" id="hint"></p>
+      </div>
+      <div class="reading">
+        <div id="groups"></div>
+        <div id="problems" role="alert" tabindex="-1"></div>
+        <div class="actions"><button type="button" id="go" class="main">Check this question</button><button type="button" id="back">Go back</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bench" aria-label="Comparison">
+    <h1 id="headline" aria-live="polite">Two papers. Two different right answers.</h1>
+    <p id="detail" class="detail"></p>
+
+    <div class="desk" id="desk">
+      <article class="sheet" id="sheet-a" aria-label="Paper A">
+        <p class="which">Paper A</p>
+        <div class="figure"><canvas class="full"></canvas><canvas class="seen"></canvas><div class="bar"></div></div>
+        <div class="ask"></div>
+      </article>
+      <article class="sheet" id="sheet-b" aria-label="Paper B">
+        <p class="which">Paper B</p>
+        <div class="figure"><canvas class="full"></canvas><canvas class="seen"></canvas><div class="bar"></div></div>
+        <div class="ask"></div>
+      </article>
+      <article class="sheet" id="sheet-c" aria-label="What is left when the papers are laid together" aria-hidden="true">
+        <p class="which"></p>
+        <div class="figure"><canvas class="full"></canvas><canvas class="seen"></canvas><div class="bar"></div></div>
+        <div class="ask"></div>
+      </article>
+      <div class="handle" id="handle" role="slider" tabindex="0" aria-label="Colour removed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span>Drag down</span></div>
+      <p class="busy" id="busy" role="status" hidden></p>
+    </div>
+
+    <div class="controls">
+      <fieldset id="conditions">
+        <legend>See it as</legend>
+        <label><input type="radio" name="condition" value="gray" checked><span>Gray print</span></label>
+        <label><input type="radio" name="condition" value="protan"><span>Red-blind</span></label>
+        <label><input type="radio" name="condition" value="deutan"><span>Green-blind</span></label>
+        <label><input type="radio" name="condition" value="tritan"><span>Blue-blind</span></label>
+      </fieldset>
+      <div class="actions">
+        <button type="button" id="lay" aria-pressed="false">Lay B on A</button>
+        <button type="button" id="repair" class="main">Repair the figure</button>
+      </div>
+    </div>
+    <div class="outcome">
+      <p id="retest" role="status"></p>
+      <button type="button" class="plain" id="edit" hidden>Change the marks</button>
+      <button type="button" class="plain" id="save" hidden>Save repaired figure</button>
+      <button type="button" class="plain" id="print" hidden>Print report</button>
+    </div>
+  </section>
+</main>
+
+<dialog id="how" aria-labelledby="how-title">
+  <h2 id="how-title">How it decides</h2>
+  <p>Swap two entries in a figure’s key and leave every other dot of ink alone. You get a second, equally valid paper, usually with a different right answer. If a student can’t tell the two apart, the question can’t be answered.</p>
+  <dl>
+    <dt>Broken</dt><dd>The two papers look the same, have different answers, and nothing in the layout hints at which is which.</dd>
+    <dt>Uncertain</dt><dd>The colours differ only slightly, or the order of the key gives the answer away.</dd>
+    <dt>Works</dt><dd>The key can still be read, or the answer never depended on it.</dd>
+  </dl>
+  <h3>What to know before you trust it</h3>
+  <ul>
+    <li>The code measures the pixels. Nobody types in the answer, and no AI decides the verdict.</li>
+    <li>The cutoffs are our own choices. They have not been tested with students.</li>
+    <li>On nine figures from published geography papers, it called none broken and six uncertain. Two worked, and one it could not read.</li>
+    <li>The colour-blind views are simulations of complete loss of one cone type. Most people are affected less.</li>
+    <li>In this sample paper, the position of each key and axis is supplied. On your own figure, an AI can find them, or you can mark them. You confirm them before anything is checked, and a wrong mark can give a wrong result.</li>
+  </ul>
+  <form method="dialog"><button class="main">Close</button></form>
+</dialog>
+<section id="report" aria-hidden="true"></section>
+<noscript><p class="note">Same Paper runs in your browser and needs JavaScript.</p></noscript>
+</body>
+</html>

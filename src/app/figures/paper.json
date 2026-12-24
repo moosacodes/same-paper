@@ -1,0 +1,507 @@
+{
+ "figures": {
+  "islands": {
+   "title": "Ecosystems of three islands",
+   "kind": "map",
+   "plot": [
+    2,
+    34,
+    756,
+    388
+   ],
+   "series": [
+    {
+     "label": "Tundra",
+     "swatch": [
+      19,
+      461,
+      50,
+      36
+     ]
+    },
+    {
+     "label": "Temperate forest",
+     "swatch": [
+      269,
+      461,
+      50,
+      36
+     ]
+    },
+    {
+     "label": "Grassland",
+     "swatch": [
+      519,
+      461,
+      50,
+      36
+     ]
+    },
+    {
+     "label": "Desert",
+     "swatch": [
+      19,
+      505,
+      50,
+      36
+     ]
+    },
+    {
+     "label": "Savanna",
+     "swatch": [
+      269,
+      505,
+      50,
+      36
+     ]
+    },
+    {
+     "label": "Tropical forest",
+     "swatch": [
+      519,
+      505,
+      50,
+      36
+     ]
+    }
+   ],
+   "regions": [
+    {
+     "label": "Ostra",
+     "boxes": [
+      [
+       20,
+       34,
+       244,
+       376
+      ]
+     ]
+    },
+    {
+     "label": "Velland",
+     "boxes": [
+      [
+       262,
+       34,
+       244,
+       376
+      ]
+     ]
+    },
+    {
+     "label": "Mirren",
+     "boxes": [
+      [
+       502,
+       34,
+       244,
+       376
+      ]
+     ]
+    }
+   ]
+  },
+  "enzymes": {
+   "title": "Rate of reaction of two enzymes",
+   "kind": "line",
+   "plot": [
+    162,
+    38,
+    560,
+    380
+   ],
+   "series": [
+    {
+     "label": "Enzyme P",
+     "swatch": [
+      155,
+      519,
+      64,
+      22
+     ]
+    },
+    {
+     "label": "Enzyme Q",
+     "swatch": [
+      385,
+      519,
+      64,
+      22
+     ]
+    }
+   ],
+   "categories": [
+    {
+     "label": "2",
+     "x": 160
+    },
+    {
+     "label": "3",
+     "x": 230
+    },
+    {
+     "label": "4",
+     "x": 300
+    },
+    {
+     "label": "5",
+     "x": 370
+    },
+    {
+     "label": "6",
+     "x": 440
+    },
+    {
+     "label": "7",
+     "x": 510
+    },
+    {
+     "label": "8",
+     "x": 580
+    },
+    {
+     "label": "9",
+     "x": 650
+    },
+    {
+     "label": "10",
+     "x": 720
+    }
+   ],
+   "axis": {
+    "v0": 0,
+    "y0": 420,
+    "v1": 50,
+    "y1": 40
+   }
+  },
+  "energy": {
+   "title": "How one home uses electricity",
+   "kind": "pie",
+   "plot": [
+    40,
+    50,
+    470,
+    460
+   ],
+   "series": [
+    {
+     "label": "Hot water",
+     "swatch": [
+      555,
+      201,
+      42,
+      36
+     ]
+    },
+    {
+     "label": "Heating",
+     "swatch": [
+      555,
+      243,
+      42,
+      36
+     ]
+    },
+    {
+     "label": "Lighting",
+     "swatch": [
+      555,
+      285,
+      42,
+      36
+     ]
+    },
+    {
+     "label": "Appliances",
+     "swatch": [
+      555,
+      327,
+      42,
+      36
+     ]
+    }
+   ]
+  },
+  "towns": {
+   "title": "Population change in nine towns",
+   "kind": "map",
+   "plot": [
+    4,
+    4,
+    550,
+    552
+   ],
+   "series": [
+    {
+     "label": "Growing",
+     "swatch": [
+      575,
+      67,
+      22,
+      22
+     ]
+    },
+    {
+     "label": "Shrinking",
+     "swatch": [
+      575,
+      101,
+      22,
+      22
+     ]
+    }
+   ],
+   "points": [
+    {
+     "label": "Harrow Bay",
+     "x": 170,
+     "y": 170
+    },
+    {
+     "label": "Penmoor",
+     "x": 330,
+     "y": 118
+    },
+    {
+     "label": "Stanwick",
+     "x": 250,
+     "y": 236
+    },
+    {
+     "label": "Lydcote",
+     "x": 420,
+     "y": 210
+    },
+    {
+     "label": "Marsh End",
+     "x": 150,
+     "y": 300
+    },
+    {
+     "label": "Tarrow",
+     "x": 330,
+     "y": 318
+    },
+    {
+     "label": "Eastlow",
+     "x": 452,
+     "y": 322
+    },
+    {
+     "label": "Quill",
+     "x": 230,
+     "y": 400
+    },
+    {
+     "label": "Dunmere",
+     "x": 370,
+     "y": 430
+    }
+   ]
+  },
+  "motion": {
+   "title": "Speed of a runner and a cyclist",
+   "kind": "line",
+   "plot": [
+    162,
+    38,
+    560,
+    380
+   ],
+   "series": [
+    {
+     "label": "Runner",
+     "swatch": [
+      155,
+      519,
+      66,
+      22
+     ]
+    },
+    {
+     "label": "Cyclist",
+     "swatch": [
+      385,
+      519,
+      66,
+      22
+     ]
+    }
+   ],
+   "categories": [
+    {
+     "label": "0",
+     "x": 160
+    },
+    {
+     "label": "2",
+     "x": 272
+    },
+    {
+     "label": "4",
+     "x": 384
+    },
+    {
+     "label": "6",
+     "x": 496
+    },
+    {
+     "label": "8",
+     "x": 608
+    },
+    {
+     "label": "10",
+     "x": 720
+    }
+   ],
+   "axis": {
+    "v0": 0,
+    "y0": 420,
+    "v1": 25,
+    "y1": 40
+   }
+  },
+  "supply": {
+   "title": "Electricity supply, 2016 to 2024",
+   "kind": "area",
+   "plot": [
+    161,
+    40,
+    558,
+    379
+   ],
+   "series": [
+    {
+     "label": "Other",
+     "swatch": [
+      155,
+      512,
+      42,
+      36
+     ]
+    },
+    {
+     "label": "Gas",
+     "swatch": [
+      295,
+      512,
+      42,
+      36
+     ]
+    },
+    {
+     "label": "Wind",
+     "swatch": [
+      435,
+      512,
+      42,
+      36
+     ]
+    },
+    {
+     "label": "Hydro",
+     "swatch": [
+      575,
+      512,
+      42,
+      36
+     ]
+    }
+   ],
+   "points": [
+    {
+     "label": "above hydro, 2020",
+     "x": 440,
+     "y": 268.0
+    }
+   ]
+  }
+ },
+ "questions": [
+  {
+   "number": "01.1",
+   "short": "Islands",
+   "figure": "islands",
+   "unit": "",
+   "marks": 1,
+   "text": "Name the island with the largest area of savanna.",
+   "op": {
+    "type": "mostOf",
+    "series": "Savanna"
+   }
+  },
+  {
+   "number": "02.1",
+   "short": "Enzymes",
+   "figure": "enzymes",
+   "unit": "",
+   "marks": 1,
+   "text": "Which enzyme works faster at pH 8?",
+   "op": {
+    "type": "argmax",
+    "at": "8"
+   }
+  },
+  {
+   "number": "02.2",
+   "short": "Enzymes, same graph",
+   "figure": "enzymes",
+   "unit": " units per minute",
+   "marks": 1,
+   "text": "What is the highest rate of reaction shown on the graph?",
+   "op": {
+    "type": "max"
+   }
+  },
+  {
+   "number": "03.1",
+   "short": "Electricity",
+   "figure": "energy",
+   "unit": "",
+   "marks": 1,
+   "text": "Which uses more electricity, hot water or appliances?",
+   "op": {
+    "type": "compare",
+    "a": "Hot water",
+    "b": "Appliances"
+   }
+  },
+  {
+   "number": "04.1",
+   "short": "Towns",
+   "figure": "towns",
+   "unit": "",
+   "marks": 1,
+   "text": "Is the population of Stanwick growing or shrinking?",
+   "op": {
+    "type": "seriesAt",
+    "point": "Stanwick"
+   }
+  },
+  {
+   "number": "05.1",
+   "short": "Motion",
+   "figure": "motion",
+   "unit": "",
+   "marks": 1,
+   "text": "Who is moving faster after 4 seconds?",
+   "op": {
+    "type": "argmax",
+    "at": "4"
+   }
+  },
+  {
+   "number": "06.1",
+   "short": "Supply",
+   "figure": "supply",
+   "unit": "",
+   "marks": 1,
+   "text": "Which source is shown directly above hydro in 2020?",
+   "op": {
+    "type": "seriesAt",
+    "point": "above hydro, 2020"
+   }
+  }
+ ]
+}

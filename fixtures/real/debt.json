@@ -1,0 +1,99 @@
+{
+ "name": "debt",
+ "predicted": "uncertain",
+ "kind": "line",
+ "plot": [
+  244,
+  155,
+  614,
+  311
+ ],
+ "series": [
+  {
+   "label": "Total",
+   "swatch": [
+    128,
+    548,
+    64,
+    14
+   ]
+  },
+  {
+   "label": "Government",
+   "swatch": [
+    128,
+    577,
+    64,
+    14
+   ]
+  },
+  {
+   "label": "Private",
+   "swatch": [
+    128,
+    603,
+    64,
+    14
+   ]
+  }
+ ],
+ "categories": [
+  {
+   "label": "1970",
+   "x": 247
+  },
+  {
+   "label": "1975",
+   "x": 305
+  },
+  {
+   "label": "1980",
+   "x": 368
+  },
+  {
+   "label": "1985",
+   "x": 431
+  },
+  {
+   "label": "1990",
+   "x": 494
+  },
+  {
+   "label": "1995",
+   "x": 557
+  },
+  {
+   "label": "2000",
+   "x": 619
+  },
+  {
+   "label": "2005",
+   "x": 682
+  },
+  {
+   "label": "2010",
+   "x": 745
+  },
+  {
+   "label": "2015",
+   "x": 808
+  },
+  {
+   "label": "2019",
+   "x": 855
+  }
+ ],
+ "axis": {
+  "v0": 0,
+  "y0": 467,
+  "v1": 180,
+  "y1": 154
+ },
+ "question": {
+  "text": "Which type of debt was highest in 2019?",
+  "op": {
+   "type": "argmax",
+   "at": "2019"
+  }
+ }
+}

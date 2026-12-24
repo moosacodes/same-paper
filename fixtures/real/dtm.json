@@ -1,0 +1,61 @@
+{
+ "name": "dtm",
+ "predicted": "safe",
+ "kind": "line",
+ "plot": [
+  489,
+  190,
+  396,
+  187
+ ],
+ "series": [
+  {
+   "label": "Birth rate",
+   "swatch": [
+    402,
+    406,
+    38,
+    12
+   ]
+  },
+  {
+   "label": "Death rate",
+   "swatch": [
+    402,
+    422,
+    38,
+    12
+   ]
+  },
+  {
+   "label": "Total population",
+   "swatch": [
+    402,
+    438,
+    38,
+    12
+   ]
+  }
+ ],
+ "categories": [
+  {
+   "label": "Stage 3 start",
+   "x": 652
+  }
+ ],
+ "axis": {
+  "v0": 0,
+  "y0": 378,
+  "v1": 40,
+  "y1": 228
+ },
+ "question": {
+  "text": "Which is higher at the start of Stage 3, birth rate or death rate?",
+  "op": {
+   "type": "compare",
+   "a": "Birth rate",
+   "b": "Death rate",
+   "at": "Stage 3 start"
+  }
+ }
+}

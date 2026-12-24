@@ -1,0 +1,76 @@
+{
+ "name": "dashes",
+ "kind": "line",
+ "plot": [
+  82,
+  42,
+  476,
+  336
+ ],
+ "series": [
+  {
+   "label": "Primary",
+   "swatch": [
+    76,
+    405,
+    58,
+    14
+   ]
+  },
+  {
+   "label": "Secondary",
+   "swatch": [
+    76,
+    425,
+    58,
+    14
+   ]
+  },
+  {
+   "label": "Service",
+   "swatch": [
+    76,
+    445,
+    58,
+    14
+   ]
+  }
+ ],
+ "categories": [
+  {
+   "label": "2000",
+   "x": 80
+  },
+  {
+   "label": "2005",
+   "x": 200
+  },
+  {
+   "label": "2010",
+   "x": 320
+  },
+  {
+   "label": "2015",
+   "x": 440
+  },
+  {
+   "label": "2020",
+   "x": 560
+  }
+ ],
+ "axis": {
+  "v0": 0,
+  "y0": 380,
+  "v1": 100,
+  "y1": 40
+ },
+ "question": {
+  "text": "Difference between primary and secondary in 2015?",
+  "op": {
+   "type": "gap",
+   "a": "Primary",
+   "b": "Secondary",
+   "at": "2015"
+  }
+ }
+}
