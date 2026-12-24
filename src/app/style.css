@@ -179,8 +179,11 @@ textarea { width: 100%; resize: vertical; display: block; }
 /* The report is one A4 page. */
 @media print {
   @page { size: A4; margin: 14mm; }
-  body { background: #fff; display: block; min-height: 0; font-size: 10.5pt; }
-  header, main, dialog { display: none !important; }
+  :root, body { background: #fff; }
+  #handle { display: none; }
+  /* The report exists only while the Print button is at work. Printing any other way prints the page itself. */
+  body:has(#report > *) { display: block; min-height: 0; font-size: 10.5pt; }
+  body:has(#report > *) > :not(#report) { display: none !important; }
   #report { display: block; }
   #report h1 { font-size: 21pt; margin-bottom: 3mm; }
   #report h2 { font-size: 11.5pt; margin: 5mm 0 2mm; }

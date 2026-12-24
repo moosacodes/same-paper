@@ -377,6 +377,9 @@ $("#open-how").onclick = () => how.showModal();
 how.onclick = (e) => { if (e.target === how) how.close(); };
 new ResizeObserver(placeHandle).observe(desk);
 
+// A report left behind would be printed again for a different question.
+addEventListener("afterprint", () => $("#report").replaceChildren());
+
 // ---- start: open on a working example, then print it once
 try {
   const response = await fetch(new URL("./figures/paper.json", import.meta.url));
