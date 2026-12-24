@@ -60,9 +60,9 @@ A stronger model also found all 12 when given our gray simulation. The full tabl
 | New question about a figure already read | a full request | text only, no picture |
 | Samples, colour-blind views, repair and retest | 0 requests | 0 requests |
 
-The times are single live reads, not averages. In the benchmark the small model's median was 3.4 s, with 1,915 tokens in and about 760 out. The code corrects its rough positions against the pixels: on 36 saved replies this raised correct results from 14 to 33 with no extra request. If a reading still cannot be measured, the page asks a stronger model once.
+The times are single live reads, not averages. In the benchmark the small model's median was 3.4 s, with 1,915 tokens in and about 760 out. The code corrects its rough positions against the pixels: on the 36 saved replies we tuned with, this raised correct results from 14 to 33 with no extra request. If a reading still cannot be measured, the page asks a stronger model once.
 
-A shared daily budget stops below Google's limit, failing models rest, and one upload can never use more than three requests at a time. The budget count is shared through Vercel's free cache, which has no exact counter, so it is approximate and keeps a margin. When the allowance is used up, the page says so and marking by hand still works. Readings stay in the visitor's browser and are saved for 30 days only if they ask.
+A shared daily budget stops below Google's limit, failing models rest, and each reading tries at most three models. The budget count is shared through Vercel's free cache, which has no exact counter, so it is approximate and keeps a margin. When the allowance is used up, the page says so and marking by hand still works. Readings stay in the visitor's browser and are saved for 30 days only if they ask.
 
 ## Limits
 
