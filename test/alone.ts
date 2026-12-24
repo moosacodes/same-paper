@@ -1,6 +1,8 @@
 // Three ways to find the questions that fail in gray, on figures whose truth was fixed when they were drawn:
 // Same Paper (the AI finds the marks, code decides), the same AI asked directly, and a colour check of the key.
 // usage: node test/alone.ts DIR OUT.json MODEL:THINKING EACH      (three free requests for each figure)
+// ONLY=read makes only the reading request. ONLY=both asks only for the AI's own verdict from both pictures, and FAILS=1 keeps only the figures that fail in gray.
+// LOOK=jpeg|scan|photo with LOOKS=DIR uses the worn copies made by fixtures/looks.py.
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { fromReading, gaps, toSpec } from "../src/engine/locate.ts";
@@ -32,7 +34,7 @@ const all: Case[] = readdirSync(dir, { recursive: true }).map(String).filter((f)
 });
 // The choice is fixed by the file names alone: a hash orders each group, and the first ones are taken.
 const order = (s: string) => [...s].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
-const chosen = Object.values(Object.groupBy(all, (c) => c.group)).flatMap((g) => g!.sort((a, b) => order((a as any).name) - order((b as any).name)).slice(0, +each));
+const chosen = Object.values(Object.groupBy(all, (c) => c.group)).flatMap((g) => g!.sort((a, b) => order((a as any).name) - order((b as any).name)).slice(0, +each)).filter((c) => !process.env.FAILS || c.truth === "fails");
 
 const VERDICT = { type: "object", properties: { answer: { type: ["string", "null"] }, can_be_answered: { type: "boolean" }, why: { type: "string" } }, required: ["why", "answer", "can_be_answered"], additionalProperties: false };
 const alone = (images: string[], how: string) => ({ system: `You check exam figures. ${how} Decide whether a careful student with only the black and white printout could work out the right answer to the question with confidence. In why, give the reason in one or two sentences. In answer, give the answer such a student would reach, or null.`, schema: VERDICT, most: 8000, input: [...images.map((data) => ({ type: "image", data, mime_type: "image/png" })), { type: "text", text: `<question>\n${"%"}\n</question>` }] as unknown[] });
@@ -46,10 +48,10 @@ async function put(ask: any) {
   }
 }
 const rows = await Promise.all(chosen.map(async (c) => {
-  const im = readPng(c.file), b64 = readFileSync(c.file).toString("base64"), gray = encodePng(applyCondition(im, CONDITIONS.gray[0])).toString("base64");
+  const file = process.env.LOOK ? `${process.env.LOOKS}/${(c as any).name}-${process.env.LOOK}.png` : c.file, im = readPng(file), b64 = readFileSync(file).toString("base64"), gray = encodePng(applyCondition(im, CONDITIONS.gray[0])).toString("base64");
   const text = c.question.text, fill = (a: any) => ({ ...a, input: a.input.map((x: any) => x.type === "text" ? { ...x, text: x.text.replace("%", () => text) } : x) });
-  const skip = process.env.READ ? async (_: unknown) => undefined : put;
-  const [read, colour, both] = await Promise.all([put(figureAsk({ image: b64, question: text })), skip(fill(alone([b64], "You are given a colour figure and the question about it. The school will print it in black and white."))), skip(fill(alone([b64, gray], "You are given a colour figure, the same figure as a black and white printer prints it, and the question about it.")))]);
+  const only = process.env.ONLY, use = (part: string) => !only || only === part ? put : async (_: unknown) => undefined;
+  const [read, colour, both] = await Promise.all([use("read")(figureAsk({ image: b64, question: text })), use("colour")(fill(alone([b64], "You are given a colour figure and the question about it. The school will print it in black and white."))), use("both")(fill(alone([b64, gray], "You are given a colour figure, the same figure as a black and white printer prints it, and the question about it.")))]);
   let ours = "unread", oursAnswer: unknown;
   if (read && sound(read)) { const { draft } = fromReading(toPixels(read, im.width, im.height), im, text); if (!gaps(draft).length) try { const spec = toSpec(im, draft), plain = examine(im, spec, "color"), p = examine(im, spec, "gray"); if (p.answer && !["unreadable", "series-not-found", "too-close-to-call"].includes(p.reason)) { ours = p.verdict; oursAnswer = p.answer; } void plain; } catch { /* unread */ } }
   const marked = examine(im, c, "gray").verdict, say = (r: any) => r ? (r.can_be_answered ? "works" : "fails") : "none", ratio = closest(c.swatches);

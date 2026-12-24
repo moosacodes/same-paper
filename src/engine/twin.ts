@@ -3,6 +3,7 @@ import {
   answer, closeMask, maskSeries, measure, readSwatch, sameAnswer, TooCloseError, UnreadableError,
   type Measured, type Swatch,
 } from "./read.ts";
+import { lightFall, MOST_FALL, UNEVEN } from "./light.ts";
 import type { Answer, Box, FigureSpec, Raster, Result, Verdict } from "./types.ts";
 
 /**
@@ -261,6 +262,8 @@ export function examine(im: Raster, spec: FigureSpec, condition: Condition, clos
     }
     if (worst) return worst;
     if (labelled) return result("safe", "labelled-directly", "The names are written on the figure itself.", { answer: original });
+    // Two copies of one colour can differ here only because of the light, so "still distinct" would mean nothing.
+    if (mattered && condition !== "color" && lightFall(im) > MOST_FALL) return result("uncertain", "unreadable", UNEVEN, { answer: original });
     return mattered
       ? result("safe", "still-distinct", "The answer depends on the key, and the key can still be read.", { answer: original })
       : result("safe", "legend-not-needed", "Exchanging any two key entries leaves the answer unchanged.", { answer: original });

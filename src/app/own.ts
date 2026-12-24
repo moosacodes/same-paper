@@ -1,4 +1,5 @@
 // Checking your own figure: add it, have it read or mark it by hand, confirm every position, then check.
+import { lightFall, MOST_FALL, UNEVEN } from "../engine/light.ts";
 import { ASKABLE, blank, fromReading, gaps, NEEDS, snapSwatch, toSpec, type Draft, type Kind } from "../engine/locate.ts";
 import type { Box, FigureSpec, Op, Raster } from "../engine/types.ts";
 import { browserDisk, figureId, Readings } from "./readings.ts";
@@ -34,6 +35,7 @@ export async function openPicture(file: Blob): Promise<{ im: Raster; png: string
     if (!blob) throw new Error("This picture could not be prepared. Try a smaller one.");
     if (blob.size > MAX_FILE) { scale *= 0.85; continue; }
     const { width, height, data } = c.getImageData(0, 0, canvas.width, canvas.height);
+    if (lightFall({ width, height, data }) > MOST_FALL) throw new Error(UNEVEN);
     const png = await asText(blob);
     return { im: { width, height, data }, png };
   }

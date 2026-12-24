@@ -1,0 +1,3257 @@
+{
+ "model": "gemini-3.1-flash-lite:low",
+ "rows": [
+  {
+   "name": "2005-0028-bar-value",
+   "question": "What was the value for Dunmore in Site 1?",
+   "truth": "works",
+   "group": "works, although two colours match in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "number",
+    "value": 75.58823529411765
+   },
+   "byHand": "safe",
+   "colour": "none",
+   "both": "none",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.06,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Readings by site",
+     "kind": "bar",
+     "plot_box_2d": [
+      54,
+      114,
+      888,
+      703
+     ],
+     "key": [
+      {
+       "label": "Garth",
+       "box_2d": [
+        134,
+        749,
+        172,
+        787
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Dunmore",
+       "box_2d": [
+        203,
+        749,
+        241,
+        787
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Foxley",
+       "box_2d": [
+        272,
+        749,
+        310,
+        787
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [
+      {
+       "label": "Site 1",
+       "point": [
+        888,
+        256
+       ],
+       "width": 182
+      },
+      {
+       "label": "Site 2",
+       "point": [
+        888,
+        561
+       ],
+       "width": 182
+      }
+     ],
+     "ticks": [
+      {
+       "value": 100,
+       "point": [
+        138,
+        114
+       ]
+      },
+      {
+       "value": 80,
+       "point": [
+        288,
+        114
+       ]
+      },
+      {
+       "value": 60,
+       "point": [
+        438,
+        114
+       ]
+      },
+      {
+       "value": 40,
+       "point": [
+        588,
+        114
+       ]
+      },
+      {
+       "value": 20,
+       "point": [
+        738,
+        114
+       ]
+      },
+      {
+       "value": 0,
+       "point": [
+        888,
+        114
+       ]
+      }
+     ],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "value",
+      "entry": "Dunmore",
+      "second_entry": null,
+      "at": "Site 1",
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    }
+   }
+  },
+  {
+   "name": "2003-0051-line-value",
+   "question": "What was the value for Foxley in 2005?",
+   "truth": "works",
+   "group": "works, although two colours match in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "number",
+    "value": 86.77877508055963
+   },
+   "byHand": "safe",
+   "colour": "none",
+   "both": "none",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.09,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Readings by year",
+     "kind": "line",
+     "plot_box_2d": [
+      146,
+      129,
+      874,
+      694
+     ],
+     "key": [
+      {
+       "label": "Brook",
+       "box_2d": [
+        182,
+        755,
+        199,
+        786
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Foxley",
+       "box_2d": [
+        247,
+        755,
+        267,
+        786
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Garth",
+       "box_2d": [
+        316,
+        755,
+        335,
+        786
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Ashby",
+       "box_2d": [
+        382,
+        755,
+        402,
+        786
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [
+      {
+       "label": "2000",
+       "point": [
+        874,
+        168
+       ],
+       "width": 0
+      },
+      {
+       "label": "2005",
+       "point": [
+        874,
+        344
+       ],
+       "width": 0
+      },
+      {
+       "label": "2010",
+       "point": [
+        874,
+        519
+       ],
+       "width": 0
+      },
+      {
+       "label": "2015",
+       "point": [
+        874,
+        694
+       ],
+       "width": 0
+      }
+     ],
+     "ticks": [
+      {
+       "value": 100,
+       "point": [
+        146,
+        129
+       ]
+      },
+      {
+       "value": 80,
+       "point": [
+        304,
+        129
+       ]
+      },
+      {
+       "value": 60,
+       "point": [
+        461,
+        129
+       ]
+      },
+      {
+       "value": 40,
+       "point": [
+        618,
+        129
+       ]
+      },
+      {
+       "value": 20,
+       "point": [
+        776,
+        129
+       ]
+      },
+      {
+       "value": 0,
+       "point": [
+        874,
+        129
+       ]
+      }
+     ],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "value",
+      "entry": "Foxley",
+      "second_entry": null,
+      "at": "2005",
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    }
+   }
+  },
+  {
+   "name": "2004-0058-bar-gap",
+   "question": "How far apart were Ashby and Calder in Site 1?",
+   "truth": "works",
+   "group": "works, although two colours match in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "number",
+    "value": 18.54105690910206
+   },
+   "byHand": "safe",
+   "colour": "none",
+   "both": "none",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.14,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Readings by site",
+     "kind": "bar",
+     "plot_box_2d": [
+      96,
+      119,
+      880,
+      708
+     ],
+     "key": [
+      {
+       "label": "Calder",
+       "box_2d": [
+        138,
+        761,
+        170,
+        790
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Ashby",
+       "box_2d": [
+        185,
+        761,
+        217,
+        790
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [
+      {
+       "label": "Site 1",
+       "point": [
+        880,
+        235
+       ],
+       "width": 115
+      },
+      {
+       "label": "Site 2",
+       "point": [
+        880,
+        413
+       ],
+       "width": 115
+      },
+      {
+       "label": "Site 3",
+       "point": [
+        880,
+        591
+       ],
+       "width": 115
+      }
+     ],
+     "ticks": [
+      {
+       "value": 100,
+       "point": [
+        143,
+        119
+       ]
+      },
+      {
+       "value": 80,
+       "point": [
+        303,
+        119
+       ]
+      },
+      {
+       "value": 60,
+       "point": [
+        462,
+        119
+       ]
+      },
+      {
+       "value": 40,
+       "point": [
+        622,
+        119
+       ]
+      },
+      {
+       "value": 20,
+       "point": [
+        781,
+        119
+       ]
+      },
+      {
+       "value": 0,
+       "point": [
+        880,
+        119
+       ]
+      }
+     ],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "gap",
+      "entry": "Ashby",
+      "second_entry": "Calder",
+      "at": "Site 1",
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    }
+   }
+  },
+  {
+   "name": "2004-0057-bar-max",
+   "question": "What was the highest value shown?",
+   "truth": "works",
+   "group": "works, although two colours match in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "number",
+    "value": 75.58823529411765
+   },
+   "byHand": "safe",
+   "colour": "none",
+   "both": "none",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.03,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Readings by site",
+     "kind": "bar",
+     "plot_box_2d": [
+      128,
+      115,
+      880,
+      710
+     ],
+     "key": [
+      {
+       "label": "Dunmore",
+       "box_2d": [
+        138,
+        779,
+        170,
+        805
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Garth",
+       "box_2d": [
+        205,
+        779,
+        237,
+        805
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [
+      {
+       "label": "Site 1",
+       "point": [
+        880,
+        250
+       ],
+       "width": 100
+      },
+      {
+       "label": "Site 2",
+       "point": [
+        880,
+        427
+       ],
+       "width": 100
+      },
+      {
+       "label": "Site 3",
+       "point": [
+        880,
+        605
+       ],
+       "width": 100
+      }
+     ],
+     "ticks": [
+      {
+       "value": 100,
+       "point": [
+        128,
+        115
+       ]
+      },
+      {
+       "value": 80,
+       "point": [
+        278,
+        115
+       ]
+      },
+      {
+       "value": 60,
+       "point": [
+        429,
+        115
+       ]
+      },
+      {
+       "value": 40,
+       "point": [
+        579,
+        115
+       ]
+      },
+      {
+       "value": 20,
+       "point": [
+        730,
+        115
+       ]
+      },
+      {
+       "value": 0,
+       "point": [
+        880,
+        115
+       ]
+      }
+     ],
+     "points": [],
+     "regions": [],
+     "unit": "readings",
+     "asks": {
+      "type": "max",
+      "entry": null,
+      "second_entry": null,
+      "at": null,
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    }
+   }
+  },
+  {
+   "name": "2003-0047-bar-maxat",
+   "question": "What was the highest value in Site 3?",
+   "truth": "works",
+   "group": "works, although two colours match in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "number",
+    "value": 86.76470588235294
+   },
+   "byHand": "safe",
+   "colour": "none",
+   "both": "none",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.06,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Readings by site",
+     "kind": "bar",
+     "plot_box_2d": [
+      75,
+      115,
+      888,
+      705
+     ],
+     "key": [
+      {
+       "label": "Ashby",
+       "box_2d": [
+        138,
+        747,
+        181,
+        790
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Dunmore",
+       "box_2d": [
+        202,
+        747,
+        244,
+        790
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Garth",
+       "box_2d": [
+        266,
+        747,
+        308,
+        790
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [
+      {
+       "label": "Site 1",
+       "point": [
+        888,
+        224
+       ],
+       "width": 140
+      },
+      {
+       "label": "Site 2",
+       "point": [
+        888,
+        410
+       ],
+       "width": 140
+      },
+      {
+       "label": "Site 3",
+       "point": [
+        888,
+        597
+       ],
+       "width": 140
+      }
+     ],
+     "ticks": [
+      {
+       "value": 100,
+       "point": [
+        75,
+        115
+       ]
+      },
+      {
+       "value": 80,
+       "point": [
+        238,
+        115
+       ]
+      },
+      {
+       "value": 60,
+       "point": [
+        400,
+        115
+       ]
+      },
+      {
+       "value": 40,
+       "point": [
+        563,
+        115
+       ]
+      },
+      {
+       "value": 20,
+       "point": [
+        725,
+        115
+       ]
+      },
+      {
+       "value": 0,
+       "point": [
+        888,
+        115
+       ]
+      }
+     ],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "max",
+      "entry": null,
+      "second_entry": null,
+      "at": "Site 3",
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    }
+   }
+  },
+  {
+   "name": "2002-0007-line-argmax",
+   "question": "Which had the highest value in 2010?",
+   "truth": "works",
+   "group": "works, although two colours match in gray",
+   "ours": "unread",
+   "byHand": "uncertain",
+   "colour": "none",
+   "both": "none",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.05,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Readings by year",
+     "kind": "line",
+     "plot_box_2d": [
+      147,
+      115,
+      870,
+      707
+     ],
+     "key": [
+      {
+       "label": "Garth",
+       "box_2d": [
+        138,
+        756,
+        155,
+        805
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Dunmore",
+       "box_2d": [
+        210,
+        756,
+        228,
+        805
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Calder",
+       "box_2d": [
+        282,
+        756,
+        301,
+        805
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Ashby",
+       "box_2d": [
+        354,
+        756,
+        372,
+        805
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [
+      {
+       "label": "2000",
+       "point": [
+        870,
+        187
+       ],
+       "width": 0
+      },
+      {
+       "label": "2005",
+       "point": [
+        870,
+        411
+       ],
+       "width": 0
+      },
+      {
+       "label": "2010",
+       "point": [
+        870,
+        635
+       ],
+       "width": 0
+      }
+     ],
+     "ticks": [
+      {
+       "value": 100,
+       "point": [
+        147,
+        115
+       ]
+      },
+      {
+       "value": 80,
+       "point": [
+        292,
+        115
+       ]
+      },
+      {
+       "value": 60,
+       "point": [
+        437,
+        115
+       ]
+      },
+      {
+       "value": 40,
+       "point": [
+        581,
+        115
+       ]
+      },
+      {
+       "value": 20,
+       "point": [
+        726,
+        115
+       ]
+      },
+      {
+       "value": 0,
+       "point": [
+        870,
+        115
+       ]
+      }
+     ],
+     "points": [],
+     "regions": [],
+     "unit": "readings",
+     "asks": {
+      "type": "argmax",
+      "entry": null,
+      "second_entry": null,
+      "at": "2010",
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    }
+   }
+  },
+  {
+   "name": "2003-0044-map-at",
+   "question": "Which zone type is R?",
+   "truth": "works",
+   "group": "works, although two colours match in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Calder"
+   },
+   "byHand": "safe",
+   "colour": "none",
+   "both": "none",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.02,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Survey zones",
+     "kind": "map",
+     "plot_box_2d": [
+      128,
+      112,
+      822,
+      693
+     ],
+     "key": [
+      {
+       "label": "Foxley",
+       "box_2d": [
+        134,
+        755,
+        175,
+        792
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Garth",
+       "box_2d": [
+        201,
+        755,
+        241,
+        792
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Dunmore",
+       "box_2d": [
+        267,
+        755,
+        307,
+        792
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Calder",
+       "box_2d": [
+        334,
+        755,
+        375,
+        792
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [],
+     "ticks": [],
+     "points": [
+      {
+       "label": "P",
+       "point": [
+        203,
+        281
+       ]
+      },
+      {
+       "label": "Q",
+       "point": [
+        203,
+        563
+       ]
+      },
+      {
+       "label": "R",
+       "point": [
+        587,
+        281
+       ]
+      },
+      {
+       "label": "S",
+       "point": [
+        587,
+        563
+       ]
+      }
+     ],
+     "regions": [
+      {
+       "label": "P",
+       "boxes_2d": [
+        [
+         128,
+         112,
+         396,
+         444
+        ]
+       ]
+      },
+      {
+       "label": "Q",
+       "boxes_2d": [
+        [
+         128,
+         447,
+         396,
+         693
+        ]
+       ]
+      },
+      {
+       "label": "R",
+       "boxes_2d": [
+        [
+         399,
+         119,
+         822,
+         444
+        ]
+       ]
+      },
+      {
+       "label": "S",
+       "boxes_2d": [
+        [
+         399,
+         447,
+         822,
+         693
+        ]
+       ]
+      }
+     ],
+     "unit": "",
+     "asks": {
+      "type": "seriesAt",
+      "entry": null,
+      "second_entry": null,
+      "at": null,
+      "to": null,
+      "point": "R",
+      "region": null
+     }
+    }
+   }
+  },
+  {
+   "name": "2004-0017-bar-maxat",
+   "question": "What was the highest value in Site 2?",
+   "truth": "works",
+   "group": "works, although two colours match in gray",
+   "ours": "unread",
+   "byHand": "safe",
+   "colour": "none",
+   "both": "none",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.14,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Readings by site",
+     "kind": "bar",
+     "plot_box_2d": [
+      87,
+      134,
+      861,
+      705
+     ],
+     "key": [
+      {
+       "label": "Foxley",
+       "box_2d": [
+        131,
+        774,
+        170,
+        811
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Ashby",
+       "box_2d": [
+        214,
+        774,
+        253,
+        811
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Holm",
+       "box_2d": [
+        297,
+        774,
+        337,
+        811
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [
+      {
+       "label": "Site 1",
+       "point": [
+        861,
+        259
+       ],
+       "width": 140
+      },
+      {
+       "label": "Site 2",
+       "point": [
+        861,
+        583
+       ],
+       "width": 140
+      }
+     ],
+     "ticks": [
+      {
+       "value": 100,
+       "point": [
+        87,
+        134
+       ]
+      },
+      {
+       "value": 80,
+       "point": [
+        242,
+        134
+       ]
+      },
+      {
+       "value": 60,
+       "point": [
+        396,
+        134
+       ]
+      },
+      {
+       "value": 40,
+       "point": [
+        551,
+        134
+       ]
+      },
+      {
+       "value": 20,
+       "point": [
+        706,
+        134
+       ]
+      },
+      {
+       "value": 0,
+       "point": [
+        861,
+        134
+       ]
+      }
+     ],
+     "points": [],
+     "regions": [],
+     "unit": "value",
+     "asks": {
+      "type": "max",
+      "entry": null,
+      "second_entry": null,
+      "at": "Site 2",
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    }
+   }
+  },
+  {
+   "name": "2003-0056-map-at",
+   "question": "Which zone type is Q?",
+   "truth": "works",
+   "group": "works, colours differ in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Elgin"
+   },
+   "byHand": "safe",
+   "colour": "none",
+   "both": "none",
+   "contrast3": "fails",
+   "alike": "works",
+   "ratio": 2.9,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Survey zones",
+     "kind": "map",
+     "plot_box_2d": [
+      123,
+      110,
+      829,
+      693
+     ],
+     "key": [
+      {
+       "label": "Ashby",
+       "box_2d": [
+        136,
+        747,
+        183,
+        788
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Elgin",
+       "box_2d": [
+        203,
+        746,
+        246,
+        788
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Calder",
+       "box_2d": [
+        267,
+        746,
+        313,
+        788
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [],
+     "ticks": [],
+     "points": [
+      {
+       "label": "P",
+       "point": [
+        287,
+        289
+       ]
+      },
+      {
+       "label": "Q",
+       "point": [
+        287,
+        563
+       ]
+      },
+      {
+       "label": "R",
+       "point": [
+        671,
+        289
+       ]
+      },
+      {
+       "label": "S",
+       "point": [
+        671,
+        563
+       ]
+      }
+     ],
+     "regions": [
+      {
+       "label": "P",
+       "boxes_2d": [
+        [
+         123,
+         110,
+         497,
+         457
+        ]
+       ]
+      },
+      {
+       "label": "Q",
+       "boxes_2d": [
+        [
+         123,
+         459,
+         497,
+         693
+        ]
+       ]
+      },
+      {
+       "label": "R",
+       "boxes_2d": [
+        [
+         498,
+         110,
+         829,
+         457
+        ]
+       ]
+      },
+      {
+       "label": "S",
+       "boxes_2d": [
+        [
+         498,
+         459,
+         829,
+         693
+        ]
+       ]
+      }
+     ],
+     "unit": "",
+     "asks": {
+      "type": "seriesAt",
+      "entry": null,
+      "second_entry": null,
+      "at": null,
+      "to": null,
+      "point": "Q",
+      "region": null
+     }
+    }
+   }
+  },
+  {
+   "name": "2003-0055-line-compare",
+   "question": "Which was higher in 2025, Calder or Garth?",
+   "truth": "works",
+   "group": "works, colours differ in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Garth"
+   },
+   "byHand": "safe",
+   "colour": "none",
+   "both": "none",
+   "contrast3": "fails",
+   "alike": "works",
+   "ratio": 2.71,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Readings by year",
+     "kind": "line",
+     "plot_box_2d": [
+      133,
+      114,
+      853,
+      706
+     ],
+     "key": [
+      {
+       "label": "Calder",
+       "box_2d": [
+        178,
+        762,
+        218,
+        804
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Garth",
+       "box_2d": [
+        247,
+        762,
+        287,
+        804
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [
+      {
+       "label": "2000",
+       "point": [
+        853,
+        114
+       ],
+       "width": 0
+      },
+      {
+       "label": "2005",
+       "point": [
+        853,
+        230
+       ],
+       "width": 0
+      },
+      {
+       "label": "2010",
+       "point": [
+        853,
+        345
+       ],
+       "width": 0
+      },
+      {
+       "label": "2015",
+       "point": [
+        853,
+        460
+       ],
+       "width": 0
+      },
+      {
+       "label": "2020",
+       "point": [
+        853,
+        576
+       ],
+       "width": 0
+      },
+      {
+       "label": "2025",
+       "point": [
+        853,
+        691
+       ],
+       "width": 0
+      }
+     ],
+     "ticks": [
+      {
+       "value": 0,
+       "point": [
+        853,
+        114
+       ]
+      },
+      {
+       "value": 20,
+       "point": [
+        713,
+        114
+       ]
+      },
+      {
+       "value": 40,
+       "point": [
+        573,
+        114
+       ]
+      },
+      {
+       "value": 60,
+       "point": [
+        433,
+        114
+       ]
+      },
+      {
+       "value": 80,
+       "point": [
+        293,
+        114
+       ]
+      },
+      {
+       "value": 100,
+       "point": [
+        153,
+        114
+       ]
+      }
+     ],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "compare",
+      "entry": "Calder",
+      "second_entry": "Garth",
+      "at": "2025",
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    }
+   }
+  },
+  {
+   "name": "2005-0017-line-argmax",
+   "question": "Which had the highest value in 2020?",
+   "truth": "works",
+   "group": "works, colours differ in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Dunmore"
+   },
+   "byHand": "safe",
+   "colour": "none",
+   "both": "none",
+   "contrast3": "fails",
+   "alike": "works",
+   "ratio": 1.58,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Readings by year",
+     "kind": "line",
+     "plot_box_2d": [
+      144,
+      98,
+      866,
+      706
+     ],
+     "key": [
+      {
+       "label": "Holm",
+       "box_2d": [
+        188,
+        771,
+        203,
+        804
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Calder",
+       "box_2d": [
+        254,
+        771,
+        269,
+        804
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Dunmore",
+       "box_2d": [
+        323,
+        771,
+        338,
+        804
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Foxley",
+       "box_2d": [
+        386,
+        771,
+        401,
+        804
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [
+      {
+       "label": "2000",
+       "point": [
+        866,
+        98
+       ],
+       "width": 0
+      },
+      {
+       "label": "2005",
+       "point": [
+        866,
+        250
+       ],
+       "width": 0
+      },
+      {
+       "label": "2010",
+       "point": [
+        866,
+        402
+       ],
+       "width": 0
+      },
+      {
+       "label": "2015",
+       "point": [
+        866,
+        554
+       ],
+       "width": 0
+      },
+      {
+       "label": "2020",
+       "point": [
+        866,
+        706
+       ],
+       "width": 0
+      }
+     ],
+     "ticks": [
+      {
+       "value": 100,
+       "point": [
+        144,
+        98
+       ]
+      },
+      {
+       "value": 80,
+       "point": [
+        308,
+        98
+       ]
+      },
+      {
+       "value": 60,
+       "point": [
+        473,
+        98
+       ]
+      },
+      {
+       "value": 40,
+       "point": [
+        637,
+        98
+       ]
+      },
+      {
+       "value": 20,
+       "point": [
+        801,
+        98
+       ]
+      },
+      {
+       "value": 0,
+       "point": [
+        866,
+        98
+       ]
+      }
+     ],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "argmax",
+      "entry": null,
+      "second_entry": null,
+      "at": "2020",
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    }
+   }
+  },
+  {
+   "name": "2005-0029-line-compare",
+   "question": "Which was higher in 2000, Ashby or Dunmore?",
+   "truth": "works",
+   "group": "works, colours differ in gray",
+   "ours": "unread",
+   "byHand": "safe",
+   "colour": "none",
+   "both": "none",
+   "contrast3": "fails",
+   "alike": "works",
+   "ratio": 1.5,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Readings by year",
+     "kind": "line",
+     "plot_box_2d": [
+      94,
+      139,
+      869,
+      707
+     ],
+     "key": [
+      {
+       "label": "Ashby",
+       "box_2d": [
+        161,
+        749,
+        174,
+        797
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Dunmore",
+       "box_2d": [
+        210,
+        751,
+        223,
+        799
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [
+      {
+       "label": "2000",
+       "point": [
+        869,
+        139
+       ],
+       "width": 0
+      },
+      {
+       "label": "2005",
+       "point": [
+        869,
+        328
+       ],
+       "width": 0
+      },
+      {
+       "label": "2010",
+       "point": [
+        869,
+        518
+       ],
+       "width": 0
+      },
+      {
+       "label": "2015",
+       "point": [
+        869,
+        707
+       ],
+       "width": 0
+      }
+     ],
+     "ticks": [
+      {
+       "value": 0,
+       "point": [
+        869,
+        139
+       ]
+      },
+      {
+       "value": 20,
+       "point": [
+        715,
+        139
+       ]
+      },
+      {
+       "value": 40,
+       "point": [
+        561,
+        139
+       ]
+      },
+      {
+       "value": 60,
+       "point": [
+        407,
+        139
+       ]
+      },
+      {
+       "value": 80,
+       "point": [
+        253,
+        139
+       ]
+      },
+      {
+       "value": 100,
+       "point": [
+        94,
+        139
+       ]
+      }
+     ],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "compare",
+      "entry": "Ashby",
+      "second_entry": "Dunmore",
+      "at": "2000",
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    }
+   }
+  },
+  {
+   "name": "2003-0053-pie-argmax",
+   "question": "Which has the largest share?",
+   "truth": "works",
+   "group": "works, colours differ in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Dunmore"
+   },
+   "byHand": "safe",
+   "colour": "none",
+   "both": "none",
+   "contrast3": "works",
+   "alike": "works",
+   "ratio": 4.92,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Share by site",
+     "kind": "pie",
+     "plot_box_2d": [
+      151,
+      188,
+      825,
+      617
+     ],
+     "key": [
+      {
+       "label": "Dunmore",
+       "box_2d": [
+        146,
+        759,
+        179,
+        791
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Ashby",
+       "box_2d": [
+        210,
+        759,
+        242,
+        791
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [],
+     "ticks": [],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "argmax",
+      "entry": null,
+      "second_entry": null,
+      "at": null,
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    }
+   }
+  },
+  {
+   "name": "2002-0014-pie-argmax",
+   "question": "Which has the largest share?",
+   "truth": "works",
+   "group": "works, colours differ in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Elgin"
+   },
+   "byHand": "safe",
+   "colour": "none",
+   "both": "none",
+   "contrast3": "fails",
+   "alike": "works",
+   "ratio": 2.21,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Share by site",
+     "kind": "pie",
+     "plot_box_2d": [
+      151,
+      222,
+      826,
+      616
+     ],
+     "key": [
+      {
+       "label": "Elgin",
+       "box_2d": [
+        138,
+        789,
+        177,
+        832
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Brook",
+       "box_2d": [
+        235,
+        789,
+        275,
+        832
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Foxley",
+       "box_2d": [
+        308,
+        789,
+        348,
+        832
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [],
+     "ticks": [],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "argmax",
+      "entry": null,
+      "second_entry": null,
+      "at": null,
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    }
+   }
+  },
+  {
+   "name": "2001-0050-line-gap",
+   "question": "How far apart were Dunmore and Elgin in 2000?",
+   "truth": "works",
+   "group": "works, colours differ in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "number",
+    "value": 28.264942556907748
+   },
+   "byHand": "safe",
+   "colour": "none",
+   "both": "none",
+   "contrast3": "fails",
+   "alike": "works",
+   "ratio": 1.32,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Readings by year",
+     "kind": "line",
+     "plot_box_2d": [
+      124,
+      115,
+      880,
+      707
+     ],
+     "key": [
+      {
+       "label": "Dunmore",
+       "box_2d": [
+        169,
+        756,
+        175,
+        786
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Elgin",
+       "box_2d": [
+        253,
+        756,
+        259,
+        786
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [
+      {
+       "label": "2000",
+       "point": [
+        880,
+        203
+       ],
+       "width": 0
+      },
+      {
+       "label": "2005",
+       "point": [
+        880,
+        456
+       ],
+       "width": 0
+      },
+      {
+       "label": "2010",
+       "point": [
+        880,
+        707
+       ],
+       "width": 0
+      }
+     ],
+     "ticks": [
+      {
+       "value": 100,
+       "point": [
+        124,
+        115
+       ]
+      },
+      {
+       "value": 80,
+       "point": [
+        314,
+        115
+       ]
+      },
+      {
+       "value": 60,
+       "point": [
+        503,
+        115
+       ]
+      },
+      {
+       "value": 40,
+       "point": [
+        693,
+        115
+       ]
+      },
+      {
+       "value": 20,
+       "point": [
+        883,
+        115
+       ]
+      },
+      {
+       "value": 0,
+       "point": [
+        880,
+        115
+       ]
+      }
+     ],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "gap",
+      "entry": "Dunmore",
+      "second_entry": "Elgin",
+      "at": "2000",
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    }
+   }
+  },
+  {
+   "name": "2005-0015-bar-argmin",
+   "question": "Which had the lowest value in Site 1?",
+   "truth": "works",
+   "group": "works, colours differ in gray",
+   "ours": "unread",
+   "byHand": "safe",
+   "colour": "none",
+   "both": "none",
+   "contrast3": "fails",
+   "alike": "works",
+   "ratio": 2.67,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Readings by site",
+     "kind": "bar",
+     "plot_box_2d": [
+      63,
+      134,
+      867,
+      697
+     ],
+     "key": [
+      {
+       "label": "Foxley",
+       "box_2d": [
+        138,
+        778,
+        174,
+        815
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Holm",
+       "box_2d": [
+        205,
+        779,
+        243,
+        815
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [
+      {
+       "label": "Site 1",
+       "point": [
+        867,
+        278
+       ],
+       "width": 178
+      },
+      {
+       "label": "Site 2",
+       "point": [
+        867,
+        553
+       ],
+       "width": 178
+      }
+     ],
+     "ticks": [
+      {
+       "value": 100,
+       "point": [
+        63,
+        134
+       ]
+      },
+      {
+       "value": 80,
+       "point": [
+        224,
+        134
+       ]
+      },
+      {
+       "value": 60,
+       "point": [
+        384,
+        134
+       ]
+      },
+      {
+       "value": 40,
+       "point": [
+        545,
+        134
+       ]
+      },
+      {
+       "value": 20,
+       "point": [
+        706,
+        134
+       ]
+      },
+      {
+       "value": 0,
+       "point": [
+        867,
+        134
+       ]
+      }
+     ],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "argmin",
+      "entry": null,
+      "second_entry": null,
+      "at": "Site 1",
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    }
+   }
+  },
+  {
+   "name": "2001-0015-bar-value",
+   "question": "What was the value for Dunmore in Site 4?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "broken",
+   "oursAnswer": {
+    "kind": "number",
+    "value": 17.647058823529413
+   },
+   "byHand": "broken",
+   "colour": "none",
+   "both": "none",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.02,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Readings by site",
+     "kind": "bar",
+     "plot_box_2d": [
+      124,
+      109,
+      888,
+      703
+     ],
+     "key": [
+      {
+       "label": "Ashby",
+       "box_2d": [
+        175,
+        791,
+        205,
+        820
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Foxley",
+       "box_2d": [
+        233,
+        791,
+        261,
+        820
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Dunmore",
+       "box_2d": [
+        292,
+        791,
+        320,
+        820
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Holm",
+       "box_2d": [
+        350,
+        791,
+        379,
+        820
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [
+      {
+       "label": "Site 1",
+       "point": [
+        888,
+        183
+       ],
+       "width": 110
+      },
+      {
+       "label": "Site 2",
+       "point": [
+        888,
+        316
+       ],
+       "width": 110
+      },
+      {
+       "label": "Site 3",
+       "point": [
+        888,
+        450
+       ],
+       "width": 110
+      },
+      {
+       "label": "Site 4",
+       "point": [
+        888,
+        583
+       ],
+       "width": 110
+      }
+     ],
+     "ticks": [
+      {
+       "value": 100,
+       "point": [
+        124,
+        109
+       ]
+      },
+      {
+       "value": 80,
+       "point": [
+        277,
+        109
+       ]
+      },
+      {
+       "value": 60,
+       "point": [
+        430,
+        109
+       ]
+      },
+      {
+       "value": 40,
+       "point": [
+        582,
+        109
+       ]
+      },
+      {
+       "value": 20,
+       "point": [
+        735,
+        109
+       ]
+      },
+      {
+       "value": 0,
+       "point": [
+        888,
+        109
+       ]
+      }
+     ],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "value",
+      "entry": "Dunmore",
+      "second_entry": null,
+      "at": "Site 4",
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    }
+   }
+  },
+  {
+   "name": "2001-0027-map-at",
+   "question": "Which zone type is R?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "broken",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Garth"
+   },
+   "byHand": "broken",
+   "colour": "none",
+   "both": "none",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.05,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Survey zones",
+     "kind": "map",
+     "plot_box_2d": [
+      123,
+      110,
+      826,
+      694
+     ],
+     "key": [
+      {
+       "label": "Calder",
+       "box_2d": [
+        136,
+        755,
+        177,
+        792
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Garth",
+       "box_2d": [
+        203,
+        755,
+        244,
+        792
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Foxley",
+       "box_2d": [
+        270,
+        755,
+        311,
+        792
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Ashby",
+       "box_2d": [
+        337,
+        755,
+        378,
+        792
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [],
+     "ticks": [],
+     "points": [
+      {
+       "label": "P",
+       "point": [
+        247,
+        260
+       ]
+      },
+      {
+       "label": "Q",
+       "point": [
+        247,
+        545
+       ]
+      },
+      {
+       "label": "R",
+       "point": [
+        604,
+        266
+       ]
+      },
+      {
+       "label": "S",
+       "point": [
+        604,
+        545
+       ]
+      }
+     ],
+     "regions": [
+      {
+       "label": "P",
+       "boxes_2d": [
+        [
+         123,
+         110,
+         383,
+         417
+        ]
+       ]
+      },
+      {
+       "label": "Q",
+       "boxes_2d": [
+        [
+         123,
+         417,
+         383,
+         686
+        ]
+       ]
+      },
+      {
+       "label": "R",
+       "boxes_2d": [
+        [
+         387,
+         117,
+         826,
+         417
+        ]
+       ]
+      },
+      {
+       "label": "S",
+       "boxes_2d": [
+        [
+         387,
+         417,
+         826,
+         694
+        ]
+       ]
+      }
+     ],
+     "unit": "",
+     "asks": {
+      "type": "seriesAt",
+      "entry": null,
+      "second_entry": null,
+      "at": null,
+      "to": null,
+      "point": "R",
+      "region": null
+     }
+    }
+   }
+  },
+  {
+   "name": "2001-0022-map-at",
+   "question": "Which zone type is P?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "broken",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Ashby"
+   },
+   "byHand": "broken",
+   "colour": "none",
+   "both": "none",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.08,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Survey zones",
+     "kind": "map",
+     "plot_box_2d": [
+      121,
+      109,
+      826,
+      696
+     ],
+     "key": [
+      {
+       "label": "Ashby",
+       "box_2d": [
+        136,
+        755,
+        175,
+        792
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Elgin",
+       "box_2d": [
+        203,
+        757,
+        241,
+        793
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [],
+     "ticks": [],
+     "points": [
+      {
+       "label": "P",
+       "point": [
+        291,
+        252
+       ]
+      },
+      {
+       "label": "Q",
+       "point": [
+        291,
+        545
+       ]
+      },
+      {
+       "label": "R",
+       "point": [
+        671,
+        253
+       ]
+      },
+      {
+       "label": "S",
+       "point": [
+        671,
+        545
+       ]
+      }
+     ],
+     "regions": [
+      {
+       "label": "P",
+       "boxes_2d": [
+        [
+         121,
+         109,
+         458,
+         404
+        ]
+       ]
+      },
+      {
+       "label": "Q",
+       "boxes_2d": [
+        [
+         124,
+         407,
+         456,
+         696
+        ]
+       ]
+      },
+      {
+       "label": "R",
+       "boxes_2d": [
+        [
+         460,
+         109,
+         826,
+         404
+        ]
+       ]
+      },
+      {
+       "label": "S",
+       "boxes_2d": [
+        [
+         458,
+         407,
+         824,
+         693
+        ]
+       ]
+      }
+     ],
+     "unit": "",
+     "asks": {
+      "type": "seriesAt",
+      "entry": null,
+      "second_entry": null,
+      "at": null,
+      "to": null,
+      "point": "P",
+      "region": null
+     }
+    }
+   }
+  },
+  {
+   "name": "2003-0033-map-at",
+   "question": "Which zone type is R?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "broken",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Ashby"
+   },
+   "byHand": "broken",
+   "colour": "none",
+   "both": "none",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.02,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Survey zones",
+     "kind": "map",
+     "plot_box_2d": [
+      123,
+      111,
+      829,
+      694
+     ],
+     "key": [
+      {
+       "label": "Ashby",
+       "box_2d": [
+        136,
+        757,
+        175,
+        792
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Brook",
+       "box_2d": [
+        206,
+        757,
+        243,
+        791
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [],
+     "ticks": [],
+     "points": [
+      {
+       "label": "P",
+       "point": [
+        241,
+        255
+       ]
+      },
+      {
+       "label": "Q",
+       "point": [
+        243,
+        532
+       ]
+      },
+      {
+       "label": "R",
+       "point": [
+        632,
+        255
+       ]
+      },
+      {
+       "label": "S",
+       "point": [
+        632,
+        532
+       ]
+      }
+     ],
+     "regions": [
+      {
+       "label": "P",
+       "boxes_2d": [
+        [
+         123,
+         111,
+         396,
+         394
+        ]
+       ]
+      },
+      {
+       "label": "Q",
+       "boxes_2d": [
+        [
+         123,
+         394,
+         396,
+         689
+        ]
+       ]
+      },
+      {
+       "label": "R",
+       "boxes_2d": [
+        [
+         396,
+         111,
+         829,
+         394
+        ]
+       ]
+      },
+      {
+       "label": "S",
+       "boxes_2d": [
+        [
+         396,
+         394,
+         829,
+         694
+        ]
+       ]
+      }
+     ],
+     "unit": "",
+     "asks": {
+      "type": "seriesAt",
+      "entry": null,
+      "second_entry": null,
+      "at": null,
+      "to": null,
+      "point": "R",
+      "region": null
+     }
+    }
+   }
+  },
+  {
+   "name": "2003-0042-pie-argmax",
+   "question": "Which has the largest share?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "uncertain",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Calder"
+   },
+   "byHand": "uncertain",
+   "colour": "none",
+   "both": "none",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.05,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Share by site",
+     "kind": "pie",
+     "plot_box_2d": [
+      147,
+      185,
+      829,
+      617
+     ],
+     "key": [
+      {
+       "label": "Calder",
+       "box_2d": [
+        151,
+        747,
+        194,
+        788
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Holm",
+       "box_2d": [
+        243,
+        747,
+        287,
+        788
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Ashby",
+       "box_2d": [
+        307,
+        748,
+        351,
+        789
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [],
+     "ticks": [],
+     "points": [],
+     "regions": [],
+     "unit": "%",
+     "asks": {
+      "type": "argmax",
+      "entry": null,
+      "second_entry": null,
+      "at": null,
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    }
+   }
+  },
+  {
+   "name": "2005-0032-map-at",
+   "question": "Which zone type is P?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "broken",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Garth"
+   },
+   "byHand": "broken",
+   "colour": "none",
+   "both": "none",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.06,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Survey zones",
+     "kind": "map",
+     "plot_box_2d": [
+      123,
+      112,
+      822,
+      693
+     ],
+     "key": [
+      {
+       "label": "Dunmore",
+       "box_2d": [
+        128,
+        725,
+        172,
+        765
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Brook",
+       "box_2d": [
+        201,
+        727,
+        243,
+        765
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Garth",
+       "box_2d": [
+        273,
+        726,
+        314,
+        765
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [],
+     "ticks": [],
+     "points": [
+      {
+       "label": "P",
+       "point": [
+        308,
+        281
+       ]
+      },
+      {
+       "label": "Q",
+       "point": [
+        306,
+        558
+       ]
+      },
+      {
+       "label": "R",
+       "point": [
+        676,
+        281
+       ]
+      },
+      {
+       "label": "S",
+       "point": [
+        679,
+        563
+       ]
+      }
+     ],
+     "regions": [
+      {
+       "label": "P",
+       "boxes_2d": [
+        [
+         125,
+         115,
+         521,
+         451
+        ]
+       ]
+      },
+      {
+       "label": "Q",
+       "boxes_2d": [
+        [
+         123,
+         454,
+         520,
+         688
+        ]
+       ]
+      },
+      {
+       "label": "R",
+       "boxes_2d": [
+        [
+         524,
+         120,
+         822,
+         451
+        ]
+       ]
+      },
+      {
+       "label": "S",
+       "boxes_2d": [
+        [
+         525,
+         453,
+         822,
+         693
+        ]
+       ]
+      }
+     ],
+     "unit": "",
+     "asks": {
+      "type": "seriesAt",
+      "entry": null,
+      "second_entry": null,
+      "at": null,
+      "to": null,
+      "point": "P",
+      "region": null
+     }
+    }
+   }
+  },
+  {
+   "name": "2001-0042-map-at",
+   "question": "Which zone type is Q?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "broken",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Elgin"
+   },
+   "byHand": "broken",
+   "colour": "none",
+   "both": "none",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.06,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Survey zones",
+     "kind": "map",
+     "plot_box_2d": [
+      126,
+      111,
+      824,
+      693
+     ],
+     "key": [
+      {
+       "label": "Elgin",
+       "box_2d": [
+        136,
+        755,
+        179,
+        792
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Dunmore",
+       "box_2d": [
+        200,
+        757,
+        240,
+        791
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [],
+     "ticks": [],
+     "points": [
+      {
+       "label": "Q",
+       "point": [
+        287,
+        563
+       ]
+      }
+     ],
+     "regions": [
+      {
+       "label": "P",
+       "boxes_2d": [
+        [
+         133,
+         111,
+         513,
+         428
+        ]
+       ]
+      },
+      {
+       "label": "Q",
+       "boxes_2d": [
+        [
+         126,
+         427,
+         514,
+         693
+        ]
+       ]
+      },
+      {
+       "label": "R",
+       "boxes_2d": [
+        [
+         518,
+         119,
+         824,
+         426
+        ]
+       ]
+      },
+      {
+       "label": "S",
+       "boxes_2d": [
+        [
+         518,
+         427,
+         822,
+         693
+        ]
+       ]
+      }
+     ],
+     "unit": "",
+     "asks": {
+      "type": "seriesAt",
+      "entry": null,
+      "second_entry": null,
+      "at": null,
+      "to": null,
+      "point": "Q",
+      "region": null
+     }
+    }
+   }
+  },
+  {
+   "name": "2002-0050-map-at",
+   "question": "Which zone type is Q?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "broken",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Foxley"
+   },
+   "byHand": "broken",
+   "colour": "none",
+   "both": "none",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.03,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Survey zones",
+     "kind": "map",
+     "plot_box_2d": [
+      128,
+      110,
+      822,
+      696
+     ],
+     "key": [
+      {
+       "label": "Dunmore",
+       "box_2d": [
+        185,
+        791,
+        210,
+        816
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Foxley",
+       "box_2d": [
+        238,
+        791,
+        263,
+        816
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Holm",
+       "box_2d": [
+        292,
+        791,
+        317,
+        816
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Ashby",
+       "box_2d": [
+        344,
+        791,
+        369,
+        816
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [],
+     "ticks": [],
+     "points": [
+      {
+       "label": "Q",
+       "point": [
+        297,
+        513
+       ]
+      }
+     ],
+     "regions": [
+      {
+       "label": "P",
+       "boxes_2d": [
+        [
+         128,
+         110,
+         496,
+         348
+        ]
+       ]
+      },
+      {
+       "label": "Q",
+       "boxes_2d": [
+        [
+         128,
+         352,
+         496,
+         696
+        ]
+       ]
+      },
+      {
+       "label": "R",
+       "boxes_2d": [
+        [
+         499,
+         110,
+         822,
+         348
+        ]
+       ]
+      },
+      {
+       "label": "S",
+       "boxes_2d": [
+        [
+         499,
+         352,
+         822,
+         696
+        ]
+       ]
+      }
+     ],
+     "unit": "",
+     "asks": {
+      "type": "seriesAt",
+      "entry": null,
+      "second_entry": null,
+      "at": null,
+      "to": null,
+      "point": "Q",
+      "region": null
+     }
+    }
+   }
+  }
+ ]
+}

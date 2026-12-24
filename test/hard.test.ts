@@ -1,3 +1,4 @@
+import { lightFall } from "../src/engine/light.ts";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
@@ -38,4 +39,16 @@ test("the twin is a real paper: it matches one drawn from scratch with the data 
   const left = differs(twin!.image, other.im);
   assert.ok(left <= 30, `${left} pixels differ; only the drawing order where the lines cross may`);
   assert.deepEqual(twin!.answer, examine(other.im, other.spec, "gray").answer);
+});
+
+test("a photo lit from one side is never called fine", () => {
+  const paper = JSON.parse(readFileSync(fileURLToPath(new URL("../src/app/figures/paper.json", import.meta.url)), "utf8"));
+  for (const q of paper.questions) {
+    const im = readPng(fileURLToPath(new URL(`../src/app/figures/${q.figure}.png`, import.meta.url)));
+    assert.ok(lightFall(im) < 0.02, `${q.figure} is evenly lit`);
+    const lit = { ...im, data: new Uint8ClampedArray(im.data) };
+    for (let i = 0; i < lit.data.length; i++) if (i % 4 < 3) lit.data[i] *= 1 - 0.3 * ((i >> 2) % im.width) / im.width;
+    const got = examine(lit, { ...paper.figures[q.figure], question: { text: q.text, op: q.op } }, "gray");
+    assert.ok(got.verdict !== "safe" || got.reason === "legend-not-needed", `${q.number}: ${got.verdict}/${got.reason}`);
+  }
 });

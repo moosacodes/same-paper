@@ -1,0 +1,245 @@
+{
+ "model": "gemini-3.6-flash:low",
+ "rows": [
+  {
+   "name": "2001-0015-bar-value",
+   "question": "What was the value for Dunmore in Site 4?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "unread",
+   "byHand": "broken",
+   "colour": "none",
+   "both": "fails",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.02,
+   "replies": {
+    "both": {
+     "answer": null,
+     "can_be_answered": false,
+     "why": "In the grayscale image, all the legend keys and chart bars are rendered in nearly identical shades of dark gray. Without color, it is impossible to determine which bar represents Dunmore."
+    }
+   }
+  },
+  {
+   "name": "2001-0027-map-at",
+   "question": "Which zone type is R?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "unread",
+   "byHand": "broken",
+   "colour": "none",
+   "both": "fails",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.05,
+   "replies": {
+    "both": {
+     "answer": null,
+     "can_be_answered": false,
+     "why": "In the black and white image, the legend colors for Garth and Foxley convert to indistinguishable dark shades of gray, making it impossible to determine which one corresponds to zone R."
+    }
+   }
+  },
+  {
+   "name": "2001-0022-map-at",
+   "question": "Which zone type is P?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "unread",
+   "byHand": "broken",
+   "colour": "none",
+   "both": "fails",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.08,
+   "replies": {
+    "both": {
+     "answer": null,
+     "can_be_answered": false,
+     "why": "In the black and white image, the legend entries for Ashby and Elgin, as well as all four regions (P, Q, R, S), appear as identical shades of grey, making it impossible to distinguish between the two zone types."
+    }
+   }
+  },
+  {
+   "name": "2003-0033-map-at",
+   "question": "Which zone type is R?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "unread",
+   "byHand": "broken",
+   "colour": "none",
+   "both": "fails",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.02,
+   "replies": {
+    "both": {
+     "answer": null,
+     "can_be_answered": false,
+     "why": "In the black and white image, the colors for Ashby and Brook are converted to nearly identical shades of grey, making it impossible to distinguish which zone belongs to which type."
+    }
+   }
+  },
+  {
+   "name": "2003-0042-pie-argmax",
+   "question": "Which has the largest share?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "unread",
+   "byHand": "broken",
+   "colour": "none",
+   "both": "fails",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.05,
+   "replies": {
+    "both": {
+     "answer": null,
+     "can_be_answered": false,
+     "why": "In the black and white printout, the light-grey shades for Calder and Ashby are indistinguishable in both the pie chart and the legend, making it impossible to confidently identify which one corresponds to the largest sector."
+    }
+   }
+  },
+  {
+   "name": "2005-0032-map-at",
+   "question": "Which zone type is P?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "unread",
+   "byHand": "broken",
+   "colour": "none",
+   "both": "fails",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.06,
+   "replies": {
+    "both": {
+     "answer": null,
+     "can_be_answered": false,
+     "why": "In the black and white printout, the shades representing Brook and Garth in the key are indistinguishable from one another."
+    }
+   }
+  },
+  {
+   "name": "2001-0042-map-at",
+   "question": "Which zone type is Q?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "unread",
+   "byHand": "broken",
+   "colour": "none",
+   "both": "fails",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.06,
+   "replies": {
+    "both": {
+     "answer": null,
+     "can_be_answered": false,
+     "why": "In the black and white image, the legend entries for Elgin and Dunmore as well as all four survey zones appear in identical shades of gray, making it impossible to distinguish between them."
+    }
+   }
+  },
+  {
+   "name": "2002-0050-map-at",
+   "question": "Which zone type is Q?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "unread",
+   "byHand": "broken",
+   "colour": "none",
+   "both": "fails",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.03,
+   "replies": {
+    "both": {
+     "answer": null,
+     "can_be_answered": false,
+     "why": "In the black and white image, the colors for Dunmore and Foxley appear identical as dark grey swatches, making it impossible to distinguish which one corresponds to zone Q."
+    }
+   }
+  },
+  {
+   "name": "2005-0055-map-at",
+   "question": "Which zone type is R?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "unread",
+   "byHand": "broken",
+   "colour": "none",
+   "both": "fails",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.04,
+   "replies": {
+    "both": {
+     "answer": null,
+     "can_be_answered": false,
+     "why": "In the black and white version, the colors for Calder and Ashby appear identical in shade, making it impossible to distinguish which category zone R belongs to."
+    }
+   }
+  },
+  {
+   "name": "2004-0027-pie-argmax",
+   "question": "Which has the largest share?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "unread",
+   "byHand": "broken",
+   "colour": "none",
+   "both": "fails",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.06,
+   "replies": {
+    "both": {
+     "answer": null,
+     "can_be_answered": false,
+     "why": "In the black and white image, the legend boxes for Dunmore and Brook appear as virtually identical shades of gray, making it impossible to confidently identify which slice corresponds to which site."
+    }
+   }
+  },
+  {
+   "name": "2002-0039-map-at",
+   "question": "Which zone type is R?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "unread",
+   "byHand": "broken",
+   "colour": "none",
+   "both": "fails",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.07,
+   "replies": {
+    "both": {
+     "answer": null,
+     "can_be_answered": false,
+     "why": "In the black and white image, the grey shades for Brook and Holm in the legend and diagram are completely indistinguishable from each other."
+    }
+   }
+  },
+  {
+   "name": "2003-0005-map-at",
+   "question": "Which zone type is P?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "unread",
+   "byHand": "broken",
+   "colour": "none",
+   "both": "fails",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.1,
+   "replies": {
+    "both": {
+     "answer": null,
+     "can_be_answered": false,
+     "why": "In the black and white image, the legend entries for Garth and Foxley appear as identical shades of dark grey, making it impossible to distinguish which zone corresponds to which type."
+    }
+   }
+  }
+ ]
+}

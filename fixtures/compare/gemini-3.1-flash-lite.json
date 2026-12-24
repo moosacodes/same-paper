@@ -1,0 +1,5168 @@
+{
+ "model": "gemini-3.1-flash-lite:low",
+ "rows": [
+  {
+   "name": "2005-0028-bar-value",
+   "question": "What was the value for Dunmore in Site 1?",
+   "truth": "works",
+   "group": "works, although two colours match in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "number",
+    "value": 75.88235294117648
+   },
+   "byHand": "safe",
+   "colour": "works",
+   "both": "works",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.06,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Readings by site",
+     "kind": "bar",
+     "plot_box_2d": [
+      68,
+      115,
+      870,
+      707
+     ],
+     "key": [
+      {
+       "label": "Garth",
+       "box_2d": [
+        175,
+        756,
+        210,
+        790
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Dunmore",
+       "box_2d": [
+        239,
+        756,
+        274,
+        790
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Foxley",
+       "box_2d": [
+        304,
+        756,
+        339,
+        790
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [
+      {
+       "label": "Site 1",
+       "point": [
+        870,
+        244
+       ],
+       "width": 257
+      },
+      {
+       "label": "Site 2",
+       "point": [
+        870,
+        580
+       ],
+       "width": 257
+      }
+     ],
+     "ticks": [
+      {
+       "value": 100,
+       "point": [
+        68,
+        115
+       ]
+      },
+      {
+       "value": 80,
+       "point": [
+        232,
+        115
+       ]
+      },
+      {
+       "value": 60,
+       "point": [
+        396,
+        115
+       ]
+      },
+      {
+       "value": 40,
+       "point": [
+        560,
+        115
+       ]
+      },
+      {
+       "value": 20,
+       "point": [
+        724,
+        115
+       ]
+      },
+      {
+       "value": 0,
+       "point": [
+        870,
+        115
+       ]
+      }
+     ],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "value",
+      "entry": "Dunmore",
+      "second_entry": null,
+      "at": "Site 1",
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "76",
+     "can_be_answered": true,
+     "why": "In Site 1, the leftmost bar corresponds to Dunmore. Even in black and white, this bar is clearly distinguishable as the tallest of the three bars in that group, and its height can be read against the y-axis."
+    },
+    "both": {
+     "answer": "76",
+     "can_be_answered": true,
+     "why": "The Dunmore bar is the tallest bar at Site 1 in both the colour and black and white versions, and its height can be clearly estimated as approximately 76 against the y-axis scale."
+    }
+   }
+  },
+  {
+   "name": "2003-0051-line-value",
+   "question": "What was the value for Foxley in 2005?",
+   "truth": "works",
+   "group": "works, although two colours match in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "number",
+    "value": 86.63156183807574
+   },
+   "byHand": "safe",
+   "colour": "works",
+   "both": "works",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.09,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Readings by year",
+     "kind": "line",
+     "plot_box_2d": [
+      148,
+      101,
+      868,
+      708
+     ],
+     "key": [
+      {
+       "label": "Brook",
+       "box_2d": [
+        185,
+        756,
+        205,
+        786
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Foxley",
+       "box_2d": [
+        253,
+        756,
+        273,
+        786
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Garth",
+       "box_2d": [
+        321,
+        756,
+        341,
+        786
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Ashby",
+       "box_2d": [
+        390,
+        756,
+        410,
+        786
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [
+      {
+       "label": "2000",
+       "point": [
+        868,
+        155
+       ],
+       "width": 0
+      },
+      {
+       "label": "2005",
+       "point": [
+        868,
+        340
+       ],
+       "width": 0
+      },
+      {
+       "label": "2010",
+       "point": [
+        868,
+        525
+       ],
+       "width": 0
+      },
+      {
+       "label": "2015",
+       "point": [
+        868,
+        708
+       ],
+       "width": 0
+      }
+     ],
+     "ticks": [
+      {
+       "value": 0,
+       "point": [
+        868,
+        101
+       ]
+      },
+      {
+       "value": 20,
+       "point": [
+        683,
+        101
+       ]
+      },
+      {
+       "value": 40,
+       "point": [
+        499,
+        101
+       ]
+      },
+      {
+       "value": 60,
+       "point": [
+        315,
+        101
+       ]
+      },
+      {
+       "value": 80,
+       "point": [
+        131,
+        101
+       ]
+      },
+      {
+       "value": 100,
+       "point": [
+        148,
+        101
+       ]
+      }
+     ],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "value",
+      "entry": "Foxley",
+      "second_entry": null,
+      "at": "2005",
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "85-87",
+     "can_be_answered": true,
+     "why": "Even in black and white, the line for Foxley is clearly dashed, making it distinguishable from the solid and dotted lines."
+    },
+    "both": {
+     "answer": "85-90",
+     "can_be_answered": true,
+     "why": "The legend clearly identifies Foxley as a dashed line. On the black and white chart, the dashed line is easily distinguishable from the other line types, and its value at 2005 is clearly just below the 90 mark on the y-axis, allowing for an accurate estimate."
+    }
+   }
+  },
+  {
+   "name": "2004-0058-bar-gap",
+   "question": "How far apart were Ashby and Calder in Site 1?",
+   "truth": "works",
+   "group": "works, although two colours match in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "number",
+    "value": 18.50994134618596
+   },
+   "byHand": "safe",
+   "colour": "works",
+   "both": "works",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.14,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Readings by site",
+     "kind": "bar",
+     "plot_box_2d": [
+      75,
+      115,
+      880,
+      705
+     ],
+     "key": [
+      {
+       "label": "Calder",
+       "box_2d": [
+        110,
+        775,
+        144,
+        810
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Ashby",
+       "box_2d": [
+        155,
+        775,
+        188,
+        810
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [
+      {
+       "label": "Site 1",
+       "point": [
+        880,
+        228
+       ],
+       "width": 140
+      },
+      {
+       "label": "Site 2",
+       "point": [
+        880,
+        410
+       ],
+       "width": 140
+      },
+      {
+       "label": "Site 3",
+       "point": [
+        880,
+        593
+       ],
+       "width": 140
+      }
+     ],
+     "ticks": [
+      {
+       "value": 100,
+       "point": [
+        75,
+        115
+       ]
+      },
+      {
+       "value": 80,
+       "point": [
+        236,
+        115
+       ]
+      },
+      {
+       "value": 60,
+       "point": [
+        397,
+        115
+       ]
+      },
+      {
+       "value": 40,
+       "point": [
+        558,
+        115
+       ]
+      },
+      {
+       "value": 20,
+       "point": [
+        719,
+        115
+       ]
+      },
+      {
+       "value": 0,
+       "point": [
+        880,
+        115
+       ]
+      }
+     ],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "gap",
+      "entry": "Ashby",
+      "second_entry": "Calder",
+      "at": "Site 1",
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "19",
+     "can_be_answered": true,
+     "why": "Even in black and white, the bars for Site 1 are clearly distinguishable by their different heights. A student can read the approximate values for both and subtract them."
+    },
+    "both": {
+     "answer": "The difference is approximately 20 (75 - 55 = 20).",
+     "can_be_answered": true,
+     "why": "In the black and white version, the legend clearly associates the first, taller bar with 'Calder' and the second, shorter bar with 'Ashby'. Since the bars are placed side-by-side at each site, a student can easily compare their heights and estimate the difference."
+    }
+   }
+  },
+  {
+   "name": "2004-0057-bar-max",
+   "question": "What was the highest value shown?",
+   "truth": "works",
+   "group": "works, although two colours match in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "number",
+    "value": 75.88235294117648
+   },
+   "byHand": "safe",
+   "colour": "works",
+   "both": "works",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.03,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Readings by site",
+     "kind": "bar",
+     "plot_box_2d": [
+      144,
+      121,
+      871,
+      708
+     ],
+     "key": [
+      {
+       "label": "Dunmore",
+       "box_2d": [
+        138,
+        756,
+        179,
+        790
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Garth",
+       "box_2d": [
+        205,
+        756,
+        246,
+        790
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [
+      {
+       "label": "Site 1",
+       "point": [
+        871,
+        230
+       ],
+       "width": 140
+      },
+      {
+       "label": "Site 2",
+       "point": [
+        871,
+        415
+       ],
+       "width": 140
+      },
+      {
+       "label": "Site 3",
+       "point": [
+        871,
+        600
+       ],
+       "width": 140
+      }
+     ],
+     "ticks": [
+      {
+       "value": 0,
+       "point": [
+        871,
+        121
+       ]
+      },
+      {
+       "value": 20,
+       "point": [
+        715,
+        121
+       ]
+      },
+      {
+       "value": 40,
+       "point": [
+        559,
+        121
+       ]
+      },
+      {
+       "value": 60,
+       "point": [
+        403,
+        121
+       ]
+      },
+      {
+       "value": 80,
+       "point": [
+        247,
+        121
+       ]
+      },
+      {
+       "value": 100,
+       "point": [
+        91,
+        121
+       ]
+      }
+     ],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "max",
+      "entry": null,
+      "second_entry": null,
+      "at": null,
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "76",
+     "can_be_answered": true,
+     "why": "The highest value is determined by finding the tallest bar on the chart, which is the Garth bar at Site 1. This bar is clearly the tallest regardless of the colour printing."
+    },
+    "both": {
+     "answer": "approximately 76",
+     "can_be_answered": true,
+     "why": "Even in the black and white version, the bars are clearly visible and comparable to the y-axis, allowing the viewer to identify the tallest bar (Garth at Site 1) and estimate its value as approximately 76."
+    }
+   }
+  },
+  {
+   "name": "2003-0047-bar-maxat",
+   "question": "What was the highest value in Site 3?",
+   "truth": "works",
+   "group": "works, although two colours match in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "number",
+    "value": 86.76470588235294
+   },
+   "byHand": "safe",
+   "colour": "works",
+   "both": "works",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.06,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Readings by site",
+     "kind": "bar",
+     "plot_box_2d": [
+      144,
+      107,
+      861,
+      705
+     ],
+     "key": [
+      {
+       "label": "Ashby",
+       "box_2d": [
+        174,
+        756,
+        212,
+        792
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Dunmore",
+       "box_2d": [
+        243,
+        756,
+        281,
+        792
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Garth",
+       "box_2d": [
+        311,
+        756,
+        349,
+        792
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [
+      {
+       "label": "Site 1",
+       "point": [
+        886,
+        207
+       ],
+       "width": 133
+      },
+      {
+       "label": "Site 2",
+       "point": [
+        886,
+        406
+       ],
+       "width": 133
+      },
+      {
+       "label": "Site 3",
+       "point": [
+        886,
+        605
+       ],
+       "width": 133
+      }
+     ],
+     "ticks": [
+      {
+       "value": 0,
+       "point": [
+        861,
+        107
+       ]
+      },
+      {
+       "value": 20,
+       "point": [
+        689,
+        107
+       ]
+      },
+      {
+       "value": 40,
+       "point": [
+        516,
+        107
+       ]
+      },
+      {
+       "value": 60,
+       "point": [
+        344,
+        107
+       ]
+      },
+      {
+       "value": 80,
+       "point": [
+        172,
+        107
+       ]
+      },
+      {
+       "value": 100,
+       "point": [
+        144,
+        107
+       ]
+      }
+     ],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "max",
+      "entry": null,
+      "second_entry": null,
+      "at": "Site 3",
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "87",
+     "can_be_answered": true,
+     "why": "In a black and white printout, the relative heights of the bars are preserved, allowing the student to clearly identify that the tallest bar in the Site 3 cluster corresponds to the Garth reading."
+    },
+    "both": {
+     "answer": "Garth",
+     "can_be_answered": true,
+     "why": "In both the colour and black-and-white versions, the rightmost bar for Site 3 is clearly the tallest of the three bars in that group, and the legend consistently identifies this darkest bar as 'Garth'."
+    }
+   }
+  },
+  {
+   "name": "2002-0007-line-argmax",
+   "question": "Which had the highest value in 2010?",
+   "truth": "works",
+   "group": "works, although two colours match in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Ashby"
+   },
+   "byHand": "safe",
+   "colour": "works",
+   "both": "works",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.05,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Readings by year",
+     "kind": "line",
+     "plot_box_2d": [
+      142,
+      139,
+      870,
+      707
+     ],
+     "key": [
+      {
+       "label": "Garth",
+       "box_2d": [
+        169,
+        747,
+        174,
+        794
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Dunmore",
+       "box_2d": [
+        233,
+        747,
+        237,
+        794
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Calder",
+       "box_2d": [
+        300,
+        747,
+        304,
+        794
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Ashby",
+       "box_2d": [
+        367,
+        747,
+        371,
+        794
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [
+      {
+       "label": "2000",
+       "point": [
+        870,
+        139
+       ],
+       "width": 0
+      },
+      {
+       "label": "2005",
+       "point": [
+        870,
+        423
+       ],
+       "width": 0
+      },
+      {
+       "label": "2010",
+       "point": [
+        870,
+        707
+       ],
+       "width": 0
+      }
+     ],
+     "ticks": [
+      {
+       "value": 100,
+       "point": [
+        142,
+        139
+       ]
+      },
+      {
+       "value": 80,
+       "point": [
+        287,
+        139
+       ]
+      },
+      {
+       "value": 60,
+       "point": [
+        433,
+        139
+       ]
+      },
+      {
+       "value": 40,
+       "point": [
+        579,
+        139
+       ]
+      },
+      {
+       "value": 20,
+       "point": [
+        725,
+        139
+       ]
+      },
+      {
+       "value": 0,
+       "point": [
+        870,
+        139
+       ]
+      }
+     ],
+     "points": [],
+     "regions": [],
+     "unit": "readings",
+     "asks": {
+      "type": "argmax",
+      "entry": null,
+      "second_entry": null,
+      "at": "2010",
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "Ashby",
+     "can_be_answered": true,
+     "why": "Even in black and white, the line for Ashby is distinctly drawn and clearly reaches the highest point among the four lines at the 2010 mark, making it identifiable regardless of color."
+    },
+    "both": {
+     "answer": "Ashby",
+     "can_be_answered": true,
+     "why": "In the black and white version, the line for Ashby is distinctively thicker than the others, and even without color, it is clear that its endpoint in 2010 is at the highest position on the y-axis."
+    }
+   }
+  },
+  {
+   "name": "2003-0044-map-at",
+   "question": "Which zone type is R?",
+   "truth": "works",
+   "group": "works, although two colours match in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Calder"
+   },
+   "byHand": "safe",
+   "colour": "works",
+   "both": "works",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.02,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Survey zones",
+     "kind": "map",
+     "plot_box_2d": [
+      118,
+      117,
+      825,
+      696
+     ],
+     "key": [
+      {
+       "label": "Foxley",
+       "box_2d": [
+        174,
+        756,
+        215,
+        790
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Garth",
+       "box_2d": [
+        239,
+        756,
+        281,
+        790
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Dunmore",
+       "box_2d": [
+        304,
+        756,
+        346,
+        790
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Calder",
+       "box_2d": [
+        369,
+        756,
+        411,
+        790
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [],
+     "ticks": [],
+     "points": [
+      {
+       "label": "P",
+       "point": [
+        255,
+        282
+       ]
+      },
+      {
+       "label": "Q",
+       "point": [
+        255,
+        571
+       ]
+      },
+      {
+       "label": "R",
+       "point": [
+        602,
+        282
+       ]
+      },
+      {
+       "label": "S",
+       "point": [
+        602,
+        571
+       ]
+      }
+     ],
+     "regions": [
+      {
+       "label": "P",
+       "boxes_2d": [
+        [
+         128,
+         125,
+         391,
+         442
+        ]
+       ]
+      },
+      {
+       "label": "Q",
+       "boxes_2d": [
+        [
+         121,
+         446,
+         391,
+         688
+        ]
+       ]
+      },
+      {
+       "label": "R",
+       "boxes_2d": [
+        [
+         396,
+         125,
+         822,
+         442
+        ]
+       ]
+      },
+      {
+       "label": "S",
+       "boxes_2d": [
+        [
+         396,
+         446,
+         816,
+         691
+        ]
+       ]
+      }
+     ],
+     "unit": "",
+     "asks": {
+      "type": "seriesAt",
+      "entry": null,
+      "second_entry": null,
+      "at": null,
+      "to": null,
+      "point": "R",
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "Calder",
+     "can_be_answered": true,
+     "why": "The zones are distinctly labeled with the letters P, Q, R, and S, which allows for identification regardless of the color rendering."
+    },
+    "both": {
+     "answer": "Calder",
+     "can_be_answered": true,
+     "why": "In the black and white version, the zone R matches the shade used for 'Calder' in the legend."
+    }
+   }
+  },
+  {
+   "name": "2004-0017-bar-maxat",
+   "question": "What was the highest value in Site 2?",
+   "truth": "works",
+   "group": "works, although two colours match in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "number",
+    "value": 73.82400974197692
+   },
+   "byHand": "safe",
+   "colour": "works",
+   "both": "works",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.14,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Readings by site",
+     "kind": "bar",
+     "plot_box_2d": [
+      115,
+      136,
+      870,
+      706
+     ],
+     "key": [
+      {
+       "label": "Foxley",
+       "box_2d": [
+        168,
+        761,
+        205,
+        790
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Ashby",
+       "box_2d": [
+        237,
+        761,
+        274,
+        790
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Holm",
+       "box_2d": [
+        306,
+        761,
+        343,
+        790
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [
+      {
+       "label": "Site 1",
+       "point": [
+        886,
+        236
+       ],
+       "width": 140
+      },
+      {
+       "label": "Site 2",
+       "point": [
+        886,
+        576
+       ],
+       "width": 140
+      }
+     ],
+     "ticks": [
+      {
+       "value": 100,
+       "point": [
+        115,
+        136
+       ]
+      },
+      {
+       "value": 80,
+       "point": [
+        266,
+        136
+       ]
+      },
+      {
+       "value": 60,
+       "point": [
+        417,
+        136
+       ]
+      },
+      {
+       "value": 40,
+       "point": [
+        568,
+        136
+       ]
+      },
+      {
+       "value": 20,
+       "point": [
+        719,
+        136
+       ]
+      },
+      {
+       "value": 0,
+       "point": [
+        870,
+        136
+       ]
+      }
+     ],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "max",
+      "entry": null,
+      "second_entry": null,
+      "at": "Site 2",
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "75",
+     "can_be_answered": true,
+     "why": "Even in black and white, the tallest bar in the 'Site 2' cluster is clearly identifiable and its value can be read against the y-axis."
+    },
+    "both": {
+     "answer": "75",
+     "can_be_answered": true,
+     "why": "Even in the black and white version, the bars are distinctly different shades of grey, and the tallest bar for Site 2 is clearly identifiable and its value can be estimated by looking at the grid lines."
+    }
+   }
+  },
+  {
+   "name": "2005-0053-pie-argmax",
+   "question": "Which has the largest share?",
+   "truth": "works",
+   "group": "works, although two colours match in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Calder"
+   },
+   "byHand": "safe",
+   "colour": "works",
+   "both": "works",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.05,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Share by site",
+     "kind": "pie",
+     "plot_box_2d": [
+      152,
+      187,
+      829,
+      661
+     ],
+     "key": [
+      {
+       "label": "Foxley",
+       "box_2d": [
+        153,
+        755,
+        212,
+        792
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Calder",
+       "box_2d": [
+        243,
+        755,
+        280,
+        792
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Elgin",
+       "box_2d": [
+        306,
+        755,
+        344,
+        792
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [],
+     "ticks": [],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "argmax",
+      "entry": null,
+      "second_entry": null,
+      "at": null,
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "Calder",
+     "can_be_answered": true,
+     "why": "Even in black and white, the largest slice is visually distinct and significantly larger than the others, making it identifiable."
+    },
+    "both": {
+     "answer": "Calder",
+     "can_be_answered": true,
+     "why": "Even in the black and white version, the slice labeled 'Calder' is clearly the largest portion of the pie chart visually, so the label and size can be matched without needing color."
+    }
+   }
+  },
+  {
+   "name": "2005-0043-pie-argmax",
+   "question": "Which has the largest share?",
+   "truth": "works",
+   "group": "works, although two colours match in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Ashby"
+   },
+   "byHand": "safe",
+   "colour": "works",
+   "both": "works",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.1,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Share by site",
+     "kind": "pie",
+     "plot_box_2d": [
+      153,
+      188,
+      825,
+      618
+     ],
+     "key": [
+      {
+       "label": "Dunmore",
+       "box_2d": [
+        178,
+        756,
+        214,
+        792
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Ashby",
+       "box_2d": [
+        242,
+        756,
+        278,
+        792
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Garth",
+       "box_2d": [
+        307,
+        756,
+        343,
+        792
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [],
+     "ticks": [],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "argmax",
+      "entry": null,
+      "second_entry": null,
+      "at": null,
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "Ashby",
+     "can_be_answered": true,
+     "why": "Even in grayscale, the pie slices are distinct in size, and the largest slice (Ashby) is visually recognizable regardless of the color intensity differences."
+    },
+    "both": {
+     "answer": "Ashby",
+     "can_be_answered": true,
+     "why": "Even in the black and white version, the slice representing Ashby is clearly the largest section of the pie chart, and its corresponding legend entry can be matched to the slice by its shade."
+    }
+   }
+  },
+  {
+   "name": "2001-0024-line-argmin",
+   "question": "Which had the lowest value in 2015?",
+   "truth": "works",
+   "group": "works, although two colours match in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Garth"
+   },
+   "byHand": "safe",
+   "colour": "works",
+   "both": "works",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.06,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Readings by year",
+     "kind": "line",
+     "plot_box_2d": [
+      145,
+      100,
+      865,
+      705
+     ],
+     "key": [
+      {
+       "label": "Holm",
+       "box_2d": [
+        182,
+        755,
+        203,
+        796
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Ashby",
+       "box_2d": [
+        256,
+        755,
+        277,
+        796
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Garth",
+       "box_2d": [
+        326,
+        755,
+        347,
+        796
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [
+      {
+       "label": "2000",
+       "point": [
+        865,
+        120
+       ],
+       "width": 0
+      },
+      {
+       "label": "2005",
+       "point": [
+        865,
+        266
+       ],
+       "width": 0
+      },
+      {
+       "label": "2010",
+       "point": [
+        865,
+        412
+       ],
+       "width": 0
+      },
+      {
+       "label": "2015",
+       "point": [
+        865,
+        559
+       ],
+       "width": 0
+      },
+      {
+       "label": "2020",
+       "point": [
+        865,
+        705
+       ],
+       "width": 0
+      }
+     ],
+     "ticks": [
+      {
+       "value": 100,
+       "point": [
+        145,
+        100
+       ]
+      },
+      {
+       "value": 80,
+       "point": [
+        357,
+        100
+       ]
+      },
+      {
+       "value": 60,
+       "point": [
+        569,
+        100
+       ]
+      },
+      {
+       "value": 40,
+       "point": [
+        781,
+        100
+       ]
+      },
+      {
+       "value": 20,
+       "point": [
+        865,
+        100
+       ]
+      },
+      {
+       "value": 0,
+       "point": [
+        865,
+        100
+       ]
+      }
+     ],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "argmin",
+      "entry": null,
+      "second_entry": null,
+      "at": "2015",
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "Garth",
+     "can_be_answered": true,
+     "why": "Even in black and white, the line styles (solid, dashed, and dotted) are clearly distinguishable, allowing a student to identify that the dotted line (Garth) is at the lowest position in 2015."
+    },
+    "both": {
+     "answer": "Garth",
+     "can_be_answered": true,
+     "why": "Even in the black and white version, the line styles (solid, dashed, dotted) remain distinct, allowing the reader to clearly identify that the dotted line ('Garth') is at the lowest point on the graph in 2015."
+    }
+   }
+  },
+  {
+   "name": "2002-0023-line-compare",
+   "question": "Which was higher in 2010, Dunmore or Garth?",
+   "truth": "works",
+   "group": "works, although two colours match in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Garth"
+   },
+   "byHand": "safe",
+   "colour": "works",
+   "both": "works",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.05,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Readings by year",
+     "kind": "line",
+     "plot_box_2d": [
+      142,
+      115,
+      855,
+      698
+     ],
+     "key": [
+      {
+       "label": "Garth",
+       "box_2d": [
+        185,
+        747,
+        205,
+        786
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Dunmore",
+       "box_2d": [
+        251,
+        747,
+        271,
+        786
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Holm",
+       "box_2d": [
+        317,
+        747,
+        337,
+        786
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Ashby",
+       "box_2d": [
+        383,
+        747,
+        403,
+        786
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [
+      {
+       "label": "2000",
+       "point": [
+        855,
+        143
+       ],
+       "width": 0
+      },
+      {
+       "label": "2005",
+       "point": [
+        855,
+        275
+       ],
+       "width": 0
+      },
+      {
+       "label": "2010",
+       "point": [
+        855,
+        406
+       ],
+       "width": 0
+      },
+      {
+       "label": "2015",
+       "point": [
+        855,
+        537
+       ],
+       "width": 0
+      },
+      {
+       "label": "2020",
+       "point": [
+        855,
+        669
+       ],
+       "width": 0
+      }
+     ],
+     "ticks": [
+      {
+       "value": 100,
+       "point": [
+        142,
+        115
+       ]
+      },
+      {
+       "value": 80,
+       "point": [
+        284,
+        115
+       ]
+      },
+      {
+       "value": 60,
+       "point": [
+        426,
+        115
+       ]
+      },
+      {
+       "value": 40,
+       "point": [
+        568,
+        115
+       ]
+      },
+      {
+       "value": 20,
+       "point": [
+        710,
+        115
+       ]
+      },
+      {
+       "value": 0,
+       "point": [
+        852,
+        115
+       ]
+      }
+     ],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "compare",
+      "entry": "Garth",
+      "second_entry": "Dunmore",
+      "at": "2010",
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "Garth",
+     "can_be_answered": true,
+     "why": "Even in black and white, the lines have distinct styles (solid, dashed, dotted) that are easily distinguishable, allowing the student to identify the lines for Garth and Dunmore and compare their values in 2010."
+    },
+    "both": {
+     "answer": "Garth",
+     "can_be_answered": true,
+     "why": "Even in the black and white version, the different line styles (solid, dashed, dotted, and wider-dashed) allow a student to distinguish between Garth and Dunmore, showing that the solid line (Garth) is clearly higher than the dashed line (Dunmore) at the 2010 mark."
+    }
+   }
+  },
+  {
+   "name": "2003-0056-map-at",
+   "question": "Which zone type is Q?",
+   "truth": "works",
+   "group": "works, colours differ in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Elgin"
+   },
+   "byHand": "safe",
+   "colour": "works",
+   "both": "works",
+   "contrast3": "fails",
+   "alike": "works",
+   "ratio": 2.9,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Survey zones",
+     "kind": "map",
+     "plot_box_2d": [
+      121,
+      111,
+      825,
+      695
+     ],
+     "key": [
+      {
+       "label": "Ashby",
+       "box_2d": [
+        174,
+        755,
+        214,
+        790
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Elgin",
+       "box_2d": [
+        243,
+        756,
+        278,
+        790
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Calder",
+       "box_2d": [
+        307,
+        757,
+        342,
+        790
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [],
+     "ticks": [],
+     "points": [
+      {
+       "label": "P",
+       "point": [
+        308,
+        283
+       ]
+      },
+      {
+       "label": "Q",
+       "point": [
+        311,
+        563
+       ]
+      },
+      {
+       "label": "R",
+       "point": [
+        655,
+        287
+       ]
+      },
+      {
+       "label": "S",
+       "point": [
+        657,
+        568
+       ]
+      }
+     ],
+     "regions": [
+      {
+       "label": "P",
+       "boxes_2d": [
+        [
+         122,
+         112,
+         497,
+         456
+        ]
+       ]
+      },
+      {
+       "label": "Q",
+       "boxes_2d": [
+        [
+         124,
+         458,
+         495,
+         687
+        ]
+       ]
+      },
+      {
+       "label": "R",
+       "boxes_2d": [
+        [
+         503,
+         121,
+         824,
+         457
+        ]
+       ]
+      },
+      {
+       "label": "S",
+       "boxes_2d": [
+        [
+         497,
+         458,
+         823,
+         695
+        ]
+       ]
+      }
+     ],
+     "unit": "",
+     "asks": {
+      "type": "seriesAt",
+      "entry": null,
+      "second_entry": null,
+      "at": null,
+      "to": null,
+      "point": "Q",
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "Elgin",
+     "can_be_answered": true,
+     "why": "Even in black and white, the distinct shading patterns or greyscale values of the different zones would likely remain distinguishable, or the labels P, Q, R, S would allow the student to reference the legend directly."
+    },
+    "both": {
+     "answer": "Elgin",
+     "can_be_answered": true,
+     "why": "Even in the black and white version, the legend clearly distinguishes three distinct shades of grey, and the shading in zone Q matches the middle shade corresponding to 'Elgin' in the legend."
+    }
+   }
+  },
+  {
+   "name": "2003-0055-line-compare",
+   "question": "Which was higher in 2025, Calder or Garth?",
+   "truth": "works",
+   "group": "works, colours differ in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Garth"
+   },
+   "byHand": "safe",
+   "colour": "works",
+   "both": "works",
+   "contrast3": "fails",
+   "alike": "works",
+   "ratio": 2.71,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Readings by year",
+     "kind": "line",
+     "plot_box_2d": [
+      148,
+      108,
+      869,
+      707
+     ],
+     "key": [
+      {
+       "label": "Calder",
+       "box_2d": [
+        187,
+        753,
+        210,
+        787
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Garth",
+       "box_2d": [
+        245,
+        753,
+        268,
+        787
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [
+      {
+       "label": "2000",
+       "point": [
+        869,
+        142
+       ],
+       "width": 0
+      },
+      {
+       "label": "2005",
+       "point": [
+        869,
+        255
+       ],
+       "width": 0
+      },
+      {
+       "label": "2010",
+       "point": [
+        869,
+        368
+       ],
+       "width": 0
+      },
+      {
+       "label": "2015",
+       "point": [
+        869,
+        481
+       ],
+       "width": 0
+      },
+      {
+       "label": "2020",
+       "point": [
+        869,
+        594
+       ],
+       "width": 0
+      },
+      {
+       "label": "2025",
+       "point": [
+        869,
+        707
+       ],
+       "width": 0
+      }
+     ],
+     "ticks": [
+      {
+       "value": 100,
+       "point": [
+        148,
+        108
+       ]
+      },
+      {
+       "value": 80,
+       "point": [
+        308,
+        108
+       ]
+      },
+      {
+       "value": 60,
+       "point": [
+        469,
+        108
+       ]
+      },
+      {
+       "value": 40,
+       "point": [
+        629,
+        108
+       ]
+      },
+      {
+       "value": 20,
+       "point": [
+        789,
+        108
+       ]
+      },
+      {
+       "value": 0,
+       "point": [
+        869,
+        108
+       ]
+      }
+     ],
+     "points": [],
+     "regions": [],
+     "unit": "readings",
+     "asks": {
+      "type": "compare",
+      "entry": "Calder",
+      "second_entry": "Garth",
+      "at": "2025",
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "Garth",
+     "can_be_answered": true,
+     "why": "Even in black and white, the lines are distinguishable by their markers: circles for Calder and triangles for Garth. In 2025, the triangle marker (Garth) is clearly positioned above the circle marker (Calder)."
+    },
+    "both": {
+     "answer": "Garth",
+     "can_be_answered": true,
+     "why": "Even in the black and white version, the legend clearly distinguishes the two lines using different markers (circles for Calder and triangles for Garth), so a student can easily identify which value is higher in 2025."
+    }
+   }
+  },
+  {
+   "name": "2005-0017-line-argmax",
+   "question": "Which had the highest value in 2020?",
+   "truth": "works",
+   "group": "works, colours differ in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Dunmore"
+   },
+   "byHand": "safe",
+   "colour": "works",
+   "both": "works",
+   "contrast3": "fails",
+   "alike": "works",
+   "ratio": 1.58,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Readings by year",
+     "kind": "line",
+     "plot_box_2d": [
+      141,
+      105,
+      866,
+      689
+     ],
+     "key": [
+      {
+       "label": "Holm",
+       "box_2d": [
+        188,
+        755,
+        203,
+        792
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Calder",
+       "box_2d": [
+        262,
+        755,
+        277,
+        792
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Dunmore",
+       "box_2d": [
+        337,
+        755,
+        353,
+        792
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Foxley",
+       "box_2d": [
+        413,
+        755,
+        428,
+        792
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [
+      {
+       "label": "2000",
+       "point": [
+        866,
+        142
+       ],
+       "width": 0
+      },
+      {
+       "label": "2005",
+       "point": [
+        866,
+        279
+       ],
+       "width": 0
+      },
+      {
+       "label": "2010",
+       "point": [
+        866,
+        415
+       ],
+       "width": 0
+      },
+      {
+       "label": "2015",
+       "point": [
+        866,
+        552
+       ],
+       "width": 0
+      },
+      {
+       "label": "2020",
+       "point": [
+        866,
+        689
+       ],
+       "width": 0
+      }
+     ],
+     "ticks": [
+      {
+       "value": 0,
+       "point": [
+        866,
+        105
+       ]
+      },
+      {
+       "value": 20,
+       "point": [
+        722,
+        105
+       ]
+      },
+      {
+       "value": 40,
+       "point": [
+        578,
+        105
+       ]
+      },
+      {
+       "value": 60,
+       "point": [
+        434,
+        105
+       ]
+      },
+      {
+       "value": 80,
+       "point": [
+        290,
+        105
+       ]
+      },
+      {
+       "value": 100,
+       "point": [
+        146,
+        105
+       ]
+      }
+     ],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "argmax",
+      "entry": null,
+      "second_entry": null,
+      "at": "2020",
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "Dunmore",
+     "can_be_answered": true,
+     "why": "Even in black and white, the lines have distinct paths and intersections, and the line representing Dunmore is clearly the highest point at the 2020 position on the x-axis."
+    },
+    "both": {
+     "answer": "Dunmore",
+     "can_be_answered": true,
+     "why": "In both the colour and the black and white versions, the line representing Dunmore is clearly at the highest position at the year 2020 compared to the other lines."
+    }
+   }
+  },
+  {
+   "name": "2005-0029-line-compare",
+   "question": "Which was higher in 2000, Ashby or Dunmore?",
+   "truth": "works",
+   "group": "works, colours differ in gray",
+   "ours": "unread",
+   "byHand": "safe",
+   "colour": "works",
+   "both": "works",
+   "contrast3": "fails",
+   "alike": "works",
+   "ratio": 1.5,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Readings by year",
+     "kind": "line",
+     "plot_box_2d": [
+      96,
+      115,
+      762,
+      648
+     ],
+     "key": [
+      {
+       "label": "Ashby",
+       "box_2d": [
+        138,
+        715,
+        147,
+        758
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Dunmore",
+       "box_2d": [
+        189,
+        714,
+        197,
+        759
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [
+      {
+       "label": "2000",
+       "point": [
+        762,
+        115
+       ],
+       "width": 0
+      },
+      {
+       "label": "2005",
+       "point": [
+        762,
+        292
+       ],
+       "width": 0
+      },
+      {
+       "label": "2010",
+       "point": [
+        762,
+        470
+       ],
+       "width": 0
+      },
+      {
+       "label": "2015",
+       "point": [
+        762,
+        648
+       ],
+       "width": 0
+      }
+     ],
+     "ticks": [
+      {
+       "value": 0,
+       "point": [
+        762,
+        115
+       ]
+      },
+      {
+       "value": 20,
+       "point": [
+        629,
+        115
+       ]
+      },
+      {
+       "value": 40,
+       "point": [
+        496,
+        115
+       ]
+      },
+      {
+       "value": 60,
+       "point": [
+        363,
+        115
+       ]
+      },
+      {
+       "value": 80,
+       "point": [
+        230,
+        115
+       ]
+      },
+      {
+       "value": 100,
+       "point": [
+        96,
+        115
+       ]
+      }
+     ],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "compare",
+      "entry": "Ashby",
+      "second_entry": "Dunmore",
+      "at": "2000",
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "Ashby",
+     "can_be_answered": true,
+     "why": "Even in black and white, one line is solid and the other is dashed, making them easily distinguishable, and the solid line is clearly at a higher value in 2000."
+    },
+    "both": {
+     "answer": "Ashby",
+     "can_be_answered": true,
+     "why": "The two lines are distinguished by their line style (solid versus dashed) in both the original and black and white versions, which is explicitly labeled in the legend."
+    }
+   }
+  },
+  {
+   "name": "2003-0053-pie-argmax",
+   "question": "Which has the largest share?",
+   "truth": "works",
+   "group": "works, colours differ in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Dunmore"
+   },
+   "byHand": "safe",
+   "colour": "works",
+   "both": "works",
+   "contrast3": "works",
+   "alike": "works",
+   "ratio": 4.92,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Share by site",
+     "kind": "pie",
+     "plot_box_2d": [
+      151,
+      222,
+      826,
+      616
+     ],
+     "key": [
+      {
+       "label": "Dunmore",
+       "box_2d": [
+        174,
+        756,
+        210,
+        790
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Ashby",
+       "box_2d": [
+        242,
+        756,
+        278,
+        790
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [],
+     "ticks": [],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "argmax",
+      "entry": null,
+      "second_entry": null,
+      "at": null,
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "Dunmore",
+     "can_be_answered": true,
+     "why": "Even in black and white, the pie chart clearly shows two distinct wedges. One wedge covers significantly more than half of the circle, and the legend links the larger, lighter-colored wedge to 'Dunmore'."
+    },
+    "both": {
+     "answer": "Dunmore",
+     "can_be_answered": true,
+     "why": "Even in black and white, it is visually obvious that the segment representing Dunmore is much larger than the segment representing Ashby."
+    }
+   }
+  },
+  {
+   "name": "2002-0014-pie-argmax",
+   "question": "Which has the largest share?",
+   "truth": "works",
+   "group": "works, colours differ in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Elgin"
+   },
+   "byHand": "safe",
+   "colour": "works",
+   "both": "works",
+   "contrast3": "fails",
+   "alike": "works",
+   "ratio": 2.21,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Share by site",
+     "kind": "pie",
+     "plot_box_2d": [
+      151,
+      216,
+      825,
+      623
+     ],
+     "key": [
+      {
+       "label": "Elgin",
+       "box_2d": [
+        175,
+        756,
+        213,
+        790
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Brook",
+       "box_2d": [
+        241,
+        756,
+        279,
+        790
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Foxley",
+       "box_2d": [
+        307,
+        756,
+        344,
+        790
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [],
+     "ticks": [],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "argmax",
+      "entry": null,
+      "second_entry": null,
+      "at": null,
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "Elgin",
+     "can_be_answered": true,
+     "why": "Even in black and white, the relative sizes of the pie segments are clearly distinguishable, and the blue slice (Elgin) is visibly the largest portion of the chart."
+    },
+    "both": {
+     "answer": "Elgin",
+     "can_be_answered": true,
+     "why": "Even in the black and white version, the legend clearly labels the slices, and the largest sector is visibly distinct and identifiable as 'Elgin'."
+    }
+   }
+  },
+  {
+   "name": "2001-0050-line-gap",
+   "question": "How far apart were Dunmore and Elgin in 2000?",
+   "truth": "works",
+   "group": "works, colours differ in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "number",
+    "value": 27.97051607193996
+   },
+   "byHand": "safe",
+   "colour": "works",
+   "both": "works",
+   "contrast3": "fails",
+   "alike": "works",
+   "ratio": 1.32,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Readings by year",
+     "kind": "line",
+     "plot_box_2d": [
+      144,
+      108,
+      862,
+      707
+     ],
+     "key": [
+      {
+       "label": "Dunmore",
+       "box_2d": [
+        187,
+        756,
+        198,
+        805
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Elgin",
+       "box_2d": [
+        254,
+        756,
+        266,
+        805
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [
+      {
+       "label": "2000",
+       "point": [
+        862,
+        211
+       ],
+       "width": 0
+      },
+      {
+       "label": "2005",
+       "point": [
+        862,
+        408
+       ],
+       "width": 0
+      },
+      {
+       "label": "2010",
+       "point": [
+        862,
+        606
+       ],
+       "width": 0
+      }
+     ],
+     "ticks": [
+      {
+       "value": 0,
+       "point": [
+        862,
+        108
+       ]
+      },
+      {
+       "value": 20,
+       "point": [
+        718,
+        108
+       ]
+      },
+      {
+       "value": 40,
+       "point": [
+        575,
+        108
+       ]
+      },
+      {
+       "value": 60,
+       "point": [
+        431,
+        108
+       ]
+      },
+      {
+       "value": 80,
+       "point": [
+        287,
+        108
+       ]
+      },
+      {
+       "value": 100,
+       "point": [
+        144,
+        108
+       ]
+      }
+     ],
+     "points": [],
+     "regions": [],
+     "unit": "Readings",
+     "asks": {
+      "type": "gap",
+      "entry": "Dunmore",
+      "second_entry": "Elgin",
+      "at": "2000",
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "28",
+     "can_be_answered": true,
+     "why": "Even in black and white, one line is clearly positioned above the other. A student can read the values for both points in 2000 (approximately 68 and 40) and calculate the difference."
+    },
+    "both": {
+     "answer": "28",
+     "can_be_answered": true,
+     "why": "Even in black and white, the legend clearly labels the two lines, and the vertical positions allow for a precise reading of the values for Dunmore (approx 40) and Elgin (approx 68) at the year 2000, allowing a student to calculate the difference."
+    }
+   }
+  },
+  {
+   "name": "2005-0015-bar-argmin",
+   "question": "Which had the lowest value in Site 1?",
+   "truth": "works",
+   "group": "works, colours differ in gray",
+   "ours": "unread",
+   "byHand": "safe",
+   "colour": "works",
+   "both": "works",
+   "contrast3": "fails",
+   "alike": "works",
+   "ratio": 2.67,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Readings by site",
+     "kind": "bar",
+     "plot_box_2d": [
+      115,
+      134,
+      877,
+      630
+     ],
+     "key": [
+      {
+       "label": "Foxley",
+       "box_2d": [
+        138,
+        756,
+        175,
+        791
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Holm",
+       "box_2d": [
+        205,
+        756,
+        242,
+        791
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [
+      {
+       "label": "Site 1",
+       "point": [
+        877,
+        256
+       ],
+       "width": 242
+      },
+      {
+       "label": "Site 2",
+       "point": [
+        877,
+        508
+       ],
+       "width": 242
+      }
+     ],
+     "ticks": [
+      {
+       "value": 100,
+       "point": [
+        115,
+        134
+       ]
+      },
+      {
+       "value": 80,
+       "point": [
+        268,
+        134
+       ]
+      },
+      {
+       "value": 60,
+       "point": [
+        420,
+        134
+       ]
+      },
+      {
+       "value": 40,
+       "point": [
+        573,
+        134
+       ]
+      },
+      {
+       "value": 20,
+       "point": [
+        725,
+        134
+       ]
+      },
+      {
+       "value": 0,
+       "point": [
+        877,
+        134
+       ]
+      }
+     ],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "argmin",
+      "entry": null,
+      "second_entry": null,
+      "at": "Site 1",
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "Foxley",
+     "can_be_answered": true,
+     "why": "Even in black and white, one bar is clearly shorter than the other in Site 1. A student can simply identify the shorter bar and match it to the corresponding label in the legend."
+    },
+    "both": {
+     "answer": "Foxley",
+     "can_be_answered": true,
+     "why": "Even in black and white, the legend clearly labels the bars, and one can easily see that the bar for Foxley is significantly shorter than the bar for Holm at Site 1."
+    }
+   }
+  },
+  {
+   "name": "2004-0002-line-maxat",
+   "question": "What was the highest value in 2010?",
+   "truth": "works",
+   "group": "works, colours differ in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "number",
+    "value": 76.46725740109395
+   },
+   "byHand": "safe",
+   "colour": "works",
+   "both": "works",
+   "contrast3": "fails",
+   "alike": "works",
+   "ratio": 1.16,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Readings by year",
+     "kind": "line",
+     "plot_box_2d": [
+      140,
+      114,
+      866,
+      689
+     ],
+     "key": [
+      {
+       "label": "Elgin",
+       "box_2d": [
+        180,
+        775,
+        206,
+        804
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Ashby",
+       "box_2d": [
+        245,
+        775,
+        274,
+        802
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Foxley",
+       "box_2d": [
+        316,
+        776,
+        342,
+        803
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [
+      {
+       "label": "2000",
+       "point": [
+        866,
+        203
+       ],
+       "width": 0
+      },
+      {
+       "label": "2005",
+       "point": [
+        866,
+        401
+       ],
+       "width": 0
+      },
+      {
+       "label": "2010",
+       "point": [
+        866,
+        599
+       ],
+       "width": 0
+      }
+     ],
+     "ticks": [
+      {
+       "value": 100,
+       "point": [
+        140,
+        114
+       ]
+      },
+      {
+       "value": 80,
+       "point": [
+        355,
+        114
+       ]
+      },
+      {
+       "value": 60,
+       "point": [
+        570,
+        114
+       ]
+      },
+      {
+       "value": 40,
+       "point": [
+        785,
+        114
+       ]
+      },
+      {
+       "value": 20,
+       "point": [
+        785,
+        114
+       ]
+      },
+      {
+       "value": 0,
+       "point": [
+        866,
+        114
+       ]
+      }
+     ],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "max",
+      "entry": null,
+      "second_entry": null,
+      "at": "2010",
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "75",
+     "can_be_answered": true,
+     "why": "Even in black and white, the lines and markers remain distinct. The markers (circle, square, triangle) are different shapes, making it easy to identify which line is which, and the positions relative to the grid lines are clear."
+    },
+    "both": {
+     "answer": "75",
+     "can_be_answered": true,
+     "why": "Even in black and white, the unique shapes of the data points (circle, square, triangle) allow the student to easily distinguish between the three lines and identify their values in 2010."
+    }
+   }
+  },
+  {
+   "name": "2004-0041-map-at",
+   "question": "Which zone type is R?",
+   "truth": "works",
+   "group": "works, colours differ in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Ashby"
+   },
+   "byHand": "safe",
+   "colour": "works",
+   "both": "works",
+   "contrast3": "fails",
+   "alike": "works",
+   "ratio": 1.85,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Survey zones",
+     "kind": "map",
+     "plot_box_2d": [
+      124,
+      115,
+      822,
+      692
+     ],
+     "key": [
+      {
+       "label": "Garth",
+       "box_2d": [
+        137,
+        756,
+        205,
+        790
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Ashby",
+       "box_2d": [
+        238,
+        756,
+        278,
+        790
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Holm",
+       "box_2d": [
+        307,
+        756,
+        344,
+        790
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Elgin",
+       "box_2d": [
+        374,
+        756,
+        411,
+        790
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [],
+     "ticks": [],
+     "points": [
+      {
+       "label": "P",
+       "point": [
+        282,
+        238
+       ]
+      },
+      {
+       "label": "Q",
+       "point": [
+        282,
+        518
+       ]
+      },
+      {
+       "label": "R",
+       "point": [
+        632,
+        238
+       ]
+      },
+      {
+       "label": "S",
+       "point": [
+        632,
+        518
+       ]
+      }
+     ],
+     "regions": [
+      {
+       "label": "P",
+       "boxes_2d": [
+        [
+         124,
+         115,
+         435,
+         364
+        ]
+       ]
+      },
+      {
+       "label": "Q",
+       "boxes_2d": [
+        [
+         125,
+         368,
+         435,
+         692
+        ]
+       ]
+      },
+      {
+       "label": "R",
+       "boxes_2d": [
+        [
+         438,
+         115,
+         822,
+         364
+        ]
+       ]
+      },
+      {
+       "label": "S",
+       "boxes_2d": [
+        [
+         438,
+         368,
+         822,
+         692
+        ]
+       ]
+      }
+     ],
+     "unit": "",
+     "asks": {
+      "type": "seriesAt",
+      "entry": null,
+      "second_entry": null,
+      "at": null,
+      "to": null,
+      "point": "R",
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "Ashby",
+     "can_be_answered": true,
+     "why": "The zones are distinct shapes with clear labels (P, Q, R, S) and a corresponding legend. Even in black and white, the shading patterns in the legend and the regions are different enough to map R to the yellow square in the legend."
+    },
+    "both": {
+     "answer": "Ashby",
+     "can_be_answered": true,
+     "why": "The grey scale values in the legend are distinct enough to be matched directly to the shaded area labeled R."
+    }
+   }
+  },
+  {
+   "name": "2004-0043-line-maxat",
+   "question": "What was the highest value in 2015?",
+   "truth": "works",
+   "group": "works, colours differ in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "number",
+    "value": 57.92497955371631
+   },
+   "byHand": "safe",
+   "colour": "works",
+   "both": "works",
+   "contrast3": "works",
+   "alike": "works",
+   "ratio": 10.85,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Readings by year",
+     "kind": "line",
+     "plot_box_2d": [
+      94,
+      108,
+      769,
+      693
+     ],
+     "key": [
+      {
+       "label": "Garth",
+       "box_2d": [
+        110,
+        762,
+        138,
+        838
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Brook",
+       "box_2d": [
+        160,
+        763,
+        188,
+        839
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [
+      {
+       "label": "2000",
+       "point": [
+        771,
+        108
+       ],
+       "width": 0
+      },
+      {
+       "label": "2005",
+       "point": [
+        771,
+        225
+       ],
+       "width": 0
+      },
+      {
+       "label": "2010",
+       "point": [
+        771,
+        342
+       ],
+       "width": 0
+      },
+      {
+       "label": "2015",
+       "point": [
+        771,
+        458
+       ],
+       "width": 0
+      },
+      {
+       "label": "2020",
+       "point": [
+        771,
+        575
+       ],
+       "width": 0
+      },
+      {
+       "label": "2025",
+       "point": [
+        771,
+        693
+       ],
+       "width": 0
+      }
+     ],
+     "ticks": [
+      {
+       "value": 100,
+       "point": [
+        94,
+        108
+       ]
+      },
+      {
+       "value": 80,
+       "point": [
+        230,
+        108
+       ]
+      },
+      {
+       "value": 60,
+       "point": [
+        365,
+        108
+       ]
+      },
+      {
+       "value": 40,
+       "point": [
+        500,
+        108
+       ]
+      },
+      {
+       "value": 20,
+       "point": [
+        634,
+        108
+       ]
+      },
+      {
+       "value": 0,
+       "point": [
+        769,
+        108
+       ]
+      }
+     ],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "max",
+      "entry": null,
+      "second_entry": null,
+      "at": "2015",
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "59",
+     "can_be_answered": true,
+     "why": "In a black and white printout, the different marker shapes (circles for Garth and triangles for Brook) remain clearly distinguishable, allowing the student to identify the two points at 2015 and determine which is higher."
+    },
+    "both": {
+     "answer": "60",
+     "can_be_answered": true,
+     "why": "In 2015, the two data points are at 20 and approximately 60. Even in the black and white version, the distinct shapes (circles for Garth, triangles for Brook) make it easy to identify that 60 is the higher value."
+    }
+   }
+  },
+  {
+   "name": "2002-0008-bar-compare",
+   "question": "Which was higher in Site 2, Ashby or Elgin?",
+   "truth": "works",
+   "group": "works, colours differ in gray",
+   "ours": "safe",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Elgin"
+   },
+   "byHand": "safe",
+   "colour": "works",
+   "both": "works",
+   "contrast3": "fails",
+   "alike": "works",
+   "ratio": 2.78,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Readings by site",
+     "kind": "bar",
+     "plot_box_2d": [
+      142,
+      115,
+      877,
+      707
+     ],
+     "key": [
+      {
+       "label": "Elgin",
+       "box_2d": [
+        167,
+        757,
+        197,
+        789
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Ashby",
+       "box_2d": [
+        210,
+        757,
+        240,
+        789
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [
+      {
+       "label": "Site 1",
+       "point": [
+        877,
+        205
+       ],
+       "width": 100
+      },
+      {
+       "label": "Site 2",
+       "point": [
+        877,
+        411
+       ],
+       "width": 100
+      },
+      {
+       "label": "Site 3",
+       "point": [
+        877,
+        617
+       ],
+       "width": 100
+      }
+     ],
+     "ticks": [
+      {
+       "value": 0,
+       "point": [
+        877,
+        115
+       ]
+      },
+      {
+       "value": 20,
+       "point": [
+        731,
+        115
+       ]
+      },
+      {
+       "value": 40,
+       "point": [
+        585,
+        115
+       ]
+      },
+      {
+       "value": 60,
+       "point": [
+        439,
+        115
+       ]
+      },
+      {
+       "value": 80,
+       "point": [
+        293,
+        115
+       ]
+      },
+      {
+       "value": 100,
+       "point": [
+        147,
+        115
+       ]
+      }
+     ],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "compare",
+      "entry": "Ashby",
+      "second_entry": "Elgin",
+      "at": "Site 2",
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "Elgin",
+     "can_be_answered": true,
+     "why": "Even in black and white, one bar is clearly taller than the other at Site 2, and the legend indicates their positions relative to each other for every site (Elgin is always the left bar, Ashby is always the right bar)."
+    },
+    "both": {
+     "answer": "Elgin",
+     "can_be_answered": true,
+     "why": "Even in the black and white version, the bars for Site 2 have different shades of gray, and the height difference is significant enough to clearly identify that the first bar (Elgin) is taller than the second bar (Ashby)."
+    }
+   }
+  },
+  {
+   "name": "2001-0015-bar-value",
+   "question": "What was the value for Dunmore in Site 4?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "broken",
+   "oursAnswer": {
+    "kind": "number",
+    "value": 17.647058823529413
+   },
+   "byHand": "broken",
+   "colour": "fails",
+   "both": "works",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.02,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Readings by site",
+     "kind": "bar",
+     "plot_box_2d": [
+      68,
+      105,
+      870,
+      706
+     ],
+     "key": [
+      {
+       "label": "Ashby",
+       "box_2d": [
+        138,
+        760,
+        170,
+        790
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Foxley",
+       "box_2d": [
+        188,
+        760,
+        217,
+        790
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Dunmore",
+       "box_2d": [
+        238,
+        760,
+        267,
+        790
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Holm",
+       "box_2d": [
+        289,
+        760,
+        317,
+        790
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [
+      {
+       "label": "Site 1",
+       "point": [
+        870,
+        197
+       ],
+       "width": 105
+      },
+      {
+       "label": "Site 2",
+       "point": [
+        870,
+        324
+       ],
+       "width": 105
+      },
+      {
+       "label": "Site 3",
+       "point": [
+        870,
+        452
+       ],
+       "width": 105
+      },
+      {
+       "label": "Site 4",
+       "point": [
+        870,
+        579
+       ],
+       "width": 105
+      }
+     ],
+     "ticks": [
+      {
+       "value": 100,
+       "point": [
+        68,
+        105
+       ]
+      },
+      {
+       "value": 80,
+       "point": [
+        229,
+        105
+       ]
+      },
+      {
+       "value": 60,
+       "point": [
+        389,
+        105
+       ]
+      },
+      {
+       "value": 40,
+       "point": [
+        549,
+        105
+       ]
+      },
+      {
+       "value": 20,
+       "point": [
+        710,
+        105
+       ]
+      },
+      {
+       "value": 0,
+       "point": [
+        870,
+        105
+       ]
+      }
+     ],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "value",
+      "entry": "Dunmore",
+      "second_entry": null,
+      "at": "Site 4",
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": null,
+     "can_be_answered": false,
+     "why": "In a black and white printout, the four bars at each site would be indistinguishable shades of grey, making it impossible to identify which bar corresponds to the 'Dunmore' category."
+    },
+    "both": {
+     "answer": "18",
+     "can_be_answered": true,
+     "why": "Even in the grayscale version, the bars are grouped by site, and the legend order corresponds to the bar order in each group. By observing the order in the legend (Ashby, Foxley, Dunmore, Holm), one can identify the third bar in the Site 4 group as Dunmore, which aligns with the value of approximately 18."
+    }
+   }
+  },
+  {
+   "name": "2001-0027-map-at",
+   "question": "Which zone type is R?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "broken",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Garth"
+   },
+   "byHand": "broken",
+   "colour": "works",
+   "both": "fails",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.05,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Survey zones",
+     "kind": "map",
+     "plot_box_2d": [
+      116,
+      114,
+      829,
+      694
+     ],
+     "key": [
+      {
+       "label": "Calder",
+       "box_2d": [
+        174,
+        755,
+        214,
+        793
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Garth",
+       "box_2d": [
+        243,
+        755,
+        278,
+        794
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Foxley",
+       "box_2d": [
+        308,
+        755,
+        343,
+        792
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Ashby",
+       "box_2d": [
+        371,
+        755,
+        410,
+        793
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [],
+     "ticks": [],
+     "points": [
+      {
+       "label": "P",
+       "point": [
+        245,
+        269
+       ]
+      },
+      {
+       "label": "Q",
+       "point": [
+        245,
+        545
+       ]
+      },
+      {
+       "label": "R",
+       "point": [
+        602,
+        269
+       ]
+      },
+      {
+       "label": "S",
+       "point": [
+        602,
+        545
+       ]
+      }
+     ],
+     "regions": [
+      {
+       "label": "P",
+       "boxes_2d": [
+        [
+         116,
+         114,
+         385,
+         418
+        ]
+       ]
+      },
+      {
+       "label": "Q",
+       "boxes_2d": [
+        [
+         122,
+         418,
+         385,
+         686
+        ]
+       ]
+      },
+      {
+       "label": "R",
+       "boxes_2d": [
+        [
+         385,
+         122,
+         824,
+         418
+        ]
+       ]
+      },
+      {
+       "label": "S",
+       "boxes_2d": [
+        [
+         385,
+         418,
+         829,
+         694
+        ]
+       ]
+      }
+     ],
+     "unit": "",
+     "asks": {
+      "type": "seriesAt",
+      "entry": null,
+      "second_entry": null,
+      "at": null,
+      "to": null,
+      "point": "R",
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "Garth",
+     "can_be_answered": true,
+     "why": "Although the colours will be converted to greyscale, the question can be answered because the labels P, Q, R, and S are clearly marked on the map areas and the legend is also clearly labelled, allowing a student to map R to 'Garth' regardless of the colour representation."
+    },
+    "both": {
+     "answer": null,
+     "can_be_answered": false,
+     "why": "In the black and white version, the different shades of grey for Calder, Garth, Foxley, and Ashby are indistinguishable, making it impossible to match zone R to the correct category in the legend."
+    }
+   }
+  },
+  {
+   "name": "2001-0022-map-at",
+   "question": "Which zone type is P?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "broken",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Ashby"
+   },
+   "byHand": "broken",
+   "colour": "works",
+   "both": "fails",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.08,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Survey zones",
+     "kind": "map",
+     "plot_box_2d": [
+      130,
+      110,
+      825,
+      693
+     ],
+     "key": [
+      {
+       "label": "Ashby",
+       "box_2d": [
+        144,
+        755,
+        178,
+        792
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Elgin",
+       "box_2d": [
+        206,
+        756,
+        239,
+        791
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [],
+     "ticks": [],
+     "points": [
+      {
+       "label": "P",
+       "point": [
+        292,
+        252
+       ]
+      },
+      {
+       "label": "Q",
+       "point": [
+        294,
+        545
+       ]
+      },
+      {
+       "label": "R",
+       "point": [
+        672,
+        256
+       ]
+      },
+      {
+       "label": "S",
+       "point": [
+        673,
+        547
+       ]
+      }
+     ],
+     "regions": [
+      {
+       "label": "P",
+       "boxes_2d": [
+        [
+         127,
+         114,
+         461,
+         404
+        ]
+       ]
+      },
+      {
+       "label": "Q",
+       "boxes_2d": [
+        [
+         127,
+         406,
+         461,
+         689
+        ]
+       ]
+      },
+      {
+       "label": "R",
+       "boxes_2d": [
+        [
+         463,
+         114,
+         822,
+         404
+        ]
+       ]
+      },
+      {
+       "label": "S",
+       "boxes_2d": [
+        [
+         463,
+         406,
+         822,
+         693
+        ]
+       ]
+      }
+     ],
+     "unit": "",
+     "asks": {
+      "type": "seriesAt",
+      "entry": null,
+      "second_entry": null,
+      "at": null,
+      "to": null,
+      "point": "P",
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "Ashby",
+     "can_be_answered": true,
+     "why": "Even in black and white, the different shades of the legend would be represented by different levels of gray (or patterns/shading), allowing the student to distinguish between Ashby and Elgin. Furthermore, in this specific grayscale conversion, the original green and magenta would likely have distinct tonal values, making it clear that P belongs to the same category as the others, which is labelled as Ashby."
+    },
+    "both": {
+     "answer": null,
+     "can_be_answered": false,
+     "why": "In the black and white version, the different grey scales for 'Ashby' and 'Elgin' are indistinguishable, making it impossible to map zone P to the correct legend entry."
+    }
+   }
+  },
+  {
+   "name": "2003-0033-map-at",
+   "question": "Which zone type is R?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "broken",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Ashby"
+   },
+   "byHand": "broken",
+   "colour": "fails",
+   "both": "fails",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.02,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Survey zones",
+     "kind": "map",
+     "plot_box_2d": [
+      128,
+      110,
+      825,
+      692
+     ],
+     "key": [
+      {
+       "label": "Ashby",
+       "box_2d": [
+        155,
+        756,
+        185,
+        792
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Brook",
+       "box_2d": [
+        205,
+        756,
+        235,
+        792
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [],
+     "ticks": [],
+     "points": [
+      {
+       "label": "P",
+       "point": [
+        268,
+        256
+       ]
+      },
+      {
+       "label": "Q",
+       "point": [
+        268,
+        542
+       ]
+      },
+      {
+       "label": "R",
+       "point": [
+        638,
+        256
+       ]
+      },
+      {
+       "label": "S",
+       "point": [
+        638,
+        542
+       ]
+      }
+     ],
+     "regions": [
+      {
+       "label": "P",
+       "boxes_2d": [
+        [
+         128,
+         110,
+         396,
+         396
+        ]
+       ]
+      },
+      {
+       "label": "Q",
+       "boxes_2d": [
+        [
+         128,
+         396,
+         396,
+         692
+        ]
+       ]
+      },
+      {
+       "label": "R",
+       "boxes_2d": [
+        [
+         396,
+         110,
+         825,
+         396
+        ]
+       ]
+      },
+      {
+       "label": "S",
+       "boxes_2d": [
+        [
+         396,
+         396,
+         825,
+         692
+        ]
+       ]
+      }
+     ],
+     "unit": "",
+     "asks": {
+      "type": "seriesAt",
+      "entry": null,
+      "second_entry": null,
+      "at": null,
+      "to": null,
+      "point": "R",
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "Ashby",
+     "can_be_answered": false,
+     "why": "In a black and white printout, the pink and green colors would likely be rendered as shades of grey that might be indistinguishable, making it impossible to confidently link zone R to the correct legend entry."
+    },
+    "both": {
+     "answer": null,
+     "can_be_answered": false,
+     "why": "In the black and white version, the different zones are rendered in the same shade of grey, making it impossible to distinguish between the 'Ashby' and 'Brook' categories."
+    }
+   }
+  },
+  {
+   "name": "2003-0042-pie-argmax",
+   "question": "Which has the largest share?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "broken",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Calder"
+   },
+   "byHand": "broken",
+   "colour": "works",
+   "both": "works",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.05,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Share by site",
+     "kind": "pie",
+     "plot_box_2d": [
+      148,
+      188,
+      822,
+      515
+     ],
+     "key": [
+      {
+       "label": "Calder",
+       "box_2d": [
+        170,
+        758,
+        205,
+        790
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Holm",
+       "box_2d": [
+        238,
+        758,
+        273,
+        790
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Ashby",
+       "box_2d": [
+        306,
+        758,
+        341,
+        790
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [],
+     "ticks": [],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "argmax",
+      "entry": null,
+      "second_entry": null,
+      "at": null,
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "Calder",
+     "can_be_answered": true,
+     "why": "Even in black and white, the 'Calder' slice is visually the largest by a significant margin, occupying more than half of the pie chart, making it easy to identify."
+    },
+    "both": {
+     "answer": "Calder",
+     "can_be_answered": true,
+     "why": "Even in the black and white version, it is visually obvious that one slice of the pie chart is significantly larger than the other two, corresponding to the 'Calder' label in the legend."
+    }
+   }
+  },
+  {
+   "name": "2005-0032-map-at",
+   "question": "Which zone type is P?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "broken",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Garth"
+   },
+   "byHand": "broken",
+   "colour": "works",
+   "both": "works",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.06,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Survey zones",
+     "kind": "map",
+     "plot_box_2d": [
+      116,
+      115,
+      829,
+      694
+     ],
+     "key": [
+      {
+       "label": "Dunmore",
+       "box_2d": [
+        180,
+        755,
+        214,
+        792
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Brook",
+       "box_2d": [
+        241,
+        755,
+        276,
+        792
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Garth",
+       "box_2d": [
+        303,
+        755,
+        337,
+        792
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [],
+     "ticks": [],
+     "points": [
+      {
+       "label": "P",
+       "point": [
+        323,
+        277
+       ]
+      },
+      {
+       "label": "Q",
+       "point": [
+        325,
+        558
+       ]
+      },
+      {
+       "label": "R",
+       "point": [
+        678,
+        277
+       ]
+      },
+      {
+       "label": "S",
+       "point": [
+        678,
+        558
+       ]
+      }
+     ],
+     "regions": [
+      {
+       "label": "P",
+       "boxes_2d": [
+        [
+         116,
+         115,
+         521,
+         448
+        ]
+       ]
+      },
+      {
+       "label": "Q",
+       "boxes_2d": [
+        [
+         122,
+         451,
+         521,
+         686
+        ]
+       ]
+      },
+      {
+       "label": "R",
+       "boxes_2d": [
+        [
+         523,
+         122,
+         829,
+         448
+        ]
+       ]
+      },
+      {
+       "label": "S",
+       "boxes_2d": [
+        [
+         523,
+         451,
+         829,
+         694
+        ]
+       ]
+      }
+     ],
+     "unit": "",
+     "asks": {
+      "type": "seriesAt",
+      "entry": null,
+      "second_entry": null,
+      "at": null,
+      "to": null,
+      "point": "P",
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "Garth",
+     "can_be_answered": true,
+     "why": "Although the colors would be rendered as shades of gray, the zone labels are clearly visible and correspond directly to the legend's color keys. A student can match the shading of zone P to the shading of the 'Garth' entry in the legend."
+    },
+    "both": {
+     "answer": "Garth",
+     "can_be_answered": true,
+     "why": "In the grayscale image, the legend and the zone P share the same distinct shading, allowing for a clear identification of the zone type as Garth."
+    }
+   }
+  },
+  {
+   "name": "2001-0042-map-at",
+   "question": "Which zone type is Q?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "broken",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Elgin"
+   },
+   "byHand": "broken",
+   "colour": "works",
+   "both": "fails",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.06,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Survey zones",
+     "kind": "map",
+     "plot_box_2d": [
+      121,
+      109,
+      829,
+      695
+     ],
+     "key": [
+      {
+       "label": "Elgin",
+       "box_2d": [
+        174,
+        755,
+        215,
+        792
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Dunmore",
+       "box_2d": [
+        239,
+        756,
+        279,
+        790
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [],
+     "ticks": [],
+     "points": [
+      {
+       "label": "Q",
+       "point": [
+        339,
+        549
+       ]
+      }
+     ],
+     "regions": [
+      {
+       "label": "P",
+       "boxes_2d": [
+        [
+         121,
+         109,
+         514,
+         428
+        ]
+       ]
+      },
+      {
+       "label": "Q",
+       "boxes_2d": [
+        [
+         123,
+         427,
+         513,
+         686
+        ]
+       ]
+      },
+      {
+       "label": "R",
+       "boxes_2d": [
+        [
+         518,
+         117,
+         824,
+         427
+        ]
+       ]
+      },
+      {
+       "label": "S",
+       "boxes_2d": [
+        [
+         517,
+         427,
+         829,
+         695
+        ]
+       ]
+      }
+     ],
+     "unit": "",
+     "asks": {
+      "type": "seriesAt",
+      "entry": null,
+      "second_entry": null,
+      "at": null,
+      "to": null,
+      "point": "Q",
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "Elgin",
+     "can_be_answered": true,
+     "why": "Although the colors will be converted to shades of grey, the blue and olive green colors are distinct enough that a student can match the shading of zone Q to the corresponding entry in the legend."
+    },
+    "both": {
+     "answer": null,
+     "can_be_answered": false,
+     "why": "In the black and white version of the figure, the colors used to distinguish 'Elgin' and 'Dunmore' in the legend and the map squares are rendered as the same shade of grey. Therefore, it is impossible to determine the zone type for Q."
+    }
+   }
+  },
+  {
+   "name": "2002-0050-map-at",
+   "question": "Which zone type is Q?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "broken",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Foxley"
+   },
+   "byHand": "broken",
+   "colour": "works",
+   "both": "fails",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.03,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Survey zones",
+     "kind": "map",
+     "plot_box_2d": [
+      124,
+      110,
+      825,
+      694
+     ],
+     "key": [
+      {
+       "label": "Dunmore",
+       "box_2d": [
+        175,
+        756,
+        215,
+        790
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Foxley",
+       "box_2d": [
+        242,
+        756,
+        280,
+        790
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Holm",
+       "box_2d": [
+        308,
+        756,
+        345,
+        790
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Ashby",
+       "box_2d": [
+        375,
+        756,
+        410,
+        790
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [],
+     "ticks": [],
+     "points": [
+      {
+       "label": "P",
+       "point": [
+        307,
+        231
+       ]
+      },
+      {
+       "label": "Q",
+       "point": [
+        310,
+        513
+       ]
+      },
+      {
+       "label": "R",
+       "point": [
+        657,
+        236
+       ]
+      },
+      {
+       "label": "S",
+       "point": [
+        655,
+        514
+       ]
+      }
+     ],
+     "regions": [
+      {
+       "label": "P",
+       "boxes_2d": [
+        [
+         125,
+         111,
+         496,
+         348
+        ]
+       ]
+      },
+      {
+       "label": "Q",
+       "boxes_2d": [
+        [
+         121,
+         350,
+         495,
+         692
+        ]
+       ]
+      },
+      {
+       "label": "R",
+       "boxes_2d": [
+        [
+         498,
+         119,
+         822,
+         349
+        ]
+       ]
+      },
+      {
+       "label": "S",
+       "boxes_2d": [
+        [
+         497,
+         350,
+         805,
+         693
+        ]
+       ]
+      }
+     ],
+     "unit": "",
+     "asks": {
+      "type": "seriesAt",
+      "entry": null,
+      "second_entry": null,
+      "at": null,
+      "to": null,
+      "point": "Q",
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "Foxley",
+     "can_be_answered": true,
+     "why": "The zones are distinctly labelled with letters P, Q, R, and S, so the student can directly link zone Q to the corresponding entry in the legend regardless of color perception or grayscale conversion."
+    },
+    "both": {
+     "answer": null,
+     "can_be_answered": false,
+     "why": "In the black and white version, the grayscale values for 'Dunmore' and 'Foxley' are nearly identical, making it impossible to distinguish between them for zone Q."
+    }
+   }
+  },
+  {
+   "name": "2005-0055-map-at",
+   "question": "Which zone type is R?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "broken",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Calder"
+   },
+   "byHand": "broken",
+   "colour": "works",
+   "both": "fails",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.04,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Survey zones",
+     "kind": "map",
+     "plot_box_2d": [
+      123,
+      111,
+      825,
+      691
+     ],
+     "key": [
+      {
+       "label": "Calder",
+       "box_2d": [
+        174,
+        755,
+        214,
+        792
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Ashby",
+       "box_2d": [
+        245,
+        755,
+        279,
+        788
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [],
+     "ticks": [],
+     "points": [
+      {
+       "label": "R",
+       "point": [
+        643,
+        240
+       ]
+      }
+     ],
+     "regions": [
+      {
+       "label": "P",
+       "boxes_2d": [
+        [
+         125,
+         112,
+         442,
+         353
+        ]
+       ]
+      },
+      {
+       "label": "Q",
+       "boxes_2d": [
+        [
+         125,
+         356,
+         439,
+         690
+        ]
+       ]
+      },
+      {
+       "label": "R",
+       "boxes_2d": [
+        [
+         443,
+         122,
+         822,
+         352
+        ]
+       ]
+      },
+      {
+       "label": "S",
+       "boxes_2d": [
+        [
+         441,
+         356,
+         822,
+         693
+        ]
+       ]
+      }
+     ],
+     "unit": "",
+     "asks": {
+      "type": "seriesAt",
+      "entry": null,
+      "second_entry": null,
+      "at": null,
+      "to": null,
+      "point": "R",
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "Calder",
+     "can_be_answered": true,
+     "why": "Even in black and white, the shading for 'Calder' and 'Ashby' will be distinct enough to differentiate, or if the shading is too similar, the question would be inherently flawed, but in this case, the distinction is clear enough visually to differentiate between the two shades."
+    },
+    "both": {
+     "answer": null,
+     "can_be_answered": false,
+     "why": "In the black and white version of the figure, the two distinct colors for 'Calder' and 'Ashby' in the legend are rendered as identical shades of grey, making it impossible to distinguish between the two categories."
+    }
+   }
+  },
+  {
+   "name": "2004-0027-pie-argmax",
+   "question": "Which has the largest share?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "broken",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Dunmore"
+   },
+   "byHand": "broken",
+   "colour": "works",
+   "both": "works",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.06,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Share by site",
+     "kind": "pie",
+     "plot_box_2d": [
+      155,
+      188,
+      825,
+      618
+     ],
+     "key": [
+      {
+       "label": "Dunmore",
+       "box_2d": [
+        175,
+        758,
+        211,
+        790
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Brook",
+       "box_2d": [
+        240,
+        758,
+        276,
+        790
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [],
+     "ticks": [],
+     "points": [],
+     "regions": [],
+     "unit": "",
+     "asks": {
+      "type": "argmax",
+      "entry": null,
+      "second_entry": null,
+      "at": null,
+      "to": null,
+      "point": null,
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "Dunmore",
+     "can_be_answered": true,
+     "why": "Even in black and white, one can distinguish the two slices of the pie chart. The larger segment is visually identifiable as the larger portion, and it corresponds to the label 'Dunmore' in the legend."
+    },
+    "both": {
+     "answer": "Dunmore",
+     "can_be_answered": true,
+     "why": "Even in the black and white version, the dividing line between the two sections is clearly visible and placed to the right of the center, making it easy to determine that the left section (labeled as Dunmore) represents the larger share."
+    }
+   }
+  },
+  {
+   "name": "2002-0039-map-at",
+   "question": "Which zone type is R?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "broken",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Holm"
+   },
+   "byHand": "broken",
+   "colour": "works",
+   "both": "fails",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.07,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Survey zones",
+     "kind": "map",
+     "plot_box_2d": [
+      121,
+      112,
+      828,
+      696
+     ],
+     "key": [
+      {
+       "label": "Brook",
+       "box_2d": [
+        174,
+        754,
+        215,
+        792
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Holm",
+       "box_2d": [
+        240,
+        753,
+        281,
+        792
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [],
+     "ticks": [],
+     "points": [
+      {
+       "label": "R",
+       "point": [
+        638,
+        233
+       ]
+      }
+     ],
+     "regions": [
+      {
+       "label": "P",
+       "boxes_2d": [
+        [
+         121,
+         112,
+         455,
+         338
+        ]
+       ]
+      },
+      {
+       "label": "Q",
+       "boxes_2d": [
+        [
+         122,
+         339,
+         455,
+         690
+        ]
+       ]
+      },
+      {
+       "label": "R",
+       "boxes_2d": [
+        [
+         457,
+         118,
+         824,
+         339
+        ]
+       ]
+      },
+      {
+       "label": "S",
+       "boxes_2d": [
+        [
+         457,
+         340,
+         828,
+         696
+        ]
+       ]
+      }
+     ],
+     "unit": "",
+     "asks": {
+      "type": "seriesAt",
+      "entry": null,
+      "second_entry": null,
+      "at": null,
+      "to": null,
+      "point": "R",
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "Holm",
+     "can_be_answered": true,
+     "why": "In a black and white printout, the purple regions (P, R, S) and the reddish-brown region (Q) will appear as different shades of grey, allowing the student to distinguish between the two categories using the legend."
+    },
+    "both": {
+     "answer": "Holm",
+     "can_be_answered": false,
+     "why": "In the black and white printout, the colors for Brook and Holm appear as identical shades of grey, making it impossible to distinguish between the two categories in the legend and on the map."
+    }
+   }
+  },
+  {
+   "name": "2003-0005-map-at",
+   "question": "Which zone type is P?",
+   "truth": "fails",
+   "group": "fails",
+   "ours": "broken",
+   "oursAnswer": {
+    "kind": "series",
+    "text": "Garth"
+   },
+   "byHand": "broken",
+   "colour": "works",
+   "both": "fails",
+   "contrast3": "fails",
+   "alike": "fails",
+   "ratio": 1.1,
+   "replies": {
+    "read": {
+     "problem": null,
+     "title": "Survey zones",
+     "kind": "map",
+     "plot_box_2d": [
+      128,
+      114,
+      828,
+      694
+     ],
+     "key": [
+      {
+       "label": "Garth",
+       "box_2d": [
+        122,
+        757,
+        179,
+        792
+       ],
+       "also_labelled_on_figure": false
+      },
+      {
+       "label": "Foxley",
+       "box_2d": [
+        200,
+        757,
+        258,
+        792
+       ],
+       "also_labelled_on_figure": false
+      }
+     ],
+     "categories": [],
+     "ticks": [],
+     "points": [
+      {
+       "label": "P",
+       "point": [
+        262,
+        237
+       ]
+      },
+      {
+       "label": "Q",
+       "point": [
+        262,
+        532
+       ]
+      },
+      {
+       "label": "R",
+       "point": [
+        637,
+        237
+       ]
+      },
+      {
+       "label": "S",
+       "point": [
+        637,
+        532
+       ]
+      }
+     ],
+     "regions": [
+      {
+       "label": "P",
+       "boxes_2d": [
+        [
+         128,
+         114,
+         431,
+         350
+        ]
+       ]
+      },
+      {
+       "label": "Q",
+       "boxes_2d": [
+        [
+         128,
+         351,
+         431,
+         694
+        ]
+       ]
+      },
+      {
+       "label": "R",
+       "boxes_2d": [
+        [
+         432,
+         114,
+         828,
+         350
+        ]
+       ]
+      },
+      {
+       "label": "S",
+       "boxes_2d": [
+        [
+         432,
+         351,
+         828,
+         694
+        ]
+       ]
+      }
+     ],
+     "unit": "",
+     "asks": {
+      "type": "seriesAt",
+      "entry": null,
+      "second_entry": null,
+      "at": null,
+      "to": null,
+      "point": "P",
+      "region": null
+     }
+    },
+    "colour": {
+     "answer": "Garth",
+     "can_be_answered": true,
+     "why": "Even in black and white, the shading of the legend and the map areas would differ sufficiently or the labels would allow a student to identify the pattern and match the shading of zone P to the corresponding label in the legend."
+    },
+    "both": {
+     "answer": null,
+     "can_be_answered": false,
+     "why": "In the black and white printout, the two categories (Garth and Foxley) are rendered as identical shades of grey, making it impossible to distinguish between them in the legend or on the map itself."
+    }
+   }
+  }
+ ]
+}
