@@ -2,9 +2,10 @@ import type { Condition } from "../engine/color.ts";
 import type { Answer, FigureSpec, Raster, Verdict } from "../engine/types.ts";
 import type { Papers, Repaired } from "./inspect.ts";
 import { setupOwn, type Finished } from "./own.ts";
+import { setupWhole } from "./whole.ts";
 import type { Job } from "./worker.ts";
 
-interface Question { number: string; short: string; figure: string; text: string; unit: string; marks: number; op: FigureSpec["question"]["op"]; own?: Finished }
+interface Question { /** Different for every question on the page. Numbers can repeat between papers. */ id: string; number: string; short: string; figure: string; text: string; unit: string; marks: number; op: FigureSpec["question"]["op"]; own?: Finished }
 interface Paper { figures: Record<string, Omit<FigureSpec, "question"> & { title: string }>; questions: Question[] }
 
 const $ = <T extends HTMLElement>(s: string, from: ParentNode = document) => from.querySelector(s) as T;
@@ -15,16 +16,36 @@ const SEEN: Record<Condition, string> = { color: "in colour", gray: "in gray", p
 const VIEW: Record<Condition, string> = { color: "colour", gray: "gray print", protan: "red-blind", deutan: "green-blind", tritan: "blue-blind" };
 
 // ---- engine, off the main thread, with every result kept
-const worker = new Worker(new URL("./worker.ts", import.meta.url), { type: "module" });
-const waiting = new Map<number, { ok: (v: never) => void; no: (e: Error) => void }>();
-let jobs = 0, dead: Error | undefined;
-worker.onmessage = ({ data }) => {
-  const w = waiting.get(data.id)!;
-  waiting.delete(data.id);
-  data.error ? w.no(new Error(data.error)) : w.ok(data.value as never);
-};
-worker.onerror = () => { dead = new Error("The checker stopped. Reload the page."); for (const w of waiting.values()) w.no(dead); waiting.clear(); };
-const run = <T>(job: Omit<Job, "id">) => new Promise<T>((ok, no) => { if (dead) return no(dead); waiting.set(++jobs, { ok, no }); worker.postMessage({ ...job, id: jobs }); });
+// A whole paper needs dozens of checks, so a few run at once. Extra workers start only when there is a queue.
+type Work = Job extends infer J ? J extends Job ? Omit<J, "id"> : never : never;
+interface Waiting { job: Work; ok: (v: never) => void; no: (e: Error) => void }
+const MOST = Math.min(4, Math.max(1, Math.floor((navigator.hardwareConcurrency || 2) / 2)));
+const queue: Waiting[] = [], idle: Worker[] = [];
+let hired = 0, dead: Error | undefined;
+function hire() {
+  const worker = new Worker(new URL("./worker.ts", import.meta.url), { type: "module" });
+  let now: Waiting | undefined;
+  hired++;
+  worker.onmessage = ({ data }) => {
+    const w = now!;
+    now = undefined;
+    data.error ? w.no(new Error(data.error)) : w.ok(data.value as never);
+    idle.push(worker); hand();
+  };
+  worker.onerror = () => { dead = new Error("The checker stopped. Reload the page."); now?.no(dead); for (const w of queue.splice(0)) w.no(dead); };
+  take.set(worker, (w) => { now = w; worker.postMessage({ ...w.job, id: 0 }); });
+  idle.push(worker);
+}
+const take = new Map<Worker, (w: Waiting) => void>();
+function hand() {
+  while (queue.length) {
+    if (!idle.length && hired < MOST) hire();
+    const worker = idle.pop();
+    if (!worker) return;
+    take.get(worker)!(queue.shift()!);
+  }
+}
+const run = <T>(job: Work) => new Promise<T>((ok, no) => { if (dead) return no(dead); queue.push({ job, ok, no }); hand(); });
 const kept = new Map<string, Promise<unknown>>();
 const once = <T>(key: string, make: () => Promise<T>) => {
   if (!kept.has(key)) kept.set(key, make().catch((e) => { kept.delete(key); throw e; }));
@@ -32,11 +53,11 @@ const once = <T>(key: string, make: () => Promise<T>) => {
 };
 
 let paper: Paper;
-const own: Question[] = [];
+const own: Question[] = [], pictures = new Map<string, Raster>();
 const specOf = (q: Question) => ({ ...paper.figures[q.figure], question: { text: q.text, op: q.op } }) as FigureSpec;
 const picture = (name: string) => once<Raster>(`picture ${name}`, async () => {
-  const mine = own.find((q) => q.figure === name)?.own;
-  if (mine) return mine.im;
+  const mine = pictures.get(name);
+  if (mine) return mine;
   const response = await fetch(new URL(`./figures/${name}.png`, import.meta.url));
   if (!response.ok) throw new Error("The figure did not load. Reload the page.");
   const bitmap = await createImageBitmap(await response.blob(), { colorSpaceConversion: "none" });
@@ -167,7 +188,7 @@ function show() {
     paint($(".full", sheet), full); paint($(".seen", sheet), seen);
     $(".full", sheet).setAttribute("role", "img");
     $(".full", sheet).setAttribute("aria-label", `${paper.figures[shown.question.figure].title}, ${id === "#sheet-a" ? "original" : `with ${p.pair.join(" and ")} swapped in the key`}`);
-    ask.replaceChildren(boxed(shown.question.number), element("p", "question", shown.question.text), element("p", "marks", shown.question.own ? "" : `[${shown.question.marks} mark${shown.question.marks > 1 ? "s" : ""}]`), element("p", "answer", say(answer)));
+    ask.replaceChildren(boxed(shown.question.number), element("p", "question", shown.question.text), element("p", "marks", shown.question.own && !shown.question.id.startsWith("paper") ? "" : `[${shown.question.marks} mark${shown.question.marks > 1 ? "s" : ""}]`), element("p", "answer", say(answer)));
   }
   const left = $("#sheet-c");
   paint($(".full", left), cancel(p.a, p.b)); paint($(".seen", left), cancel(p.seenA, p.seenB));
@@ -239,11 +260,12 @@ async function open(keepRepair = false) {
 }
 
 const current = (on?: HTMLElement) => { for (const o of document.querySelectorAll("nav [aria-current]")) o.setAttribute("aria-current", String(o === on)); };
-const row = (q: Question) => $(`nav [data-number="${q.number}"]`);
+const row = (q: Question) => $(`nav [data-id="${q.id}"]`);
 function pick(q: Question) {
   question = q;
-  current(row(q));
-  yours.close();
+  current(row(q) ?? openWhole);
+  within(q.id);
+  yours.close(); whole.close();
   $(".bench").hidden = false;
   if (laid) setLaid(false);
   void open();
@@ -252,46 +274,83 @@ function list() {
   const line = (q: Question) => {
     const li = document.createElement("li"), b = document.createElement("button");
     b.type = "button";
-    b.dataset.number = q.number;
+    b.dataset.id = q.id;
     b.append(boxed(q.number), element("span", "", q.short), element("span", "slot"));
-    b.setAttribute("aria-current", String(q === question));
+    b.setAttribute("aria-current", String(q === question && !$(".bench").hidden));
     b.onclick = () => pick(q);
     li.append(b);
     return li;
   };
   $("#questions").replaceChildren(...paper.questions.map(line));
-  $("#own-questions").replaceChildren(...own.map(line));
-  $("#own-heading").hidden = !own.length;
+  $("#own-questions").replaceChildren(...own.filter((q) => !fromPaper(q.id)).map(line));
+  $("#own-heading").hidden = !own.some((q) => !fromPaper(q.id));
 }
+const fromPaper = (id?: string) => !!id?.startsWith("paper");
+/** Questions from a whole paper are listed there, so the button leads back to it. */
+const within = (id?: string) => { openWhole.textContent = fromPaper(id) ? "Back to the whole paper" : "Check a whole paper"; };
 
 // ---- your own figures
-const yours = setupOwn(async (finished, id) => {
-  // In colour the question has to be answerable from these marks. If not, a mark is wrong or the figure is unsupported.
-  const name = `own ${id ?? own.length + 1} ${++revision}`, { spec, draft } = finished;
-  const inColour = await run<Papers>({ task: "inspect", im: finished.im, spec, condition: "color" });
-  if (unread(inColour)) return `This can’t be measured from these marks, even in colour. ${inColour.detail}`;
-  const q: Question = { number: id ?? String(own.length + 1), short: draft.title, figure: name, unit: draft.unit, marks: 1, text: draft.text, op: spec.question.op, own: finished };
-  const before = own.findIndex((o) => o.number === id);
+let revision = 0;
+const measures = async (im: Raster, spec: FigureSpec) => !unread(await run<Papers>({ task: "inspect", im, spec, condition: "color" }));
+function register(id: string, number: string, marks: number, f: Finished): Question {
+  const figure = `${id} ${++revision}`;
+  pictures.set(figure, f.im);
+  paper.figures[figure] = { ...f.spec, title: f.draft.title };
+  return { id, number, marks, figure, short: f.draft.title, unit: f.draft.unit, text: f.draft.text, op: f.spec.question.op, own: f };
+}
+function keep(q: Question) {
+  const before = own.findIndex((o) => o.id === q.id);
   before < 0 ? own.push(q) : own.splice(before, 1, q);
-  paper.figures[name] = { ...spec, title: draft.title };
+  own.sort((a, b) => a.id.localeCompare(b.id, "en", { numeric: true }));
   list();
-  pick(q);
+}
+const yours = setupOwn(async (finished, given) => {
+  // In colour the question has to be answerable from these marks. If not, a mark is wrong or the figure is unsupported.
+  const inColour = await run<Papers>({ task: "inspect", im: finished.im, spec: finished.spec, condition: "color" });
+  if (unread(inColour)) return `This can’t be measured from these marks, even in colour. ${inColour.detail}`;
+  const before = own.find((o) => o.id === given) ?? found.get(given ?? ""), id = given ?? `own ${revision + 1}`;
+  const q = register(id, before?.number ?? (given ? given.replace("paper ", "") : String(own.filter((o) => o.id.startsWith("own")).length + 1)), before?.marks ?? 1, finished);
+  keep(q);
+  if (fromPaper(id)) await whole.confirmed(id, finished);
+  pick(own.find((o) => o.id === id)!);
   void markAll();
   cancelAnimationFrame(moving);
   setPrinted(0);
-  setTimeout(() => { if (question === q && printed === 0) printTo(1, 1900); }, 1500);
+  setTimeout(() => { if (question.id === id && printed === 0) printTo(1, 1900); }, 1500);
   return undefined;
-}, () => pick(question), async (im, spec) => !unread(await run<Papers>({ task: "inspect", im, spec, condition: "color" })));
-let revision = 0;
-const openOwn = $<HTMLButtonElement>("#open-own");
+}, (id) => { if (fromPaper(id)) openWhole.click(); else pick(question); }, measures, (files) => { openWhole.click(); void whole.take(files); });
+const openOwn = $<HTMLButtonElement>("#open-own"), openWhole = $<HTMLButtonElement>("#open-whole");
 const showOwn = () => { ++request; busy(); $(".bench").hidden = true; };
-openOwn.onclick = () => { showOwn(); current(openOwn); yours.open(); };
-$<HTMLButtonElement>("#edit").onclick = () => { showOwn(); yours.edit(question.own!, question.number); };
+openOwn.onclick = () => { showOwn(); whole.close(); within(); current(openOwn); yours.open(); };
+$<HTMLButtonElement>("#edit").onclick = () => { showOwn(); yours.edit(question.own!, question.id); };
+
+// ---- a whole paper
+/** Questions the AI has read and nobody has confirmed. They are checked but not listed. */
+const found = new Map<string, Question>();
+const byId = (id: string) => found.get(id) ?? own.find((o) => o.id === id)!;
+const whole = setupWhole({
+  look: (im, page, index) => run({ task: "look", im, page, index }),
+  measures, mark, boxed,
+  add(id, number, marks, f, confirmed) {
+    const known = own.find((o) => o.id === id && o.own === f), q = known ?? register(id, number, marks, f);
+    if (!confirmed) return void found.set(id, q);
+    found.delete(id);
+    if (!known) keep(q);
+  },
+  check: (id, c) => check(byId(id), c),
+  async mend(id) { const q = byId(id), p = await check(q, "gray"); return mended(q, "gray", p.pair); },
+  open: (id) => pick(byId(id)),
+  review(id, f) { whole.close(); within(id); yours.review(f, id); },
+  start(p, text, id) { whole.close(); within("paper"); if (!id) current(openOwn); yours.start(p, text, id); },
+  show: () => openWhole.click(),
+  clear() { found.clear(); for (let i = own.length - 1; i >= 0; i--) if (fromPaper(own[i].id)) own.splice(i, 1); list(); },
+});
+openWhole.onclick = () => { showOwn(); yours.close(); within(); current(openWhole); whole.open(); };
 /** Marks the whole paper in the margin, one question at a time. */
 async function markAll() {
   const c = condition;
   for (const b of document.querySelectorAll<HTMLElement>("nav li button")) $(".slot", b).replaceChildren();
-  for (const q of [...paper.questions, ...own]) {
+  for (const q of [...paper.questions, ...own.filter((q) => !fromPaper(q.id))]) {
     const p = await check(q, c).catch(() => undefined);
     if (c !== condition) return;
     if (p) row(q)?.querySelector(".slot")!.replaceChildren(mark(p.verdict));
@@ -350,7 +409,7 @@ save.onclick = () => {
   paint(canvas, fixed!.papers.a);
   canvas.toBlob((blob) => {
     const a = document.createElement("a"), url = URL.createObjectURL(blob!);
-    a.href = url; a.download = `${shown.question.own ? `figure-${shown.question.number}` : shown.question.figure}-repaired.png`; a.click();
+    a.href = url; a.download = `${shown.question.own ? `figure-${shown.question.number.replace(".", "-")}` : shown.question.figure}-repaired.png`; a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }, "image/png");
 };
@@ -394,6 +453,7 @@ try {
   const response = await fetch(new URL("./figures/paper.json", import.meta.url));
   if (!response.ok) throw new Error("The sample paper did not load. Reload the page.");
   paper = await response.json();
+  for (const q of paper.questions) q.id = `sample ${q.number}`;
   question = paper.questions[0];
   list();
   setPrinted(1);

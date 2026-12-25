@@ -39,7 +39,7 @@ Half of the 24 contain two colours that match in gray but do not affect the ques
 | Copy | Failing found | Failing called fine | Working confirmed | Wrongly accused | Unsure or no result |
 |---|---|---|---|---|---|
 | Heavy JPEG compression | 7 of 8 | 0 | 12 of 16 | 0 | 5 |
-| Scan, turned 0.6 degrees, with noise | 8 of 8 | 0 | 12 of 16 | 0 | 4 |
+| Scan, turned 0.6 degrees, with noise | 8 of 8 | 0 | 11 of 16 | 0 | 5 |
 | Photo in uneven light, first run | 4 of 8 | **2** | 12 of 16 | 0 | 6 |
 | Photo in uneven light, now | 4 of 8 | 0 | 4 of 16 | 0 | 16 |
 

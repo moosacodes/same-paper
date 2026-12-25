@@ -10,15 +10,19 @@ const set = (im: Raster, x: number, y: number, c: RGB) => {
   if (x >= 0 && y >= 0 && x < im.width && y < im.height) im.data.set([...c, 255], (y * im.width + x) * 4);
 };
 
+const PATTERNS = 8;
+
 /** Pattern k at a pixel. Pattern 0 is plain. Kept coarse enough to read inside a small key entry. */
 function hatch(k: number, x: number, y: number): boolean {
   const mod = (v: number, n: number) => ((v % n) + n) % n;
-  switch (k % 6) {
+  switch (k % PATTERNS) {
     case 1: return mod(x + y, 8) < 3;
     case 2: return mod(x, 9) < 3 || mod(y, 9) < 3;
     case 3: return mod(y, 8) < 4;
     case 4: return mod(x, 8) < 4;
     case 5: return mod(x, 9) < 5 && mod(y, 9) < 5; // smaller dots fail the retest: one pixel of blur hides them
+    case 6: return mod(x - y, 8) < 3;
+    case 7: return mod(x + y, 12) < 3 || mod(x - y, 12) < 3;
     default: return false;
   }
 }
@@ -26,6 +30,7 @@ function hatch(k: number, x: number, y: number): boolean {
 /**
  * Gives each series the first pattern not used by any series it can be confused with, in gray
  * or for any simulated colour vision. Series that stand out already are left alone.
+ * A pattern is used twice only when there are no more left.
  */
 function choosePatterns(swatches: Swatch[]): number[] {
   const views = Object.values(CONDITIONS).flat();
@@ -36,9 +41,21 @@ function choosePatterns(swatches: Swatch[]): number[] {
     const taken = new Set(chosen.filter((_, j) => confusable(s, swatches[j])));
     let k = 0;
     while (taken.has(k)) k++;
+    if (k) for (let other = 1; other < PATTERNS; other++) if (!taken.has(other) && !chosen.includes(other)) { k = other; break; }
     chosen[i] = k;
   });
   return chosen;
+}
+
+/**
+ * White on dark colours and near-black on light ones. When the key already has an entry in that shade,
+ * the pattern would look like a piece of it, so a gray that stands apart from every entry is used.
+ */
+function inkFor(s: Swatch, all: Swatch[]): RGB {
+  const L = toLab(...s.color)[0], first = L < 62 ? 255 : 30;
+  const free = (v: number) => all.every((o) => deltaE76(toLab(v, v, v), o.lab) >= 24);
+  const choices = L < 62 ? [255, 225] : [30, 75, 95], v = choices.find((v) => free(v) && Math.abs(toLab(v, v, v)[0] - L) >= 26) ?? first;
+  return [v, v, v];
 }
 
 /** Every pixel within r of the mask, horizontally and vertically. */
@@ -244,7 +261,7 @@ export function repair(im: Raster, spec: FigureSpec): { image: Raster; unmarked:
   swatches.forEach((s, i) => {
     const k = patterns[i];
     if (!k) return;
-    const ink: RGB = toLab(...s.color)[0] < 62 ? [255, 255, 255] : [30, 30, 30];
+    const ink = inkFor(s, swatches);
     const mask = clearOfLettering(measured.masks[i], im.width, im.height);
     const inked = new Uint8Array(mask.length);
     for (let p = 0; p < mask.length; p++) {
@@ -283,9 +300,9 @@ export function repairAndRetest(im: Raster, spec: FigureSpec, conditions: Condit
   const { image, unmarked } = repair(im, spec);
   const close = spec.kind === "line" ? 0 : SEE_THROUGH;
   const identity = spec.series.map((_, i) => i);
-  const old = readFigure(im, spec).measured;
+  const first = readFigure(im, spec), old = first.measured;
   const before = answer(spec, old, identity);
-  const reading = readFigure(image, spec, close);
+  const reading = readFigure(image, spec, close, first.swatches);
   let after: Answer;
   try { after = answer(spec, reading.measured, identity); } catch {
     // The repaired copy can no longer be measured, so it must not be offered as fixed.

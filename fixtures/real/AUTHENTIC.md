@@ -5,13 +5,14 @@ Geography. The figures belong to AQA, so none is stored here; the links open AQA
 
 | Paper and question | Asks | In gray | Colour-blind views |
 |---|---|---|---|
-| [8035/2 November 2021](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-80352-QP-NOV21.PDF), 02.5 | "Using Figure 7, which trading group in South America has the most member countries?" | **Broken**: MERCOSUR and ASEAN are 3.0 apart | Uncertain in all three |
+| [8035/2 November 2021](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-80352-QP-NOV21.PDF), 02.5 | "Using Figure 7, which trading group in South America has the most member countries?" | **Broken**: MERCOSUR and ASEAN are 3.0 apart | **Broken** for deutan: MERCOSUR and Pacific Islands Forum are 4.7 apart, and the cutoff is 5. Uncertain for protan and tritan |
 | [8035/1 June 2022](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-80351-QP-JUN22.PDF), 02.2 | "Name the continent with the largest area of savanna." | Uncertain: tropical forest and savanna are 6.2 apart | Uncertain for protan and deutan, safe for tritan |
 | 8035/2 June 2024, 02.2 | Statement D: "South America has no low income countries." | Uncertain: 12.5 apart | Safe |
 | 8035/2 June 2022, 02.2 | The primary and secondary difference in 2016 | Safe: the lines have different dashes | Safe |
 | 8035/1 November 2020, 01.11 | A temperature increase read from a map key | Safe | Safe |
 
-"Apart" is the CIEDE2000 colour difference. The cutoffs were set before these runs and were not moved. The full output is in
+"Apart" is the CIEDE2000 colour difference. The cutoffs were set before these runs and were not moved. The first row was
+measured again at 3 pixels a point, the size the app uses for a PDF. Before that, at a smaller size, deutan was uncertain. The full output is in
 `authentic/results.json`, except 01.11, which is `i5` in `unseen-after-fixes.json`.
 
 ## The broken one
@@ -30,6 +31,9 @@ What this does not show:
   others. The result above leaves that entry out (`authentic/l7-own-nostripe.json`; the refused version is `l7-own.json`).
 - **That it counted countries.** It cannot. We asked it which key entry covers Brazil, which is the step that depends on colour.
 - **How common this is.** We went looking for closed questions like this one after the unseen test.
+
+**In the app.** Given the whole 40-page question paper as a PDF, the app found this map among 6 colour figures and matched it to
+02.5 by itself. We then supplied the key by hand, with the striped entry left out. No AI saw the figure.
 
 The repair kept the answer and made every condition safe, but it could not mark SADC. The tool reports that as a failed repair
 and says the figure needs redrawing. The savanna repair is reported as failed for the same reason: one entry, Mediterranean,
@@ -58,5 +62,5 @@ We found no official record of a student losing marks because of a black and whi
 | Fix the figure | We did not test this | Marks added to the original pixels, with nothing redrawn |
 | Show that the fix is safe | An opinion is not a measurement | Reads every value again, repeats the test in four conditions, and fails the repair if one entry is unmarked or one value moves |
 
-On real figures the last step matters most. After the fixes in `UNSEEN.md`, 26 figures needed a repair. 14 passed, with 88
-values measured before and after and none moved. The other 12 were reported as needing redrawing by hand.
+On real figures the last step matters most. After the fixes in `UNSEEN.md`, 28 figures needed a repair. 20 passed, with 232
+values measured before and after and none moved. The other 8 were reported as needing redrawing by hand.

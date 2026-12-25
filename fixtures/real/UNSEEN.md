@@ -53,16 +53,17 @@ unanswerable. The exam's own questions are in `AUTHENTIC.md`.
 ## After the fixes
 
 These figures are no longer unseen: the faults above were fixed by looking at them. Read this as "what the engine does now", not
-as a score on new papers. The verdict cutoffs were not moved. Raw results: `unseen-after-fixes.json`.
+as a score on new papers. The verdict cutoffs were not moved. The figures are
+now drawn at 3 pixels a point, the size the app uses for a PDF. The first run used a smaller size. Raw results: `unseen-after-fixes.json`.
 
 | | First run, unseen | After fixes |
 |---|---|---|
 | Read | 37 of 54 | 49 of 54 |
 | Colour answer correct | 34 | 48 |
 | Colour answer wrong | 3 | 1 (d5) |
-| Safe / uncertain / broken in gray | 18 / 12 / 4 | 20 / 18 / 10 |
-| Fine in colour, unsafe in some condition | 15 | 26 |
-| Of those, repaired and passed | 7 | 14 |
+| Safe / uncertain / broken in gray | 18 / 12 / 4 | 17 / 20 / 11 |
+| Fine in colour, unsafe in some condition | 15 | 28 |
+| Of those, repaired and passed | 7 | 20 |
 
 What changed:
 
@@ -71,8 +72,10 @@ What changed:
 - The ink of thin, soft lines is read from their darkest part, not their faded edge.
 - Compression tints are no longer taken for an ink.
 - A repair now fails unless every measured value and every marked place survives, not only the answer.
+- A key square keeps its outline when two entries are exchanged. Moving the outline had left a thin rim that passed for a visible difference.
+- Repairs have two more patterns, and the pattern's ink is kept away from every colour in the key. The rule for passing is the same.
 - Two hand marks were corrected: the key boxes in `a11` and `f2a` were too tight. This is a correction to the marks, not the engine.
 
-**Did the repairs damage the data?** In the 14 repaired figures the engine measured 88 values before and after. None moved
-beyond its reading tolerance. 20 pixels changed outside the marked shapes, and at most 17.5% of a picture changed. The other 12
+**Did the repairs damage the data?** In the 20 repaired figures the engine measured 232 values before and after. None moved
+beyond its reading tolerance. No pixel changed outside the marked shapes, and at most 17.8% of a picture changed. The other 8
 figures were reported as needing redrawing by hand.

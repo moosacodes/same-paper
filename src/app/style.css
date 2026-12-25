@@ -144,6 +144,37 @@ textarea { width: 100%; resize: vertical; display: block; }
 #problems p { background: var(--paper); border-left: 6px solid var(--ink); padding: 9px 13px; margin-bottom: 8px; }
 #problems:not(:empty) { margin-bottom: 14px; }
 
+/* A whole paper, laid out on the desk. An examiner's mark lands on each figure as it is checked. */
+#whole { min-width: 0; }
+#whole-title:focus { outline: none; }
+.trouble { font-weight: 700; } .trouble:not(:empty) { margin-bottom: 14px; }
+.wide + .wide { margin-top: 10px; }
+#whole-drop { min-height: min(60vh, 600px); }
+#whole-drop > p:first-child { font-size: 24px; letter-spacing: -.02em; }
+#whole-drop .actions { justify-content: center; } #whole-drop .note { font-size: 14px; letter-spacing: 0; max-width: 46ch; margin: 0; }
+#whole-progress { max-width: 560px; }
+.whole { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr); gap: 36px; align-items: start; }
+.pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 20px 18px; }
+.page { min-width: 0; } .page figcaption { font-size: 14px; text-align: center; margin-top: 5px; color: var(--quiet); }
+.leaf { position: relative; background: var(--paper); box-shadow: 0 1px 0 #8d8d8d; }
+.leaf canvas { display: block; width: 100%; height: auto; }
+.idle canvas { opacity: .5; }
+.spotted { position: absolute; background: none; border: 0; outline: 2.5px solid var(--ink); outline-offset: 3px; padding: 0; cursor: pointer; display: grid; place-items: center; }
+.spotted:hover, .spotted:focus-visible { outline-width: 4.5px; } .spotted.unused { outline: 1.5px dotted var(--ink); }
+.spotted .mark { width: min(74%, 92px); height: auto; aspect-ratio: 1; overflow: visible; stroke-width: 2.4; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 3px #fff); }
+.spotted .mark path { stroke-dasharray: 60; animation: stroke 420ms ease-out; }
+@keyframes stroke { from { stroke-dashoffset: 60; } to { stroke-dashoffset: 0; } }
+.found { position: sticky; top: 16px; }
+.found ol { list-style: none; padding: 0; margin: 0 0 18px; }
+.found li + li { border-top: 1px solid var(--shade); }
+.need { display: grid; grid-template-columns: auto minmax(0, 1fr) 30px; gap: 14px; width: 100%; text-align: left; background: none; border: 0; padding: 11px 10px; margin: 0; cursor: pointer; line-height: 1.3; }
+.need:hover { background: var(--shade); } .need .mark { width: 30px; height: 30px; }
+.need.open { background: var(--paper); }
+.said { display: block; } .quote { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .state { display: block; font-size: 14px; color: var(--quiet); margin-top: 3px; }
+.found .adult { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 14px; }
+#whole-saved:not(:empty) { margin-top: 14px; font-weight: 700; }
+@media (max-width: 1240px) { .whole { grid-template-columns: minmax(0, 1fr); } .found { position: static; order: -1; } }
+
 @media (max-width: 1240px) { .marking { grid-template-columns: minmax(0, 1fr); } .proof { position: static; } #stage { width: min(100%, calc(70vh * var(--shape, 1.357))); } }
 
 /* On a short laptop screen the figures shrink so the controls stay in view. */
@@ -174,6 +205,7 @@ textarea { width: 100%; resize: vertical; display: block; }
   .actions, .actions button, .wide { width: 100%; }
   .intake { grid-template-columns: minmax(0, 1fr); }
   .drop { min-height: 240px; }
+  .pages { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .proof { margin: 0 -16px; padding: 16px 16px 10px; }
 }
 /* The report is one A4 page. */

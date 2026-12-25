@@ -68,16 +68,16 @@
    "dE": 8.6
   },
   "deutan": {
-   "verdict": "uncertain",
-   "reason": "close",
+   "verdict": "broken",
+   "reason": "indistinguishable",
    "answer": "MERCOSUR",
-   "detail": "MERCOSUR and South Asian Association differ slightly. Some readers may not be able to match them to the key.",
-   "twin": "South Asian Association",
+   "detail": "MERCOSUR and Pacific Islands Forum look the same, and exchanging them changes the answer.",
+   "twin": "Pacific Islands Forum",
    "pair": [
     "MERCOSUR",
-    "South Asian Association"
+    "Pacific Islands Forum"
    ],
-   "dE": 8.4
+   "dE": 4.7
   },
   "tritan": {
    "verdict": "uncertain",
@@ -107,7 +107,7 @@
    "values": 1,
    "moved": 0,
    "worst": 0,
-   "changed": 0.0488,
+   "changed": 0.0506,
    "stray": 0
   },
   "readRight": true
@@ -168,10 +168,10 @@
    "values": 0,
    "moved": 0,
    "worst": 0,
-   "changed": 0.0176,
+   "changed": 0.0208,
    "stray": 0
   },
-  "readRight": true
+  "readRight": false
  },
  {
   "name": "savanna",
@@ -243,7 +243,7 @@
    "values": 0,
    "moved": 0,
    "worst": 0,
-   "changed": 0.032,
+   "changed": 0.0292,
    "stray": 0
   },
   "readRight": true

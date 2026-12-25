@@ -5,7 +5,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy.ndimage import gaussian_filter, zoom
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "app", "figures"); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "app", "figures")
+OUT, LARGER = os.environ.get("OUT", OUT), int(os.environ.get("LARGER", 1)); os.makedirs(OUT, exist_ok=True)
 S, INK = 4, "#1c1c1c"
 font = lambda size, bold=False: ImageFont.truetype("arialbd.ttf" if bold else "arial.ttf", size * S)
 
@@ -27,7 +28,7 @@ class Page:
                     a, b = i / steps, (i + 1) / steps
                     s.line([(x0 + (x1 - x0) * a, y0 + (y1 - y0) * a), (x0 + (x1 - x0) * b, y0 + (y1 - y0) * b)], c, w)
             total += n
-    def save(s, name): s.im.resize(s.size, Image.LANCZOS).save(f"{OUT}/{name}.png", optimize=True)
+    def save(s, name): s.im.resize((s.size[0] * LARGER, s.size[1] * LARGER), Image.LANCZOS).save(f"{OUT}/{name}.png", optimize=True)
 
 def smooth(xs, ys, n=160):
     """A curve through every point that never overshoots (monotone cubic)."""

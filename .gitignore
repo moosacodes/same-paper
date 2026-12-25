@@ -5,3 +5,4 @@ dist/
 PLAN.md
 gate1-proof.png
 submission/
+node_modules/

@@ -33,6 +33,22 @@ export function applyCondition(im: Raster, transform: Transform): Raster {
   return out;
 }
 
+const off = (im: Raster, x: number, y: number, s: Swatch) => {
+  const i = (y * im.width + x) * 4;
+  return Math.max(Math.abs(im.data[i] - s.color[0]), Math.abs(im.data[i + 1] - s.color[1]), Math.abs(im.data[i + 2] - s.color[2]));
+};
+
+/** Pictures inside a PDF are often JPEGs, whose flat colours wander by up to about this much. */
+const GRAIN = 16;
+
+/** A key square filled with one colour, without a pattern. */
+function plain(im: Raster, s: Swatch): boolean {
+  const [x, y, w, h] = s.bounds, rim = 5; // the margin of two, the outline and its soft edge
+  if (w < rim * 2 + 4 || h < rim * 2 + 4) return false;
+  for (let j = y + rim; j < y + h - rim; j++) for (let i = x + rim; i < x + w - rim; i++) if (off(im, i, j, s) > GRAIN) return false;
+  return true;
+}
+
 /** The twin: the same figure with two key entries exchanged. Every other pixel is untouched. */
 export function makeTwin(im: Raster, a: Swatch, b: Swatch): Raster {
   const out = copy(im);
@@ -41,6 +57,15 @@ export function makeTwin(im: Raster, a: Swatch, b: Swatch): Raster {
   };
   // Cells of a strip can differ in width, so their colours are exchanged and their edges stay put.
   if (a.joined && b.joined) { fill(a.bounds, b.color); fill(b.bounds, a.color); return out; }
+  // Two plain squares of one size: exchange the colours inside. Moving the squares would leave a rim wherever
+  // their outlines fall differently between pixels, and that rim would pass for a visible difference.
+  if (Math.abs(a.bounds[2] - b.bounds[2]) <= 2 && Math.abs(a.bounds[3] - b.bounds[3]) <= 2 && plain(im, a) && plain(im, b)) {
+    for (const [s, c] of [[a, b.color], [b, a.color]] as const) {
+      const [x, y, w, h] = s.bounds;
+      for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) if (off(im, i, j, s) <= GRAIN) out.data.set([...c, 255], (j * im.width + i) * 4);
+    }
+    return out;
+  }
   for (const s of [a, b]) fill(s.bounds, s.background);
   const paste = (from: Box, to: Box) => {
     const dx = Math.round(to[0] + to[2] / 2 - from[0] - from[2] / 2);
@@ -196,10 +221,26 @@ function orderClue(spec: FigureSpec, m: Measured, swatches: Swatch[], W: number,
   return false;
 }
 
+/**
+ * On a patterned key entry the pattern's ink can cover as much as the entry's own colour, and be taken for it.
+ * The entry keeps the colour it had, provided that colour is still plainly there.
+ */
+function underPattern(im: Raster, now: Swatch, before?: Swatch): Swatch {
+  if (!before || deltaE76(now.lab, before.lab) <= 8) return now;
+  const [x0, y0, w, h] = before.bounds;
+  let same = 0;
+  for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) {
+    const i = (y * im.width + x) * 4;
+    if (deltaE76(toLab(im.data[i], im.data[i + 1], im.data[i + 2]), before.lab) <= 8) same++;
+  }
+  return same >= w * h * 0.25 ? before : now;
+}
+
 export interface Reading { swatches: Swatch[]; measured: Measured }
 
-export function readFigure(im: Raster, spec: FigureSpec, close = 0): Reading {
-  const swatches = spec.series.map((s) => readSwatch(im, s.swatch, s.label, spec.kind === "line"));
+/** `known` are the key entries before a pattern was added. */
+export function readFigure(im: Raster, spec: FigureSpec, close = 0, known?: Swatch[]): Reading {
+  const swatches = spec.series.map((s, i) => underPattern(im, readSwatch(im, s.swatch, s.label, spec.kind === "line"), known?.[i]));
   let masks = maskSeries(im, spec.plot, swatches);
   if (close) masks = masks.map((m) => closeMask(m, im.width, im.height, close));
   return { swatches, measured: measure(im, spec, masks, swatches) };

@@ -3,7 +3,8 @@ import type { FigureSpec, Raster } from "../src/engine/types.ts";
 
 /** What the repair did to the data: every value read again, and every changed pixel accounted for. */
 export function proof(im: Raster, spec: FigureSpec, fixed: Raster) {
-  const old = readFigure(im, spec), now = readFigure(fixed, spec, spec.kind === "line" ? 0 : 4);
+  // The key's first colours are passed on, so an entry that gained a pattern is still known by its own colour.
+  const old = readFigure(im, spec), now = readFigure(fixed, spec, spec.kind === "line" ? 0 : 4, old.swatches);
   let values = 0, moved = 0, worst = 0;
   old.measured.values.forEach((row, s) => row.forEach((v, c) => {
     if (Number.isNaN(v)) return;

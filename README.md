@@ -17,6 +17,14 @@ It has reached real exams. In 2022 a map in an AQA GCSE geography paper raised c
 
 The verdict depends on the question, not only on the colours. In the sample paper, two questions use the same enzyme graph: one fails and one still works.
 
+## A whole paper at once
+
+Drop in an exam as a PDF, with its insert if it has one. In the browser, code finds the figures that use colour, leaves out photographs, and matches each figure to the questions that name it. You get a sheet of the pages with the trouble spots marked. Each figure that passes its repair test is laid over the original file, and the finished file is opened again to check that every repair is there. The text stays text and the other pages are not changed.
+
+Finding and matching use no AI. Reading the keys does, unless you mark them by hand.
+
+We drew an eight-page sample exam, so you can try this without a file: choose "Check a whole paper", then "Use our sample paper".
+
 ## What the AI does, and what it does not
 
 | Step | Done by |
@@ -29,20 +37,21 @@ The AI is never asked for an answer or a verdict, and its reply has no field for
 
 ## What we measured
 
-**A real question, unchanged.** An [AQA paper sat in November 2021](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-80352-QP-NOV21.PDF) asks which trading group in South America has the most member countries (02.5). In a gray copy the right answer, MERCOSUR, has the same shade in the key as ASEAN. The map alone no longer says which is right, though a student who knows ASEAN is Asian could rule it out. We had to leave one striped key entry out to measure it, and the automatic repair was not good enough to pass. All five unchanged questions we tested, with sources and limits: [fixtures/real/AUTHENTIC.md](fixtures/real/AUTHENTIC.md).
+**A real question, unchanged.** An [AQA paper sat in November 2021](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-80352-QP-NOV21.PDF) asks which trading group in South America has the most member countries (02.5). In a gray copy the right answer, MERCOSUR, has the same shade in the key as ASEAN. In the green-blind view it matches the Pacific Islands Forum instead, just inside our cutoff. The map alone no longer says which is right, though a student who knows where those groups are could rule them out. We had to leave one striped key entry out to measure it, and the automatic repair was not good enough to pass. All five unchanged questions we tested, with sources and limits: [fixtures/real/AUTHENTIC.md](fixtures/real/AUTHENTIC.md).
 
 **54 figures from published AQA geography papers.** We froze the engine, marked the figures and wrote down predictions before the first run.
 
 - It read 37. It got the colour answer right on 34 and wrong on 3, and refused 17.
 - Of those 34 in gray: 4 broken, 12 uncertain, 18 safe.
 - After fixing the faults this exposed, it reads 49 and gets 48 right. Those figures are no longer unseen.
+- Repairs are harder on real figures than on ours. Now 20 of 28 pass, with 232 values measured before and after and none moved. The tool says the other 8 need redrawing.
 - We wrote nearly all of these questions ourselves about real figures, so this is not a rate for real exam questions. All 16 biology and economics papers we opened had no colour at all. Details: [fixtures/real/UNSEEN.md](fixtures/real/UNSEEN.md).
 
-**1,643 generated figures with known answers, in gray.** Some were used while building the engine.
+**2,039 generated figures with known answers, in gray.** Some were used while building the engine.
 
-- Failing questions: 362 of 364 found. The other 2 were called uncertain, and none was called safe.
-- Working questions: 1 of 928 was wrongly called broken. It has small circle and triangle markers on thick lines.
-- Repairs: 714 of 721 passed. In those, 5,511 values were measured before and after, and none moved beyond the reading tolerance.
+- Failing questions: 441 of 443 found. The other 2 were called uncertain, and none was called safe.
+- Working questions: none of 1,209 was called broken. 8 were called uncertain.
+- Repairs: 830 of 834 passed. In those, 6,312 values were measured before and after, and none moved beyond the reading tolerance.
 
 **Against the AI alone and colour checks**, on 36 figures not used for tuning:
 
@@ -73,15 +82,17 @@ A shared daily budget stops below Google's limit, failing models rest, and each 
 - The cutoffs are our own choices and have not been tested with students. No teacher has reviewed it yet.
 - The colour-blind views simulate complete loss of one cone type. Most people are affected less.
 - It reads line graphs, bar charts, pie charts, maps and stacked area charts. Bars below zero are not supported.
+- In a whole paper it can miss a figure. A scanned paper has no text to match, so you choose the figure yourself. Questions that ask for a longer written answer are listed but not checked.
 - Photos taken in uneven light are refused. AI reading was tested on simulated scans and photos, not real ones.
 - A wrong mark can give a wrong result, which is why every position is shown for checking.
 - AI reading uses Gemini's free tier. Google may use what is sent and its reviewers may see it, so do not send unreleased papers. It is for people aged 18 or over, and it is switched off in the EEA, the UK and Switzerland, as Google's terms require. It also has a daily limit. Marking by hand sends nothing and works everywhere.
 
 ## Run it
 
-You need Node.js 24. There is nothing to install.
+You need Node.js 24.
 
 ```
+npm ci --omit=optional --ignore-scripts
 node build.ts --serve 4173
 ```
 
@@ -93,10 +104,10 @@ Run the tests with `npm test`.
 
 | Folder | Contents |
 | --- | --- |
-| `src/engine` | Reading pixels, building the second paper, the verdict, the repair |
+| `src/engine` | Finding figures and questions on pages, reading pixels, building the second paper, the verdict, the repair |
 | `src/app` | The page |
 | `src/server` | The AI reader and the one function that serves it |
 | `fixtures` | Scripts that draw the test figures, and the results on published papers |
 | `test` | Tests, the generated-figure sweep, and the comparison with AI alone |
 
-The app has no runtime dependencies. `node build.ts --vercel` writes the hosted version. The sample figures and their data are ours. Figures from published exam papers are not included.
+The app has one runtime dependency, Mozilla's [PDF.js](https://mozilla.github.io/pdf.js/) (Apache 2.0), which opens and saves PDFs in the browser. It loads only when somebody opens a paper. `node build.ts --vercel` writes the hosted version. The sample figures and their data are ours. Figures from published exam papers are not included.

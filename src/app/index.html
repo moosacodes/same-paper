@@ -23,8 +23,34 @@
     <p class="note">We drew this paper and made up its data.</p>
     <h2 id="own-heading" hidden>Your figures</h2>
     <ol id="own-questions" class="questions"></ol>
+    <button type="button" id="open-whole" class="wide" aria-current="false">Check a whole paper</button>
     <button type="button" id="open-own" class="wide" aria-current="false">Check your own figure</button>
   </nav>
+
+  <section id="whole" aria-label="A whole paper" hidden>
+    <h1 id="whole-title" tabindex="-1">Check a whole exam paper.</h1>
+    <p class="detail" id="whole-detail"></p>
+    <p id="whole-trouble" class="trouble" role="alert"></p>
+    <div id="whole-intake">
+      <div class="drop" id="whole-drop">
+        <p>Drop the exam paper here as a PDF.</p>
+        <div class="actions"><button type="button" id="whole-choose">Choose a PDF</button><button type="button" id="whole-sample">Use our sample paper</button></div>
+        <p class="note">If the figures are in a separate insert, add both files together. The files stay in your browser.</p>
+      </div>
+      <input type="file" id="whole-file" accept="application/pdf,.pdf" multiple hidden>
+    </div>
+    <div id="whole-progress" role="status" hidden><p></p><div class="pass"></div></div>
+    <div id="whole-result" class="whole" hidden>
+      <div id="pages" class="pages" role="group" aria-label="Pages"></div>
+      <div class="found">
+        <ol id="needs"></ol>
+        <label class="adult" id="whole-adult-line" hidden><input type="checkbox" id="whole-adult"><span>I am 18 or over. Google requires this for AI reading.</span></label>
+        <div class="actions"><button type="button" id="read-all" class="main" hidden>Read the figures with AI</button><button type="button" id="save-paper" hidden>Save the repaired paper</button><button type="button" id="another">Use a different paper</button></div>
+        <p id="whole-saved" role="status"></p>
+        <p class="note" id="whole-privacy"></p>
+      </div>
+    </div>
+  </section>
 
   <section id="own" aria-label="Your own figure" hidden>
     <h1 id="own-title" tabindex="-1">Check your own figure.</h1>
@@ -126,6 +152,8 @@
     <li>The cutoffs are our own choices. They have not been tested with students.</li>
     <li>On 54 figures from published geography papers that it had never seen, it answered 34 correctly in colour, got 3 wrong and refused 17. Of the 34, 16 could not be relied on in gray: 4 broken and 12 uncertain. Most of those questions were written by us for the test. This does not show that any real exam question was unanswerable.</li>
     <li>The colour-blind views are simulations of complete loss of one cone type. Most people are affected less.</li>
+    <li>In a whole paper, code finds the colour figures and matches them to questions. It can miss some. Questions that ask for a longer written answer are listed but not checked.</li>
+    <li>A repaired paper is your own file with new pictures laid over the figures that passed. The rest of the file is not changed.</li>
     <li>In this sample paper, the position of each key and axis is supplied. On your own figure, an AI can find them, or you can mark them. You confirm them before anything is checked, and a wrong mark can give a wrong result.</li>
   </ul>
   <form method="dialog"><button class="main">Close</button></form>
